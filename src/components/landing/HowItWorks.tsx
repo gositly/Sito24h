@@ -1,0 +1,78 @@
+import { FileText, Eye, Rocket } from "lucide-react";
+
+const steps = [
+  {
+    number: "1",
+    icon: FileText,
+    title: "Compila il form",
+    description: "Inserisci i dati della tua attività e le tue preferenze di design.",
+  },
+  {
+    number: "2",
+    icon: Eye,
+    title: "Ricevi la bozza",
+    description: "Entro 24 ore riceverai una preview visiva del tuo sito web.",
+  },
+  {
+    number: "3",
+    icon: Rocket,
+    title: "Vai online",
+    description: "Approva il progetto e il tuo sito sarà online in pochi giorni.",
+  },
+];
+
+const HowItWorks = () => {
+  return (
+    <section id="come-funziona" className="py-20 md:py-28 bg-background">
+      <div className="container mx-auto px-4">
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            Come funziona
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Un processo semplice e veloce per ottenere il tuo sito web
+          </p>
+        </div>
+
+        {/* Steps */}
+        <div className="grid md:grid-cols-3 gap-8 md:gap-12">
+          {steps.map((step, index) => (
+            <div
+              key={step.number}
+              className="relative text-center group"
+            >
+              {/* Connector line (desktop only) */}
+              {index < steps.length - 1 && (
+                <div className="hidden md:block absolute top-16 left-1/2 w-full h-0.5 bg-border" />
+              )}
+
+              {/* Step card */}
+              <div className="relative bg-card rounded-2xl p-8 shadow-lg border border-border hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                {/* Number badge */}
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center text-sm">
+                  {step.number}
+                </div>
+
+                {/* Icon */}
+                <div className="w-16 h-16 rounded-2xl bg-accent flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/10 transition-colors">
+                  <step.icon className="w-8 h-8 text-primary" />
+                </div>
+
+                {/* Content */}
+                <h3 className="text-xl font-semibold text-foreground mb-3">
+                  {step.title}
+                </h3>
+                <p className="text-muted-foreground">
+                  {step.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HowItWorks;
