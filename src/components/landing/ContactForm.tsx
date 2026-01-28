@@ -73,6 +73,13 @@ const ContactForm = () => {
 
       if (error) throw error;
 
+      // Send email notification (fire and forget - don't block navigation)
+      supabase.functions.invoke("send-lead-notification", {
+        body: formData,
+      }).catch((emailError) => {
+        console.error("Failed to send email notification:", emailError);
+      });
+
       // Navigate to thank you page
       navigate("/grazie");
     } catch (error) {
