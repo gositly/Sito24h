@@ -1,4 +1,5 @@
 import { Instagram, Facebook, Mail, Phone } from "lucide-react";
+import logo from "@/assets/logo-sito24h.png";
 
 const Footer = () => {
   return (
@@ -8,10 +9,7 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-sm">S</span>
-              </div>
-              <span className="text-xl font-bold text-navy-foreground">Sito24H</span>
+              <img src={logo} alt="Sito24H" className="h-12 w-auto" />
             </div>
             <p className="text-navy-foreground/70 text-sm">
               Il tuo sito web pronto in 24 ore. Design professionale, veloce e garantito.
