@@ -1,4 +1,4 @@
-import { Instagram, Facebook, Mail, Phone } from "lucide-react";
+import { Instagram, Facebook, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo-sito24h.png";
 import CookiePolicyDialog from "./CookiePolicyDialog";
@@ -34,15 +34,6 @@ const Footer = () => {
                 >
                   <Mail className="w-4 h-4" />
                   info@sito24h.com
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+390123456789"
-                  className="flex items-center gap-2 text-navy-foreground/70 hover:text-navy-foreground transition-colors text-sm"
-                >
-                  <Phone className="w-4 h-4" />
-                  +39 012 345 6789
                 </a>
               </li>
             </ul>
