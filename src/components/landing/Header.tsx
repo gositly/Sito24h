@@ -31,7 +31,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <img src={logo} alt="Sito24H" className="h-10 w-auto border-transparent" />
+            <img src={logo} alt="Sito24H" className="h-10 w-auto border-transparent object-scale-down" />
           </div>
 
           {/* Desktop Navigation */}
