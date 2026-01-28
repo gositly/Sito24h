@@ -3,11 +3,10 @@ import { Check, Star } from "lucide-react";
 
 const plans = [
   {
-    name: "Landing Page",
-    price: "499",
+    name: "Sito Web",
+    price: "299",
     description: "Ideale per presentare la tua attività",
     features: [
-      "1 pagina personalizzata",
       "Design responsive",
       "Form di contatto",
       "Ottimizzazione SEO base",
@@ -16,13 +15,13 @@ const plans = [
     recommended: false,
   },
   {
-    name: "Sito Completo",
-    price: "999",
-    description: "La soluzione completa per il tuo business",
+    name: "Sito Completo + Branding",
+    price: "349",
+    description: "Sito completo, Restyling Logo e Company Profile",
     features: [
-      "Fino a 5 pagine",
       "Design premium personalizzato",
-      "Blog integrato",
+      "Restyling del logo aziendale",
+      "Company Profile",
       "Ottimizzazione SEO avanzata",
       "Hosting 12 mesi incluso",
       "Formazione e supporto",

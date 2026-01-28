@@ -49,7 +49,14 @@ const ContactForm = () => {
     return (
       formData.nome.trim() !== "" &&
       formData.cognome.trim() !== "" &&
-      formData.email.trim() !== ""
+      formData.nome_societa.trim() !== "" &&
+      formData.email.trim() !== "" &&
+      formData.telefono.trim() !== "" &&
+      formData.settore.trim() !== "" &&
+      formData.servizi_offerti.trim() !== "" &&
+      formData.indirizzo.trim() !== "" &&
+      formData.colori_preferiti.trim() !== "" &&
+      formData.descrizione_business.trim() !== ""
     );
   };
 
@@ -59,7 +66,7 @@ const ContactForm = () => {
     if (!isFormValid()) {
       toast({
         title: "Campi obbligatori",
-        description: "Compila almeno nome, cognome ed email.",
+        description: "Compila tutti i campi del form.",
         variant: "destructive",
       });
       return;
@@ -142,13 +149,14 @@ const ContactForm = () => {
 
               {/* Nome Società */}
               <div className="space-y-2">
-                <Label htmlFor="nome_societa">Nome Società</Label>
+                <Label htmlFor="nome_societa">Nome Società *</Label>
                 <Input
                   id="nome_societa"
                   name="nome_societa"
                   value={formData.nome_societa}
                   onChange={handleChange}
                   placeholder="Nome della tua azienda"
+                  required
                 />
               </div>
 
@@ -168,68 +176,73 @@ const ContactForm = () => {
 
               {/* Telefono */}
               <div className="space-y-2">
-                <Label htmlFor="telefono">Telefono</Label>
+                <Label htmlFor="telefono">Telefono *</Label>
                 <Input
                   id="telefono"
                   name="telefono"
                   value={formData.telefono}
                   onChange={handleChange}
                   placeholder="+39 123 456 7890"
+                  required
                 />
               </div>
 
               {/* Settore */}
               <div className="space-y-2">
-                <Label htmlFor="settore">Settore</Label>
+                <Label htmlFor="settore">Settore *</Label>
                 <Input
                   id="settore"
                   name="settore"
                   value={formData.settore}
                   onChange={handleChange}
                   placeholder="Es. Ristorazione, Moda, Tech..."
+                  required
                 />
               </div>
 
               {/* Servizi Offerti */}
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="servizi_offerti">Servizi Offerti</Label>
+                <Label htmlFor="servizi_offerti">Servizi Offerti *</Label>
                 <Input
                   id="servizi_offerti"
                   name="servizi_offerti"
                   value={formData.servizi_offerti}
                   onChange={handleChange}
                   placeholder="Descrivi brevemente i tuoi servizi"
+                  required
                 />
               </div>
 
               {/* Indirizzo */}
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="indirizzo">Indirizzo</Label>
+                <Label htmlFor="indirizzo">Indirizzo *</Label>
                 <Input
                   id="indirizzo"
                   name="indirizzo"
                   value={formData.indirizzo}
                   onChange={handleChange}
                   placeholder="Via, Città, CAP"
+                  required
                 />
               </div>
 
               {/* Colori Preferiti */}
               <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="colori_preferiti">Colori Preferiti</Label>
+                <Label htmlFor="colori_preferiti">Colori Preferiti *</Label>
                 <Input
                   id="colori_preferiti"
                   name="colori_preferiti"
                   value={formData.colori_preferiti}
                   onChange={handleChange}
                   placeholder="Es. Blu, Verde, Colori del tuo logo..."
+                  required
                 />
               </div>
 
               {/* Descrizione Business */}
               <div className="space-y-2 sm:col-span-2">
                 <Label htmlFor="descrizione_business">
-                  Descrizione del tuo Business
+                  Descrizione del tuo Business *
                 </Label>
                 <Textarea
                   id="descrizione_business"
@@ -238,6 +251,7 @@ const ContactForm = () => {
                   onChange={handleChange}
                   placeholder="Raccontaci della tua attività, i tuoi obiettivi e cosa ti aspetti dal sito..."
                   rows={4}
+                  required
                 />
               </div>
             </div>

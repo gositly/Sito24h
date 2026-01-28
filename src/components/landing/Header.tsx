@@ -30,8 +30,11 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <div className="flex items-center gap-2">
-            <img src={logo} alt="Sito24H" className="h-10 w-auto border-transparent object-scale-down" />
+          <div className="flex items-center gap-3">
+            <div className="bg-white rounded-lg p-1">
+              <img src={logo} alt="Sito24H" className="h-8 w-auto object-contain" />
+            </div>
+            <span className="text-xl font-bold text-foreground">Sito24H</span>
           </div>
 
           {/* Desktop Navigation */}

@@ -3,7 +3,7 @@ import { ShieldCheck, Check } from "lucide-react";
 const guaranteePoints = [
   "Bozza visiva entro 24 ore dalla richiesta",
   "Soddisfatto o rimborsato al 100%",
-  "Nessun pagamento anticipato richiesto",
+  "Pagamento solo in caso di soddisfazione del cliente",
   "Revisioni gratuite incluse nel preventivo",
 ];
 

@@ -21,8 +21,8 @@ const features = [
   },
   {
     icon: Shield,
-    title: "Sicurezza SSL",
-    description: "Certificato HTTPS incluso gratuitamente",
+    title: "Dominio personalizzato",
+    description: "Dominio personalizzato incluso gratuitamente",
   },
   {
     icon: PenTool,
@@ -43,9 +43,9 @@ const features = [
 
 const highlights = [
   "Consegna bozza in 24 ore",
-  "Revisioni illimitate",
+  "Revisioni del design incluse nel prezzo",
   "Formazione utilizzo inclusa",
-  "Aggiornamenti gratuiti per 12 mesi",
+  "Supporto ed assistenza dedicati",
 ];
 
 const Features = () => {
