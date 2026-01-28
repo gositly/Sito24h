@@ -29,11 +29,11 @@ const Footer = () => {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="mailto:info@sito24h.it"
+                  href="mailto:info@sito24h.com"
                   className="flex items-center gap-2 text-navy-foreground/70 hover:text-navy-foreground transition-colors text-sm"
                 >
                   <Mail className="w-4 h-4" />
-                  info@sito24h.it
+                  info@sito24h.com
                 </a>
               </li>
               <li>
