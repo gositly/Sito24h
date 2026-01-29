@@ -1,11 +1,13 @@
 import Header from "@/components/landing/Header";
 import Hero from "@/components/landing/Hero";
+import AboutUs from "@/components/landing/AboutUs";
+import SocialProof from "@/components/landing/SocialProof";
 import HowItWorks from "@/components/landing/HowItWorks";
-import WhatIncludes from "@/components/landing/WhatIncludes";
 import Features from "@/components/landing/Features";
 import Guarantee from "@/components/landing/Guarantee";
-import ContactForm from "@/components/landing/ContactForm";
+import Comparison from "@/components/landing/Comparison";
 import Pricing from "@/components/landing/Pricing";
+import ContactForm from "@/components/landing/ContactForm";
 import Footer from "@/components/landing/Footer";
 import CookieBanner from "@/components/landing/CookieBanner";
 
@@ -15,12 +17,14 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
+        <AboutUs />
+        <SocialProof />
         <HowItWorks />
-        <WhatIncludes />
         <Features />
         <Guarantee />
-        <ContactForm />
+        <Comparison />
         <Pricing />
+        <ContactForm />
       </main>
       <Footer />
       <CookieBanner />

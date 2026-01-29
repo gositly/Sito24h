@@ -1,76 +1,75 @@
 import { 
-  Smartphone, 
-  Zap, 
-  Shield, 
+  Globe, 
   PenTool, 
+  Smartphone, 
+  Headphones, 
   BarChart, 
-  Headphones,
-  Check 
+  Zap 
 } from "lucide-react";
 
+// Configurazione vantaggi modificabili
 const features = [
   {
-    icon: Smartphone,
-    title: "Mobile First",
-    description: "Design responsive per tutti i dispositivi",
-  },
-  {
-    icon: Zap,
-    title: "Velocità estrema",
-    description: "Siti ottimizzati per caricamenti rapidi",
-  },
-  {
-    icon: Shield,
+    icon: Globe,
     title: "Dominio personalizzato",
     description: "Dominio personalizzato incluso gratuitamente",
   },
   {
     icon: PenTool,
-    title: "Design su misura",
-    description: "Personalizzazione completa del layout",
+    title: "Design completo",
+    description: "Layout moderno e professionale su misura",
   },
   {
-    icon: BarChart,
-    title: "Analytics integrato",
-    description: "Monitoraggio delle visite in tempo reale",
+    icon: Smartphone,
+    title: "Mobile first",
+    description: "Design responsive per tutti i dispositivi",
   },
   {
     icon: Headphones,
     title: "Supporto dedicato",
     description: "Assistenza tecnica sempre disponibile",
   },
+  {
+    icon: BarChart,
+    title: "Ottimizzazione SEO",
+    description: "Struttura ottimizzata per i motori di ricerca",
+  },
+  {
+    icon: Zap,
+    title: "Velocità estrema",
+    description: "Siti ottimizzati per caricamenti rapidi",
+  },
 ];
 
-const highlights = [
-  "Consegna bozza in 24 ore",
-  "Revisioni del design incluse nel prezzo",
-  "Formazione utilizzo inclusa",
-  "Supporto ed assistenza dedicati",
-];
+const sectionContent = {
+  title: "I vantaggi di Sito24H",
+  subtitle: "Tutto quello che ti serve per un sito web professionale",
+};
 
 const Features = () => {
   return (
-    <section className="py-20 md:py-28 bg-background">
+    <section id="vantaggi" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Tutto quello che ti serve
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up">
+            {sectionContent.title}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Funzionalità complete per un sito web professionale
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-100">
+            {sectionContent.subtitle}
           </p>
         </div>
 
         {/* Features Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16">
-          {features.map((feature) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto">
+          {features.map((feature, index) => (
             <div
               key={feature.title}
-              className="bg-card rounded-2xl p-6 md:p-8 shadow-md border border-border hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+              className="bg-card rounded-2xl p-6 md:p-8 shadow-md border border-border hover:shadow-lg hover:-translate-y-2 transition-all duration-300 animate-fade-in-up"
+              style={{ animationDelay: `${(index + 2) * 100}ms` }}
             >
-              <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center mb-4">
-                <feature.icon className="w-6 h-6 text-primary" />
+              <div className="w-14 h-14 rounded-xl bg-accent flex items-center justify-center mb-5">
+                <feature.icon className="w-7 h-7 text-primary" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">
                 {feature.title}
@@ -80,20 +79,6 @@ const Features = () => {
               </p>
             </div>
           ))}
-        </div>
-
-        {/* Highlights List */}
-        <div className="bg-accent rounded-2xl p-8 md:p-12">
-          <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
-            {highlights.map((highlight) => (
-              <div key={highlight} className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-success flex items-center justify-center flex-shrink-0">
-                  <Check className="w-4 h-4 text-success-foreground" />
-                </div>
-                <span className="text-foreground font-medium">{highlight}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

@@ -2,23 +2,48 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
+// Configurazione settori modificabili
+const settori = [
+  "Ristorazione",
+  "Moda e Abbigliamento",
+  "Tecnologia",
+  "Salute e Benessere",
+  "Edilizia e Costruzioni",
+  "Commercio al dettaglio",
+  "Servizi professionali",
+  "Turismo e Ospitalità",
+  "Automotive",
+  "Altro",
+];
+
+// Configurazione testi modificabili
+const formContent = {
+  title: "Richiedi il tuo preventivo",
+  subtitle: "Compila il form e riceverai la tua bozza entro 24 ore",
+  submitButton: "Invia Richiesta",
+  submitButtonLoading: "Invio in corso...",
+  disclaimer: "* Campi obbligatori. I tuoi dati saranno trattati secondo la nostra privacy policy.",
+};
+
 interface FormData {
-  nome: string;
-  cognome: string;
+  nome_completo: string;
   nome_societa: string;
-  email: string;
-  telefono: string;
   settore: string;
-  servizi_offerti: string;
-  indirizzo: string;
-  colori_preferiti: string;
-  descrizione_business: string;
+  ha_sito: string;
+  telefono: string;
+  email: string;
 }
 
 const ContactForm = () => {
@@ -26,37 +51,33 @@ const ContactForm = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState<FormData>({
-    nome: "",
-    cognome: "",
+    nome_completo: "",
     nome_societa: "",
-    email: "",
-    telefono: "",
     settore: "",
-    servizi_offerti: "",
-    indirizzo: "",
-    colori_preferiti: "",
-    descrizione_business: "",
+    ha_sito: "",
+    telefono: "",
+    email: "",
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handleSelectChange = (name: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
   const isFormValid = () => {
     return (
-      formData.nome.trim() !== "" &&
-      formData.cognome.trim() !== "" &&
+      formData.nome_completo.trim() !== "" &&
       formData.nome_societa.trim() !== "" &&
-      formData.email.trim() !== "" &&
+      formData.settore !== "" &&
+      formData.ha_sito !== "" &&
       formData.telefono.trim() !== "" &&
-      formData.settore.trim() !== "" &&
-      formData.servizi_offerti.trim() !== "" &&
-      formData.indirizzo.trim() !== "" &&
-      formData.colori_preferiti.trim() !== "" &&
-      formData.descrizione_business.trim() !== ""
+      formData.email.trim() !== ""
     );
   };
 
@@ -75,14 +96,38 @@ const ContactForm = () => {
     setIsSubmitting(true);
 
     try {
+      // Splitta nome e cognome
+      const nameParts = formData.nome_completo.trim().split(" ");
+      const nome = nameParts[0] || "";
+      const cognome = nameParts.slice(1).join(" ") || "";
+
       // Save to database
-      const { error } = await supabase.from("leads").insert([formData]);
+      const { error } = await supabase.from("leads").insert([{
+        nome,
+        cognome: cognome || nome, // fallback if no cognome
+        nome_societa: formData.nome_societa,
+        email: formData.email,
+        telefono: formData.telefono,
+        settore: formData.settore,
+        servizi_offerti: formData.ha_sito === "si" ? "Ha già un sito web" : "Non ha un sito web",
+        indirizzo: "",
+        colori_preferiti: "",
+        descrizione_business: "",
+      }]);
 
       if (error) throw error;
 
       // Send email notification (fire and forget - don't block navigation)
       supabase.functions.invoke("send-lead-notification", {
-        body: formData,
+        body: {
+          nome,
+          cognome,
+          nome_societa: formData.nome_societa,
+          email: formData.email,
+          telefono: formData.telefono,
+          settore: formData.settore,
+          ha_sito: formData.ha_sito,
+        },
       }).catch((emailError) => {
         console.error("Failed to send email notification:", emailError);
       });
@@ -106,50 +151,38 @@ const ContactForm = () => {
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Richiedi il tuo preventivo
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up">
+            {formContent.title}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Compila il form e riceverai la tua bozza entro 24 ore
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-100">
+            {formContent.subtitle}
           </p>
         </div>
 
         {/* Form */}
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-xl mx-auto">
           <form
             onSubmit={handleSubmit}
-            className="bg-card rounded-2xl p-8 md:p-10 shadow-xl border border-border"
+            className="bg-card rounded-2xl p-8 md:p-10 shadow-xl border-2 border-primary/20 animate-fade-in-up animation-delay-200"
           >
-            <div className="grid sm:grid-cols-2 gap-6">
-              {/* Nome */}
+            <div className="space-y-6">
+              {/* Nome e Cognome */}
               <div className="space-y-2">
-                <Label htmlFor="nome">Nome *</Label>
+                <Label htmlFor="nome_completo">Nome e Cognome *</Label>
                 <Input
-                  id="nome"
-                  name="nome"
-                  value={formData.nome}
+                  id="nome_completo"
+                  name="nome_completo"
+                  value={formData.nome_completo}
                   onChange={handleChange}
-                  placeholder="Il tuo nome"
+                  placeholder="Mario Rossi"
                   required
+                  className="h-12"
                 />
               </div>
 
-              {/* Cognome */}
+              {/* Azienda */}
               <div className="space-y-2">
-                <Label htmlFor="cognome">Cognome *</Label>
-                <Input
-                  id="cognome"
-                  name="cognome"
-                  value={formData.cognome}
-                  onChange={handleChange}
-                  placeholder="Il tuo cognome"
-                  required
-                />
-              </div>
-
-              {/* Nome Società */}
-              <div className="space-y-2">
-                <Label htmlFor="nome_societa">Nome Società *</Label>
+                <Label htmlFor="nome_societa">Azienda *</Label>
                 <Input
                   id="nome_societa"
                   name="nome_societa"
@@ -157,6 +190,59 @@ const ContactForm = () => {
                   onChange={handleChange}
                   placeholder="Nome della tua azienda"
                   required
+                  className="h-12"
+                />
+              </div>
+
+              {/* Settore */}
+              <div className="space-y-2">
+                <Label htmlFor="settore">Settore *</Label>
+                <Select
+                  value={formData.settore}
+                  onValueChange={(value) => handleSelectChange("settore", value)}
+                >
+                  <SelectTrigger className="h-12 bg-background">
+                    <SelectValue placeholder="Seleziona il tuo settore" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-card border border-border">
+                    {settori.map((settore) => (
+                      <SelectItem key={settore} value={settore}>
+                        {settore}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Hai già un sito? */}
+              <div className="space-y-2">
+                <Label htmlFor="ha_sito">Hai già un sito web? *</Label>
+                <Select
+                  value={formData.ha_sito}
+                  onValueChange={(value) => handleSelectChange("ha_sito", value)}
+                >
+                  <SelectTrigger className="h-12 bg-background">
+                    <SelectValue placeholder="Seleziona un'opzione" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-card border border-border">
+                    <SelectItem value="si">Sì</SelectItem>
+                    <SelectItem value="no">No</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Telefono */}
+              <div className="space-y-2">
+                <Label htmlFor="telefono">Numero di telefono *</Label>
+                <Input
+                  id="telefono"
+                  name="telefono"
+                  type="tel"
+                  value={formData.telefono}
+                  onChange={handleChange}
+                  placeholder="+39 123 456 7890"
+                  required
+                  className="h-12"
                 />
               </div>
 
@@ -171,87 +257,7 @@ const ContactForm = () => {
                   onChange={handleChange}
                   placeholder="email@esempio.it"
                   required
-                />
-              </div>
-
-              {/* Telefono */}
-              <div className="space-y-2">
-                <Label htmlFor="telefono">Telefono *</Label>
-                <Input
-                  id="telefono"
-                  name="telefono"
-                  value={formData.telefono}
-                  onChange={handleChange}
-                  placeholder="+39 123 456 7890"
-                  required
-                />
-              </div>
-
-              {/* Settore */}
-              <div className="space-y-2">
-                <Label htmlFor="settore">Settore *</Label>
-                <Input
-                  id="settore"
-                  name="settore"
-                  value={formData.settore}
-                  onChange={handleChange}
-                  placeholder="Es. Ristorazione, Moda, Tech..."
-                  required
-                />
-              </div>
-
-              {/* Servizi Offerti */}
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="servizi_offerti">Servizi Offerti *</Label>
-                <Input
-                  id="servizi_offerti"
-                  name="servizi_offerti"
-                  value={formData.servizi_offerti}
-                  onChange={handleChange}
-                  placeholder="Descrivi brevemente i tuoi servizi"
-                  required
-                />
-              </div>
-
-              {/* Indirizzo */}
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="indirizzo">Indirizzo *</Label>
-                <Input
-                  id="indirizzo"
-                  name="indirizzo"
-                  value={formData.indirizzo}
-                  onChange={handleChange}
-                  placeholder="Via, Città, CAP"
-                  required
-                />
-              </div>
-
-              {/* Colori Preferiti */}
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="colori_preferiti">Colori Preferiti *</Label>
-                <Input
-                  id="colori_preferiti"
-                  name="colori_preferiti"
-                  value={formData.colori_preferiti}
-                  onChange={handleChange}
-                  placeholder="Es. Blu, Verde, Colori del tuo logo..."
-                  required
-                />
-              </div>
-
-              {/* Descrizione Business */}
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="descrizione_business">
-                  Descrizione del tuo Business *
-                </Label>
-                <Textarea
-                  id="descrizione_business"
-                  name="descrizione_business"
-                  value={formData.descrizione_business}
-                  onChange={handleChange}
-                  placeholder="Raccontaci della tua attività, i tuoi obiettivi e cosa ti aspetti dal sito..."
-                  rows={4}
-                  required
+                  className="h-12"
                 />
               </div>
             </div>
@@ -262,21 +268,21 @@ const ContactForm = () => {
                 type="submit"
                 size="lg"
                 disabled={isSubmitting || !isFormValid()}
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6 shadow-glow"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6 shadow-glow transition-all hover:scale-105"
               >
                 {isSubmitting ? (
                   <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                    Invio in corso...
+                    {formContent.submitButtonLoading}
                   </>
                 ) : (
-                  "Invia Richiesta"
+                  formContent.submitButton
                 )}
               </Button>
             </div>
 
             <p className="text-sm text-muted-foreground text-center mt-4">
-              * Campi obbligatori. I tuoi dati saranno trattati secondo la nostra privacy policy.
+              {formContent.disclaimer}
             </p>
           </form>
         </div>

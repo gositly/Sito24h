@@ -2,21 +2,16 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-sito24h.png";
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navLinks = [{
-    label: "Come funziona",
-    href: "#come-funziona"
-  }, {
-    label: "Cosa include",
-    href: "#cosa-include"
-  }, {
-    label: "Pricing",
-    href: "#pricing"
-  }, {
-    label: "Contatti",
-    href: "#footer"
-  }];
+  const navLinks = [
+    { label: "Chi siamo", href: "#chi-siamo" },
+    { label: "Come funziona", href: "#come-funziona" },
+    { label: "Vantaggi", href: "#vantaggi" },
+    { label: "Pricing", href: "#pricing" },
+    { label: "Contatti", href: "#footer" },
+  ];
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
     if (element) {
@@ -31,10 +26,10 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <div className="bg-white rounded-lg p-1">
-              <img src={logo} alt="Sito24H" className="h-8 w-auto object-contain" />
+            <div className="bg-white rounded-lg p-1.5 shadow-sm">
+              <img src={logo} alt="Sito24H" className="h-10 md:h-12 w-auto object-contain" />
             </div>
-            <span className="text-xl font-bold text-foreground">Sito24H</span>
+            <span className="text-xl md:text-2xl font-bold text-foreground">Sito24H</span>
           </div>
 
           {/* Desktop Navigation */}
@@ -46,8 +41,12 @@ const Header = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button onClick={() => scrollToSection("#form")} className="bg-primary hover:bg-primary/90 text-primary-foreground">
-              Inizia Ora
+            <Button 
+              onClick={() => scrollToSection("#form")} 
+              size="lg"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 text-base font-semibold border-2 border-primary-foreground/20 shadow-glow transition-all hover:scale-105"
+            >
+              Richiedi informazioni
             </Button>
           </div>
 
@@ -63,8 +62,12 @@ const Header = () => {
               {navLinks.map(link => <button key={link.href} onClick={() => scrollToSection(link.href)} className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium text-left py-2">
                   {link.label}
                 </button>)}
-              <Button onClick={() => scrollToSection("#form")} className="bg-primary hover:bg-primary/90 text-primary-foreground w-full mt-2">
-                Inizia Ora
+              <Button 
+                onClick={() => scrollToSection("#form")} 
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground w-full mt-2 border-2 border-primary-foreground/20 font-semibold"
+              >
+                Richiedi informazioni
               </Button>
             </div>
           </nav>}
