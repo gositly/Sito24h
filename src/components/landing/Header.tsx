@@ -34,7 +34,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20 bg-primary-foreground">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <div className="bg-white rounded-lg p-1.5 shadow-sm">
+            <div className="rounded-lg p-1.5 shadow-sm bg-primary-foreground">
               <img alt="Sito24H" className="h-10 md:h-12 w-auto object-contain" src="/lovable-uploads/49a9b9f6-b7da-4f0b-a3e3-17cd2011172e.jpg" />
             </div>
             <span className="text-xl md:text-2xl font-bold text-foreground">Sito24H</span>
