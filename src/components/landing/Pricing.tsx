@@ -19,7 +19,7 @@ const plans = [
   {
     name: "Sito Completo + Branding",
     price: "399",
-    description: "Sito completo, Restyling Logo e Company Profile",
+    description: "Sito completo, Restyling Logo e Servizi aggiuntivi",
     features: [
       "Design premium personalizzato",
       "Restyling del logo aziendale",
