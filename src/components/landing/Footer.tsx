@@ -57,7 +57,9 @@ const Footer = () => {
             {footerContent.poweredBy}
           </p>
           <p className="text-navy-foreground/50 text-xs mt-2">
-            {footerContent.legalInfo}
+            © 2025 MS HOLDING SRLS | All Right Reserved.
+            <br />
+            C.F. e P.IVA 17947571000 Sede Legale: Via Giacomo Peroni 130, Roma Rm 00131
           </p>
         </div>
 

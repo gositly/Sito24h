@@ -24,10 +24,8 @@ const AboutUs = () => {
       <div className="container mx-auto px-4">
         {/* Logo e titolo */}
         <div className="text-center mb-12">
-          <div className="flex justify-center mb-6">
-            <div className="bg-white rounded-2xl p-4 shadow-lg animate-fade-in-up">
-              <img alt="Sito24H Logo" className="h-16 md:h-20 w-auto object-contain" src="/lovable-uploads/2a3a8c4f-3668-4175-a05e-87ec6c7462b7.jpg" />
-            </div>
+          <div className="flex justify-center mb-6 animate-fade-in-up">
+            <img alt="Sito24H Logo" className="h-20 md:h-24 w-auto object-contain" src="/lovable-uploads/2a3a8c4f-3668-4175-a05e-87ec6c7462b7.jpg" />
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up animation-delay-100">
             {aboutContent.title}
