@@ -1,18 +1,21 @@
 import { Button } from "@/components/ui/button";
-import { Check, Star } from "lucide-react";
+import { Check, Star, Code } from "lucide-react";
 
+// Configurazione piani modificabili
 const plans = [
   {
     name: "Sito Web",
     price: "299",
     description: "Ideale per presentare la tua attività",
     features: [
-      "Design responsive",
-      "Form di contatto",
+      "Design personalizzato",
       "Ottimizzazione SEO base",
+      "Visualizzazione su tutti i dispositivi",
+      "Form di contatto",
       "Hosting 12 mesi incluso",
     ],
     recommended: false,
+    ctaType: "form" as const,
   },
   {
     name: "Sito Completo + Branding",
@@ -24,11 +27,33 @@ const plans = [
       "Company Profile",
       "Ottimizzazione SEO avanzata",
       "Hosting 12 mesi incluso",
-      "Formazione e supporto",
+      "Supporto dedicato",
     ],
     recommended: true,
+    ctaType: "form" as const,
+  },
+  {
+    name: "Software Personalizzato",
+    price: "699",
+    pricePrefix: "a partire da",
+    description: "Soluzioni su misura per esigenze complesse",
+    features: [
+      "Analisi requisiti dedicata",
+      "Sviluppo custom",
+      "Integrazioni personalizzate",
+      "Formazione completa",
+      "Supporto prioritario",
+    ],
+    recommended: false,
+    ctaType: "email" as const,
+    icon: Code,
   },
 ];
+
+const sectionContent = {
+  title: "Scegli il piano giusto per te",
+  subtitle: "Prezzi trasparenti, nessun costo nascosto",
+};
 
 const Pricing = () => {
   const scrollToForm = () => {
@@ -38,29 +63,34 @@ const Pricing = () => {
     }
   };
 
+  const handleEmailClick = () => {
+    window.location.href = "mailto:info@sito24h.com?subject=Richiesta%20informazioni%20Software%20Personalizzato";
+  };
+
   return (
     <section id="pricing" className="py-20 md:py-28 bg-secondary">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Scegli il piano giusto per te
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up">
+            {sectionContent.title}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Prezzi trasparenti, nessun costo nascosto
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-100">
+            {sectionContent.subtitle}
           </p>
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {plans.map((plan) => (
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+          {plans.map((plan, index) => (
             <div
               key={plan.name}
-              className={`relative bg-card rounded-2xl p-8 shadow-lg border-2 transition-all duration-300 hover:shadow-xl ${
+              className={`relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 transition-all duration-300 hover:shadow-xl animate-fade-in-up ${
                 plan.recommended
-                  ? "border-primary scale-105"
+                  ? "border-primary scale-105 z-10"
                   : "border-border hover:-translate-y-1"
               }`}
+              style={{ animationDelay: `${(index + 2) * 100}ms` }}
             >
               {/* Recommended Badge */}
               {plan.recommended && (
@@ -71,45 +101,63 @@ const Pricing = () => {
               )}
 
               {/* Plan Header */}
-              <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold text-foreground mb-2">
+              <div className="text-center mb-6">
+                {plan.icon && (
+                  <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center mx-auto mb-4">
+                    <plan.icon className="w-6 h-6 text-primary" />
+                  </div>
+                )}
+                <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
                   {plan.name}
                 </h3>
                 <p className="text-muted-foreground text-sm mb-4">
                   {plan.description}
                 </p>
-                <div className="flex items-baseline justify-center gap-1">
+                <div className="flex flex-col items-center justify-center">
+                  {plan.pricePrefix && (
+                    <span className="text-sm text-muted-foreground">{plan.pricePrefix}</span>
+                  )}
                   <span className="text-4xl font-bold text-foreground">
                     €{plan.price}
                   </span>
-                  <span className="text-muted-foreground">/una tantum</span>
                 </div>
               </div>
 
               {/* Features */}
-              <ul className="space-y-4 mb-8">
+              <ul className="space-y-3 mb-8">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-3">
                     <div className="w-5 h-5 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                       <Check className="w-3 h-3 text-success" />
                     </div>
-                    <span className="text-foreground">{feature}</span>
+                    <span className="text-foreground text-sm">{feature}</span>
                   </li>
                 ))}
               </ul>
 
               {/* CTA Button */}
-              <Button
-                onClick={scrollToForm}
-                size="lg"
-                className={`w-full ${
-                  plan.recommended
-                    ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow"
-                    : "bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary"
-                }`}
-              >
-                Richiedi Preventivo
-              </Button>
+              {plan.ctaType === "form" ? (
+                <Button
+                  onClick={scrollToForm}
+                  size="lg"
+                  className={`w-full transition-all hover:scale-105 ${
+                    plan.recommended
+                      ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow"
+                      : "bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary"
+                  }`}
+                >
+                  Richiedi preventivo
+                </Button>
+              ) : (
+                <Button
+                  onClick={handleEmailClick}
+                  size="lg"
+                  variant="outline"
+                  className="w-full border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all hover:scale-105"
+                >
+                  Contattaci
+                </Button>
+              )}
             </div>
           ))}
         </div>
