@@ -12,23 +12,17 @@ const footerContent = {
   copyright: `© ${new Date().getFullYear()} Sito24H. Tutti i diritti riservati.`,
   socialLinks: {
     instagram: "https://instagram.com/sito24h",
-    facebook: "https://facebook.com/sito24h",
-  },
+    facebook: "https://facebook.com/sito24h"
+  }
 };
-
 const Footer = () => {
-  return (
-    <footer id="footer" className="bg-navy py-12 md:py-16">
+  return <footer id="footer" className="bg-navy py-12 md:py-16">
       <div className="container mx-auto px-4">
         {/* Main Content */}
         <div className="flex flex-col items-center text-center mb-10">
           {/* Logo - Più visibile */}
           <div className="bg-white rounded-2xl p-4 shadow-lg mb-6">
-            <img 
-              src={logo} 
-              alt={footerContent.companyName} 
-              className="h-16 md:h-20 w-auto object-contain" 
-            />
+            <img alt={footerContent.companyName} className="h-16 md:h-20 w-auto object-contain" src="/lovable-uploads/7c784668-c692-43c2-bbd8-b0881a7aa668.jpg" />
           </div>
           
           {/* Company Name */}
@@ -42,32 +36,17 @@ const Footer = () => {
           </p>
 
           {/* Email - Cliccabile */}
-          <a
-            href={`mailto:${footerContent.email}`}
-            className="flex items-center gap-2 text-navy-foreground hover:text-primary transition-colors text-base font-medium mb-6"
-          >
+          <a href={`mailto:${footerContent.email}`} className="flex items-center gap-2 text-navy-foreground hover:text-primary transition-colors text-base font-medium mb-6">
             <Mail className="w-5 h-5" />
             {footerContent.email}
           </a>
 
           {/* Social Icons */}
           <div className="flex gap-4 mb-8">
-            <a
-              href={footerContent.socialLinks.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-navy-foreground/10 flex items-center justify-center hover:bg-primary transition-all duration-300 hover:scale-110 group"
-              aria-label="Instagram"
-            >
+            <a href={footerContent.socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-navy-foreground/10 flex items-center justify-center hover:bg-primary transition-all duration-300 hover:scale-110 group" aria-label="Instagram">
               <Instagram className="w-6 h-6 text-navy-foreground group-hover:text-primary-foreground" />
             </a>
-            <a
-              href={footerContent.socialLinks.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-navy-foreground/10 flex items-center justify-center hover:bg-primary transition-all duration-300 hover:scale-110 group"
-              aria-label="Facebook"
-            >
+            <a href={footerContent.socialLinks.facebook} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-navy-foreground/10 flex items-center justify-center hover:bg-primary transition-all duration-300 hover:scale-110 group" aria-label="Facebook">
               <Facebook className="w-6 h-6 text-navy-foreground group-hover:text-primary-foreground" />
             </a>
           </div>
@@ -95,8 +74,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };
-
 export default Footer;
