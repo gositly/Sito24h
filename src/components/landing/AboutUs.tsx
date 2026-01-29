@@ -25,7 +25,7 @@ const boxes = [
   },
   {
     icon: Zap,
-    title: "Velocità di presa in carico",
+    title: "Velocità",
     items: [
       "Analisi rapida del progetto",
       "Avvio immediato",
