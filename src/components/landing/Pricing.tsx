@@ -11,11 +11,10 @@ const plans = [
       "Design personalizzato",
       "Ottimizzazione SEO base",
       "Visualizzazione su tutti i dispositivi",
-      "Form di contatto",
-      "Hosting 12 mesi incluso",
     ],
     recommended: false,
     ctaType: "form" as const,
+    ctaText: "Richiedi preventivo",
   },
   {
     name: "Sito Completo + Branding",
@@ -24,13 +23,12 @@ const plans = [
     features: [
       "Design premium personalizzato",
       "Restyling del logo aziendale",
-      "Company Profile",
-      "Ottimizzazione SEO avanzata",
-      "Hosting 12 mesi incluso",
+      "Servizi digitali aggiuntivi nel sito",
       "Supporto dedicato",
     ],
     recommended: true,
     ctaType: "form" as const,
+    ctaText: "Richiedi preventivo",
   },
   {
     name: "Software Personalizzato",
@@ -46,6 +44,7 @@ const plans = [
     ],
     recommended: false,
     ctaType: "email" as const,
+    ctaText: "Contattaci",
     icon: Code,
   },
 ];
@@ -85,10 +84,10 @@ const Pricing = () => {
           {plans.map((plan, index) => (
             <div
               key={plan.name}
-              className={`relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 transition-all duration-300 hover:shadow-xl animate-fade-in-up ${
+              className={`relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 transition-all duration-500 hover:shadow-2xl animate-fade-in-up group ${
                 plan.recommended
                   ? "border-primary scale-105 z-10"
-                  : "border-border hover:-translate-y-1"
+                  : "border-border hover:-translate-y-2 hover:border-primary/50"
               }`}
               style={{ animationDelay: `${(index + 2) * 100}ms` }}
             >
@@ -140,22 +139,22 @@ const Pricing = () => {
                 <Button
                   onClick={scrollToForm}
                   size="lg"
-                  className={`w-full transition-all hover:scale-105 ${
+                  className={`w-full transition-all duration-300 hover:scale-105 hover:shadow-lg ${
                     plan.recommended
                       ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow"
                       : "bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary"
                   }`}
                 >
-                  Richiedi preventivo
+                  {plan.ctaText}
                 </Button>
               ) : (
                 <Button
                   onClick={handleEmailClick}
                   size="lg"
                   variant="outline"
-                  className="w-full border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all hover:scale-105"
+                  className="w-full border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-105 hover:shadow-lg"
                 >
-                  Contattaci
+                  {plan.ctaText}
                 </Button>
               )}
             </div>

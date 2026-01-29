@@ -34,10 +34,10 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <div className="bg-white rounded-lg p-1.5 shadow-sm">
-              <img alt="Sito24H" className="h-10 md:h-12 w-auto object-contain" src="/lovable-uploads/49a9b9f6-b7da-4f0b-a3e3-17cd2011172e.jpg" />
+            <div className="bg-white rounded-lg p-2 shadow-sm">
+              <img alt="Sito24H" className="h-12 md:h-14 w-auto object-contain" src="/lovable-uploads/49a9b9f6-b7da-4f0b-a3e3-17cd2011172e.jpg" />
             </div>
-            <span className="text-xl md:text-2xl font-bold text-foreground">Sito24H</span>
+            <span className="text-2xl md:text-3xl font-bold text-foreground">Sito24H</span>
           </div>
 
           {/* Desktop Navigation */}
