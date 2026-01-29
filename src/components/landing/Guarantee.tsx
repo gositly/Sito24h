@@ -9,7 +9,7 @@ const guaranteeContent = {
 const guaranteePoints = [
   "Bozza visiva entro 24 ore dalla richiesta",
   "Soddisfatto o rimborsato al 100%",
-  "Pagamento solo in caso di soddisfazione del cliente",
+  "Pagamento solo in caso di soddisfazione",
   "Revisioni gratuite incluse nel preventivo",
 ];
 
