@@ -53,10 +53,10 @@ const Footer = () => {
           </div>
 
           {/* Powered By */}
-          <p className="text-navy-foreground/50 text-sm">
+          <p className="text-navy-foreground/50 text-sm my-0 mb-[5px]">
             {footerContent.poweredBy}
           </p>
-          <p className="text-navy-foreground/50 text-xs mt-2">
+          <p className="text-navy-foreground/50 text-xs mt-2 my-[10px]">
             © 2025 MS HOLDING SRLS | All Right Reserved.
             <br />
             C.F. e P.IVA 17947571000 Sede Legale: Via Giacomo Peroni 130, Roma Rm 00131
