@@ -1,4 +1,5 @@
 import { Resend } from "https://esm.sh/resend@2.0.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -21,6 +22,54 @@ interface LeadData {
   descrizione_business?: string;
 }
 
+// HTML escape function to prevent XSS in email templates
+const escapeHtml = (text: string | undefined | null): string => {
+  if (!text) return '';
+  const map: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return String(text).replace(/[&<>"']/g, m => map[m]);
+};
+
+// Simple in-memory rate limiting (per function instance)
+const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
+const RATE_LIMIT_MAX = 5; // Max requests per window
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+
+const checkRateLimit = (identifier: string): boolean => {
+  const now = Date.now();
+  const entry = rateLimitMap.get(identifier);
+  
+  if (!entry || now > entry.resetTime) {
+    rateLimitMap.set(identifier, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+  
+  if (entry.count >= RATE_LIMIT_MAX) {
+    return false;
+  }
+  
+  entry.count++;
+  return true;
+};
+
+// Email format validation
+const isValidEmail = (email: string): boolean => {
+  const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+  return emailRegex.test(email);
+};
+
+// Input length validation
+const MAX_FIELD_LENGTH = 500;
+const validateFieldLength = (value: string | undefined, maxLength: number = MAX_FIELD_LENGTH): boolean => {
+  if (!value) return true;
+  return value.length <= maxLength;
+};
+
 const handler = async (req: Request): Promise<Response> => {
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
@@ -28,14 +77,74 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
+    // Verify the request has the Supabase anon key (basic auth check)
+    const authHeader = req.headers.get('authorization');
+    const apiKey = req.headers.get('apikey');
+    
+    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY');
+    
+    // Check if either the Authorization header or apikey header contains a valid key
+    const hasValidAuth = 
+      (authHeader && authHeader.includes(supabaseAnonKey || '')) ||
+      (apiKey === supabaseAnonKey);
+    
+    if (!hasValidAuth) {
+      console.error("Unauthorized request - missing or invalid API key");
+      return new Response(
+        JSON.stringify({ error: "Unauthorized" }),
+        { status: 401, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
     const leadData: LeadData = await req.json();
+
+    // Rate limiting by email to prevent abuse
+    if (!checkRateLimit(leadData.email || 'unknown')) {
+      console.error("Rate limit exceeded for:", leadData.email);
+      return new Response(
+        JSON.stringify({ error: "Troppe richieste. Riprova più tardi." }),
+        { status: 429, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
 
     // Validate required fields
     if (!leadData.nome || !leadData.cognome || !leadData.email) {
       throw new Error("Campi obbligatori mancanti: nome, cognome, email");
     }
 
-    // Email to admin with lead details
+    // Validate email format
+    if (!isValidEmail(leadData.email)) {
+      throw new Error("Formato email non valido");
+    }
+
+    // Validate field lengths to prevent abuse
+    const fieldsToValidate = [
+      leadData.nome, leadData.cognome, leadData.email, leadData.nome_societa,
+      leadData.telefono, leadData.settore, leadData.servizi_offerti,
+      leadData.indirizzo, leadData.colori_preferiti, leadData.descrizione_business
+    ];
+    
+    for (const field of fieldsToValidate) {
+      if (!validateFieldLength(field)) {
+        throw new Error("I campi non possono superare i 500 caratteri");
+      }
+    }
+
+    // Sanitize all user inputs for safe HTML embedding
+    const sanitizedData = {
+      nome: escapeHtml(leadData.nome),
+      cognome: escapeHtml(leadData.cognome),
+      email: escapeHtml(leadData.email),
+      nome_societa: escapeHtml(leadData.nome_societa),
+      telefono: escapeHtml(leadData.telefono),
+      settore: escapeHtml(leadData.settore),
+      servizi_offerti: escapeHtml(leadData.servizi_offerti),
+      indirizzo: escapeHtml(leadData.indirizzo),
+      colori_preferiti: escapeHtml(leadData.colori_preferiti),
+      descrizione_business: escapeHtml(leadData.descrizione_business),
+    };
+
+    // Email to admin with lead details (using sanitized data)
     const adminEmailHtml = `
       <!DOCTYPE html>
       <html>
@@ -62,59 +171,59 @@ const handler = async (req: Request): Promise<Response> => {
             <div class="highlight">
               <div class="field">
                 <div class="label">Nome Completo</div>
-                <div class="value" style="font-size: 18px; font-weight: 600;">${leadData.nome} ${leadData.cognome}</div>
+                <div class="value" style="font-size: 18px; font-weight: 600;">${sanitizedData.nome} ${sanitizedData.cognome}</div>
               </div>
               <div class="field">
                 <div class="label">Email</div>
-                <div class="value"><a href="mailto:${leadData.email}" style="color: #3b82f6;">${leadData.email}</a></div>
+                <div class="value"><a href="mailto:${sanitizedData.email}" style="color: #3b82f6;">${sanitizedData.email}</a></div>
               </div>
-              ${leadData.telefono ? `
+              ${sanitizedData.telefono ? `
               <div class="field">
                 <div class="label">Telefono</div>
-                <div class="value"><a href="tel:${leadData.telefono}" style="color: #3b82f6;">${leadData.telefono}</a></div>
+                <div class="value"><a href="tel:${sanitizedData.telefono}" style="color: #3b82f6;">${sanitizedData.telefono}</a></div>
               </div>
               ` : ''}
             </div>
             
-            ${leadData.nome_societa ? `
+            ${sanitizedData.nome_societa ? `
             <div class="field">
               <div class="label">Nome Società</div>
-              <div class="value">${leadData.nome_societa}</div>
+              <div class="value">${sanitizedData.nome_societa}</div>
             </div>
             ` : ''}
             
-            ${leadData.settore ? `
+            ${sanitizedData.settore ? `
             <div class="field">
               <div class="label">Settore</div>
-              <div class="value">${leadData.settore}</div>
+              <div class="value">${sanitizedData.settore}</div>
             </div>
             ` : ''}
             
-            ${leadData.servizi_offerti ? `
+            ${sanitizedData.servizi_offerti ? `
             <div class="field">
               <div class="label">Servizi Offerti</div>
-              <div class="value">${leadData.servizi_offerti}</div>
+              <div class="value">${sanitizedData.servizi_offerti}</div>
             </div>
             ` : ''}
             
-            ${leadData.indirizzo ? `
+            ${sanitizedData.indirizzo ? `
             <div class="field">
               <div class="label">Indirizzo</div>
-              <div class="value">${leadData.indirizzo}</div>
+              <div class="value">${sanitizedData.indirizzo}</div>
             </div>
             ` : ''}
             
-            ${leadData.colori_preferiti ? `
+            ${sanitizedData.colori_preferiti ? `
             <div class="field">
               <div class="label">Colori Preferiti</div>
-              <div class="value">${leadData.colori_preferiti}</div>
+              <div class="value">${sanitizedData.colori_preferiti}</div>
             </div>
             ` : ''}
             
-            ${leadData.descrizione_business ? `
+            ${sanitizedData.descrizione_business ? `
             <div class="field">
               <div class="label">Descrizione Business</div>
-              <div class="value">${leadData.descrizione_business}</div>
+              <div class="value">${sanitizedData.descrizione_business}</div>
             </div>
             ` : ''}
             
@@ -131,8 +240,8 @@ const handler = async (req: Request): Promise<Response> => {
     // Send email to admin
     const emailResponse = await resend.emails.send({
       from: "Sito24H <onboarding@resend.dev>",
-      to: ["info@sito24h.it"], // Replace with your actual email
-      subject: `Nuovo Lead: ${leadData.nome} ${leadData.cognome} - ${leadData.nome_societa || 'Privato'}`,
+      to: ["info@sito24h.it"],
+      subject: `Nuovo Lead: ${sanitizedData.nome} ${sanitizedData.cognome} - ${sanitizedData.nome_societa || 'Privato'}`,
       html: adminEmailHtml,
     });
 
