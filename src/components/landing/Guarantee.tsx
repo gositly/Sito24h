@@ -19,7 +19,7 @@ const Guarantee = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
           {/* Icon */}
-          <div className="w-24 h-24 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-8 animate-fade-in-up shadow-lg">
+          <div className="w-24 h-24 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-8 animate-fade-in-up shadow-lg transition-transform duration-300 hover:scale-110">
             <ShieldCheck className="w-12 h-12 text-primary" />
           </div>
 
@@ -32,7 +32,7 @@ const Guarantee = () => {
           </p>
 
           {/* Guarantee Points */}
-          <div className="bg-card rounded-2xl p-8 md:p-10 shadow-lg border border-border animate-fade-in-up animation-delay-300">
+          <div className="bg-card rounded-2xl p-8 md:p-10 shadow-lg border border-border animate-fade-in-up animation-delay-300 transition-all duration-300 hover:shadow-xl hover:border-primary/30">
             <div className="grid sm:grid-cols-2 gap-4 text-left">
               {guaranteePoints.map((point, index) => (
                 <div 

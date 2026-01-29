@@ -7,6 +7,7 @@ import CookiePolicyDialog from "./CookiePolicyDialog";
 const footerContent = {
   companyName: "Sito24H",
   poweredBy: "Sito24h powered by MS HOLDING SRLS",
+  legalInfo: "© 2025 MS HOLDING SRLS | All Right Reserved. C.F. e P.IVA 17947571000 Sede Legale: Via Giacomo Peroni 130, Roma Rm 00131",
   email: "info@sito24h.com",
   description: "Il tuo sito web pronto in 24 ore. Design professionale, veloce e garantito.",
   copyright: `© ${new Date().getFullYear()} Sito24H. Tutti i diritti riservati.`,
@@ -21,8 +22,8 @@ const Footer = () => {
         {/* Main Content */}
         <div className="flex flex-col items-center text-center mb-10">
           {/* Logo - Più visibile */}
-          <div className="bg-white rounded-2xl p-4 shadow-lg mb-6">
-            <img alt={footerContent.companyName} className="h-16 md:h-20 w-auto object-contain" src="/lovable-uploads/7c784668-c692-43c2-bbd8-b0881a7aa668.jpg" />
+          <div className="bg-white rounded-2xl p-4 shadow-lg mb-6 transition-transform duration-300 hover:scale-105">
+            <img alt={footerContent.companyName} className="h-20 md:h-24 w-auto object-contain" src="/lovable-uploads/7c784668-c692-43c2-bbd8-b0881a7aa668.jpg" />
           </div>
           
           {/* Company Name */}
@@ -54,6 +55,9 @@ const Footer = () => {
           {/* Powered By */}
           <p className="text-navy-foreground/50 text-sm">
             {footerContent.poweredBy}
+          </p>
+          <p className="text-navy-foreground/50 text-xs mt-2">
+            {footerContent.legalInfo}
           </p>
         </div>
 
