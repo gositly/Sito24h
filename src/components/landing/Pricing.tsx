@@ -14,33 +14,38 @@ const plans = [
     ],
     recommended: false,
     ctaType: "form" as const,
-    ctaText: "Richiedi preventivo",
+    ctaText: "Richiedi informazioni",
   },
   {
-    name: "Sito Completo + Branding",
+    name: "Sito Premium",
     price: "399",
+    originalPrice: "499",
     description: "Sito completo, Restyling Logo e Servizi aggiuntivi",
     features: [
       "Design premium personalizzato",
       "Restyling del logo aziendale",
       "Servizi digitali aggiuntivi nel sito",
       "Supporto dedicato",
+      "12 mesi di assistenza",
     ],
     recommended: true,
     ctaType: "form" as const,
-    ctaText: "Richiedi preventivo",
+    ctaText: "Richiedi informazioni",
   },
   {
     name: "Software Personalizzato",
-    price: "699",
+    price: "999",
+    originalPrice: "1199",
     pricePrefix: "a partire da",
     description: "Soluzioni su misura per esigenze complesse",
     features: [
       "Analisi requisiti dedicata",
-      "Sviluppo custom",
+      "Software su misura (CRM, gestione appuntamenti, marketplace)",
       "Integrazioni personalizzate",
       "Formazione completa",
       "Supporto prioritario",
+      "Applicazioni mobile iOS e Android",
+      "Aggiornamenti inclusi",
     ],
     recommended: false,
     ctaType: "email" as const,
@@ -84,12 +89,12 @@ const Pricing = () => {
           {plans.map((plan, index) => (
             <div
               key={plan.name}
-              className={`relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 transition-all duration-500 hover:shadow-2xl animate-fade-in-up group ${
+              className={`relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 transition-all duration-200 hover:shadow-2xl animate-fade-in-up group ${
                 plan.recommended
-                  ? "border-primary scale-105 z-10"
+                  ? "border-primary scale-105 z-10 animate-bounce-card"
                   : "border-border hover:-translate-y-2 hover:border-primary/50"
               }`}
-              style={{ animationDelay: `${(index + 2) * 100}ms` }}
+              style={{ animationDelay: `${(index + 2) * 80}ms` }}
             >
               {/* Recommended Badge */}
               {plan.recommended && (
@@ -116,9 +121,17 @@ const Pricing = () => {
                   {plan.pricePrefix && (
                     <span className="text-sm text-muted-foreground">{plan.pricePrefix}</span>
                   )}
-                  <span className="text-4xl font-bold text-foreground">
-                    €{plan.price}
-                  </span>
+                  {plan.originalPrice && (
+                    <span className="text-lg text-muted-foreground line-through">
+                      €{plan.originalPrice}
+                    </span>
+                  )}
+                  <div className="flex items-baseline gap-1">
+                    <span className={`text-4xl font-bold ${plan.recommended ? 'text-primary' : 'text-foreground'}`}>
+                      €{plan.price}
+                    </span>
+                    <span className="text-sm text-muted-foreground">+ IVA</span>
+                  </div>
                 </div>
               </div>
 
@@ -139,7 +152,7 @@ const Pricing = () => {
                 <Button
                   onClick={scrollToForm}
                   size="lg"
-                  className={`w-full transition-all duration-300 hover:scale-105 hover:shadow-lg ${
+                  className={`w-full transition-all duration-200 hover:scale-105 hover:shadow-lg ${
                     plan.recommended
                       ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow"
                       : "bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary"
@@ -152,7 +165,7 @@ const Pricing = () => {
                   onClick={handleEmailClick}
                   size="lg"
                   variant="outline"
-                  className="w-full border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                  className="w-full border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 hover:scale-105 hover:shadow-lg"
                 >
                   {plan.ctaText}
                 </Button>

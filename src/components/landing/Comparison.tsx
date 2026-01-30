@@ -38,7 +38,7 @@ const Comparison = () => {
           <div className="bg-card rounded-2xl p-8 shadow-lg border-2 border-primary animate-fade-in-up animation-delay-200">
             <div className="text-center mb-6">
               <span className="inline-block bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium mb-4">
-                Sito24H
+                Sito24h
               </span>
               <h3 className="text-xl font-bold text-foreground">I nostri vantaggi</h3>
             </div>
@@ -47,7 +47,7 @@ const Comparison = () => {
                 <li
                   key={pro.label}
                   className="flex items-start gap-3 animate-fade-in-up"
-                  style={{ animationDelay: `${(index + 3) * 100}ms` }}
+                  style={{ animationDelay: `${(index + 3) * 80}ms` }}
                 >
                   <div className="w-6 h-6 rounded-full bg-success flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Check className="w-4 h-4 text-success-foreground" />
@@ -74,7 +74,7 @@ const Comparison = () => {
                 <li
                   key={con.label}
                   className="flex items-start gap-3 animate-fade-in-up"
-                  style={{ animationDelay: `${(index + 4) * 100}ms` }}
+                  style={{ animationDelay: `${(index + 4) * 80}ms` }}
                 >
                   <div className="w-6 h-6 rounded-full bg-destructive/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <X className="w-4 h-4 text-destructive" />

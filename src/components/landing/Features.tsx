@@ -6,13 +6,14 @@ import {
   BarChart, 
   Zap 
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 // Configurazione vantaggi modificabili
 const features = [
   {
     icon: Globe,
     title: "Dominio personalizzato",
-    description: "Dominio personalizzato incluso gratuitamente",
+    description: "Dominio personalizzato incluso",
   },
   {
     icon: PenTool,
@@ -42,11 +43,18 @@ const features = [
 ];
 
 const sectionContent = {
-  title: "I vantaggi di Sito24H",
+  title: "I vantaggi di Sito24h",
   subtitle: "Tutto quello che ti serve per un sito web professionale",
 };
 
 const Features = () => {
+  const scrollToForm = () => {
+    const element = document.querySelector("#form");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section id="vantaggi" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4">
@@ -65,11 +73,11 @@ const Features = () => {
           {features.map((feature, index) => (
             <div
               key={feature.title}
-              className="bg-card rounded-2xl p-6 md:p-8 shadow-md border border-border hover:shadow-lg hover:-translate-y-2 transition-all duration-300 animate-fade-in-up"
-              style={{ animationDelay: `${(index + 2) * 100}ms` }}
+              className="bg-card rounded-2xl p-6 md:p-8 shadow-md border border-border hover:shadow-lg hover:-translate-y-2 transition-all duration-200 animate-fade-in-up text-center"
+              style={{ animationDelay: `${(index + 2) * 80}ms` }}
             >
-              <div className="w-14 h-14 rounded-xl bg-accent flex items-center justify-center mb-5">
-                <feature.icon className="w-7 h-7 text-primary" />
+              <div className="w-16 h-16 rounded-xl bg-accent flex items-center justify-center mb-5 mx-auto">
+                <feature.icon className="w-8 h-8 text-primary" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">
                 {feature.title}
@@ -79,6 +87,17 @@ const Features = () => {
               </p>
             </div>
           ))}
+        </div>
+
+        {/* CTA */}
+        <div className="text-center mt-12 animate-fade-in-up animation-delay-300">
+          <Button
+            onClick={scrollToForm}
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg shadow-glow transition-all duration-200 hover:scale-105"
+          >
+            Richiedi informazioni
+          </Button>
         </div>
       </div>
     </section>

@@ -1,23 +1,12 @@
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-image.png";
 
 // Configurazione testi modificabili
 const heroContent = {
   headline: "Il tuo sito web pronto in 24 ore a soli 299€",
-  subheadline: "Ricevi una bozza visiva in sole 24 ore, se ti piace lo acquisti, altrimenti non paghi nulla",
-  ctaPrimary: "Richiedi Preventivo",
-  ctaSecondary: "Come funziona",
+  subheadline: "Ricevi un link di test in sole 24 ore, se ti piace lo acquisti, altrimenti non paghi nulla",
 };
 
 const Hero = () => {
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Hero image as background */}
@@ -39,29 +28,9 @@ const Hero = () => {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-navy-foreground mb-6 animate-fade-in-up drop-shadow-lg">
             {heroContent.headline}
           </h1>
-          <p className="text-lg md:text-xl text-navy-foreground/90 mb-8 animate-fade-in-up animation-delay-100 drop-shadow-md">
+          <p className="text-lg md:text-xl text-navy-foreground/90 animate-fade-in-up animation-delay-100 drop-shadow-md">
             {heroContent.subheadline}
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animation-delay-200">
-            <Button
-              size="lg"
-              onClick={() => scrollToSection("#form")}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg px-8 py-6 shadow-glow transition-all hover:scale-105 border-2 border-primary-foreground/20"
-            >
-              {heroContent.ctaPrimary}
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-            <Button
-              size="lg"
-              onClick={() => scrollToSection("#come-funziona")}
-              variant="outline"
-              className="bg-transparent border-2 border-navy-foreground text-navy-foreground hover:bg-navy-foreground/10 text-lg px-8 py-6 transition-all hover:scale-105"
-            >
-              {heroContent.ctaSecondary}
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </div>
         </div>
       </div>
 

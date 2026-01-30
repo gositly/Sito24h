@@ -25,7 +25,7 @@ const AboutUs = () => {
         {/* Logo e titolo */}
         <div className="text-center mb-12">
           <div className="flex justify-center mb-6 animate-fade-in-up">
-            <img alt="Sito24H Logo" className="h-20 md:h-24 w-auto object-contain" src="/lovable-uploads/2a3a8c4f-3668-4175-a05e-87ec6c7462b7.jpg" />
+            <img alt="Sito24h Logo" className="h-20 md:h-24 w-auto object-contain" src="/lovable-uploads/2a3a8c4f-3668-4175-a05e-87ec6c7462b7.jpg" />
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up animation-delay-100">
             {aboutContent.title}
@@ -37,8 +37,8 @@ const AboutUs = () => {
 
         {/* 3 Box */}
         <div className="grid md:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto">
-          {boxes.map((box, index) => <div key={box.title} className="bg-card rounded-2xl p-6 md:p-8 shadow-md border border-border hover:shadow-lg hover:-translate-y-1 transition-all duration-300 animate-fade-in-up" style={{
-          animationDelay: `${(index + 3) * 100}ms`
+          {boxes.map((box, index) => <div key={box.title} className="bg-card rounded-2xl p-6 md:p-8 shadow-md border border-border hover:shadow-lg hover:-translate-y-1 transition-all duration-200 animate-fade-in-up" style={{
+          animationDelay: `${(index + 3) * 80}ms`
         }}>
               <div className="w-14 h-14 rounded-xl bg-accent flex items-center justify-center mb-5 mx-auto">
                 <box.icon className="w-7 h-7 text-primary" />
