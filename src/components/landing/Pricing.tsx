@@ -112,10 +112,8 @@ const Pricing = () => {
               )}
 
               {/* Plan Header */}
+              {/* Plan Header */}
               <div className="text-center mb-6">
-                <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
-                  {plan.name}
-                </h3>
                 <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
                   {plan.name}
                 </h3>
