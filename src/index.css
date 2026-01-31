@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Sito24H Design System - Modern SaaS Landing Page
+/* Sito24h Design System - Modern SaaS Landing Page
    Palette: Navy Blue / Electric Blue / Clean Whites
    All colors MUST be HSL.
 */
@@ -129,12 +129,12 @@
   }
 }
 
-/* Animation keyframes */
+/* Animation keyframes - Medium intensity */
 @layer utilities {
   @keyframes fade-in-up {
     from {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(16px);
     }
     to {
       opacity: 1;
@@ -154,7 +154,7 @@
   @keyframes slide-in-left {
     from {
       opacity: 0;
-      transform: translateX(-20px);
+      transform: translateX(-16px);
     }
     to {
       opacity: 1;
@@ -165,7 +165,7 @@
   @keyframes slide-in-right {
     from {
       opacity: 0;
-      transform: translateX(20px);
+      transform: translateX(16px);
     }
     to {
       opacity: 1;
@@ -178,7 +178,7 @@
       transform: translateY(0);
     }
     50% {
-      transform: translateY(-10px);
+      transform: translateY(-8px);
     }
   }
 
@@ -187,7 +187,7 @@
       box-shadow: 0 0 20px hsl(217 91% 60% / 0.3);
     }
     50% {
-      box-shadow: 0 0 30px hsl(217 91% 60% / 0.5);
+      box-shadow: 0 0 35px hsl(217 91% 60% / 0.5);
     }
   }
 
@@ -196,82 +196,82 @@
       transform: translateY(0) scale(1.05);
     }
     50% {
-      transform: translateY(-8px) scale(1.05);
+      transform: translateY(-6px) scale(1.05);
     }
   }
 
   @keyframes bounce-card {
     0%, 100% {
-      transform: translateY(0);
+      transform: translateY(0) scale(1.05);
     }
     50% {
-      transform: translateY(-6px);
+      transform: translateY(-5px) scale(1.05);
     }
   }
 
   .animate-fade-in-up {
-    animation: fade-in-up 0.4s ease-out forwards;
+    animation: fade-in-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .animate-fade-in {
-    animation: fade-in 0.25s ease-out forwards;
+    animation: fade-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .animate-slide-in-left {
-    animation: slide-in-left 0.35s ease-out forwards;
+    animation: slide-in-left 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .animate-slide-in-right {
-    animation: slide-in-right 0.35s ease-out forwards;
+    animation: slide-in-right 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .animate-float {
-    animation: float 2s ease-in-out infinite;
+    animation: float 1.8s ease-in-out infinite;
   }
 
   .animate-pulse-glow {
-    animation: pulse-glow 1.5s ease-in-out infinite;
+    animation: pulse-glow 1.2s ease-in-out infinite;
   }
 
   .animate-bounce-subtle {
-    animation: bounce-subtle 1.5s ease-in-out infinite;
+    animation: bounce-subtle 1.2s ease-in-out infinite;
   }
 
   .animate-bounce-card {
-    animation: bounce-card 2s ease-in-out infinite;
+    animation: bounce-card 1.5s ease-in-out infinite;
   }
 
   .animation-delay-100 {
-    animation-delay: 80ms;
+    animation-delay: 60ms;
   }
 
   .animation-delay-200 {
-    animation-delay: 160ms;
+    animation-delay: 120ms;
   }
 
   .animation-delay-300 {
-    animation-delay: 240ms;
+    animation-delay: 180ms;
   }
 
   .animation-delay-400 {
-    animation-delay: 320ms;
+    animation-delay: 240ms;
   }
 
   .animation-delay-500 {
-    animation-delay: 400ms;
+    animation-delay: 300ms;
   }
 
   .animation-delay-600 {
-    animation-delay: 480ms;
+    animation-delay: 360ms;
   }
 
   .animation-delay-700 {
-    animation-delay: 560ms;
+    animation-delay: 420ms;
   }
 
   /* Hover animations */
   .hover-lift {
-    @apply transition-all duration-200;
+    @apply transition-all duration-150;
   }
   
   .hover-lift:hover {
@@ -279,7 +279,7 @@
   }
 
   .hover-glow {
-    @apply transition-all duration-200;
+    @apply transition-all duration-150;
   }
 
   .hover-glow:hover {

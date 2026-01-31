@@ -1,9 +1,9 @@
 import heroImage from "@/assets/hero-image.png";
 
-// Configurazione testi modificabili
 const heroContent = {
-  headline: "Il tuo sito web pronto in 24 ore a soli 299€",
-  subheadline: "Ricevi un link di test in sole 24 ore, se ti piace lo acquisti, altrimenti non paghi nulla",
+  headline: "Il tuo sito web pronto in 24 ore",
+  headlineLine2: "a soli 299€",
+  subheadline: "Ricevi il link del tuo sito web in sole 24 ore, se ti piace lo acquisti, altrimenti non paghi nulla.",
 };
 
 const Hero = () => {
@@ -14,7 +14,7 @@ const Hero = () => {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
-      {/* Dark overlay for readability - reduced opacity */}
+      {/* Dark overlay for readability */}
       <div className="absolute inset-0 bg-navy/70" />
       {/* Gradient overlay */}
       <div 
@@ -27,8 +27,10 @@ const Hero = () => {
         <div className="max-w-3xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-navy-foreground mb-6 animate-fade-in-up drop-shadow-lg">
             {heroContent.headline}
+            <br />
+            {heroContent.headlineLine2}
           </h1>
-          <p className="text-lg md:text-xl text-navy-foreground/90 animate-fade-in-up animation-delay-100 drop-shadow-md">
+          <p className="text-lg md:text-xl text-navy-foreground/90 animate-fade-in-up animation-delay-100 drop-shadow-md max-w-2xl mx-auto">
             {heroContent.subheadline}
           </p>
         </div>

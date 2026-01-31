@@ -1,59 +1,39 @@
-import { Heart, Briefcase, Zap } from "lucide-react";
 import logo from "@/assets/logo-sito24h.png";
 
-// Configurazione testi modificabili
 const aboutContent = {
   title: "Chi siamo",
-  description: "Siamo un'azienda giovane con un team che opera nel digitale da più di 5 anni. Trasformiamo idee e business in siti web professionali, curati nei dettagli e pensati per convertire."
+  paragraph1: "Da oltre 5 anni trasformiamo business in esperienze digitali ad alte prestazioni. Siamo un team giovane che ha scelto di sfidare il mercato con una formula unica: siti web di alta qualità, tempi record e zero rischi per il cliente.",
+  paragraph2: "Solo nel 2025 abbiamo aiutato oltre 1.250 aziende a creare la propria presenza online, unendo una velocità d'esecuzione imbattibile a una cura maniacale per il dettaglio. Il nostro obiettivo è trasformare la tua idea in un sito professionale d'eccellenza, capace di convertire ogni visitatore in cliente. Se la tua visione merita di essere online, noi la rendiamo realtà oggi stesso."
 };
-const boxes = [{
-  icon: Heart,
-  title: "Valori",
-  items: ["Focus su qualità", "Trasparenza", "Orientamento ai risultati"]
-}, {
-  icon: Briefcase,
-  title: "Servizi offerti",
-  items: ["Creazione e restyling di siti web", "Creazione Company Profile", "Servizi digitali aggiuntivi"]
-}, {
-  icon: Zap,
-  title: "Velocità",
-  items: ["Analisi rapida del progetto", "Avvio immediato", "Consegna e test in tempi ridotti"]
-}];
+
 const AboutUs = () => {
-  return <section id="chi-siamo" className="py-20 md:py-28 bg-background">
+  return (
+    <section id="chi-siamo" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4">
         {/* Logo e titolo */}
         <div className="text-center mb-12">
           <div className="flex justify-center mb-6 animate-fade-in-up">
-            <img alt="Sito24h Logo" className="h-20 md:h-24 w-auto object-contain" src="/lovable-uploads/2a3a8c4f-3668-4175-a05e-87ec6c7462b7.jpg" />
+            <img 
+              alt="Sito24h Logo" 
+              className="h-20 md:h-24 w-auto object-contain" 
+              src="/lovable-uploads/2a3a8c4f-3668-4175-a05e-87ec6c7462b7.jpg" 
+            />
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up animation-delay-100">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 animate-fade-in-up animation-delay-100">
             {aboutContent.title}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-200">
-            {aboutContent.description}
-          </p>
-        </div>
-
-        {/* 3 Box */}
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto">
-          {boxes.map((box, index) => <div key={box.title} className="bg-card rounded-2xl p-6 md:p-8 shadow-md border border-border hover:shadow-lg hover:-translate-y-1 transition-all duration-200 animate-fade-in-up" style={{
-          animationDelay: `${(index + 3) * 80}ms`
-        }}>
-              <div className="w-14 h-14 rounded-xl bg-accent flex items-center justify-center mb-5 mx-auto">
-                <box.icon className="w-7 h-7 text-primary" />
-              </div>
-              <h3 className="text-xl font-semibold text-foreground mb-4 text-center">
-                {box.title}
-              </h3>
-              <ul className="space-y-2">
-                {box.items.map(item => <li key={item} className="text-muted-foreground text-sm text-center">
-                    {item}
-                  </li>)}
-              </ul>
-            </div>)}
+          <div className="max-w-3xl mx-auto space-y-6">
+            <p className="text-lg text-muted-foreground animate-fade-in-up animation-delay-200">
+              {aboutContent.paragraph1}
+            </p>
+            <p className="text-lg text-muted-foreground animate-fade-in-up animation-delay-300">
+              {aboutContent.paragraph2}
+            </p>
+          </div>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default AboutUs;

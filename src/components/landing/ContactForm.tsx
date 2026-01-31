@@ -14,7 +14,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
-// Configurazione settori modificabili
 const settori = [
   "Ristorazione",
   "Moda e Abbigliamento",
@@ -28,14 +27,16 @@ const settori = [
   "Altro",
 ];
 
-// Configurazione testi modificabili
 const formContent = {
-  title: "Richiedi il tuo preventivo",
-  subtitle: "Compila il form e riceverai la tua bozza entro 24 ore",
+  title: "Richiedi informazioni",
+  subtitle: "Compila il form e un nostro consulente ti contatterà per approfondire la tua richiesta",
   submitButton: "Invia Richiesta",
   submitButtonLoading: "Invio in corso...",
   disclaimer: "* Campi obbligatori. I tuoi dati saranno trattati secondo la nostra privacy policy.",
 };
+
+// Phone validation regex - accepts international formats
+const phoneRegex = /^(\+?\d{1,4}[\s.-]?)?(\(?\d{1,4}\)?[\s.-]?)?[\d\s.-]{6,14}$/;
 
 interface FormData {
   nome_completo: string;
@@ -50,6 +51,7 @@ const ContactForm = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [formData, setFormData] = useState<FormData>({
     nome_completo: "",
     nome_societa: "",
@@ -59,15 +61,27 @@ const ContactForm = () => {
     email: "",
   });
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    
+    // Clear phone error when typing
+    if (name === "telefono") {
+      setPhoneError(null);
+    }
   };
 
   const handleSelectChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const validatePhone = (phone: string): boolean => {
+    if (!phoneRegex.test(phone)) {
+      setPhoneError("Inserisci un numero di telefono valido");
+      return false;
+    }
+    setPhoneError(null);
+    return true;
   };
 
   const isFormValid = () => {
@@ -93,10 +107,15 @@ const ContactForm = () => {
       return;
     }
 
+    // Validate phone with regex
+    if (!validatePhone(formData.telefono)) {
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      // Splitta nome e cognome
+      // Split nome e cognome
       const nameParts = formData.nome_completo.trim().split(" ");
       const nome = nameParts[0] || "";
       const cognome = nameParts.slice(1).join(" ") || "";
@@ -104,7 +123,7 @@ const ContactForm = () => {
       // Save to database
       const { error } = await supabase.from("leads").insert([{
         nome,
-        cognome: cognome || nome, // fallback if no cognome
+        cognome: cognome || nome,
         nome_societa: formData.nome_societa,
         email: formData.email,
         telefono: formData.telefono,
@@ -117,7 +136,7 @@ const ContactForm = () => {
 
       if (error) throw error;
 
-      // Send email notification (fire and forget - don't block navigation)
+      // Send email notifications (fire and forget)
       supabase.functions.invoke("send-lead-notification", {
         body: {
           nome,
@@ -214,7 +233,7 @@ const ContactForm = () => {
                 </Select>
               </div>
 
-              {/* Hai già un sito? */}
+              {/* Ho un sito web */}
               <div className="space-y-2">
                 <Label htmlFor="ha_sito">Ho un sito web *</Label>
                 <Select
@@ -242,8 +261,11 @@ const ContactForm = () => {
                   onChange={handleChange}
                   placeholder="+39 123 456 7890"
                   required
-                  className="h-12"
+                  className={`h-12 ${phoneError ? 'border-destructive' : ''}`}
                 />
+                {phoneError && (
+                  <p className="text-sm text-destructive">{phoneError}</p>
+                )}
               </div>
 
               {/* Email */}

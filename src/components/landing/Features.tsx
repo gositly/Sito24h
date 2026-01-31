@@ -8,22 +8,22 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// Configurazione vantaggi modificabili
 const features = [
   {
     icon: Globe,
     title: "Dominio personalizzato",
-    description: "Dominio personalizzato incluso",
+    description: "Creiamo noi il tuo dominio",
+    description2: "es: www.iltuodominio.com",
   },
   {
     icon: PenTool,
     title: "Design completo",
-    description: "Layout moderno e professionale su misura",
+    description: "Design professionale di alta qualità su misura per la tua azienda",
   },
   {
     icon: Smartphone,
-    title: "Mobile first",
-    description: "Design responsive per tutti i dispositivi",
+    title: "Versione mobile",
+    description: "Ottimizzato per versioni mobile come telefoni e tablet",
   },
   {
     icon: Headphones,
@@ -73,11 +73,11 @@ const Features = () => {
           {features.map((feature, index) => (
             <div
               key={feature.title}
-              className="bg-card rounded-2xl p-6 md:p-8 shadow-md border border-border hover:shadow-lg hover:-translate-y-2 transition-all duration-200 animate-fade-in-up text-center"
-              style={{ animationDelay: `${(index + 2) * 80}ms` }}
+              className="bg-card rounded-2xl p-6 md:p-8 shadow-md border border-border hover:shadow-lg hover:-translate-y-2 transition-all duration-150 animate-fade-in-up text-center"
+              style={{ animationDelay: `${(index + 2) * 60}ms` }}
             >
-              <div className="w-16 h-16 rounded-xl bg-accent flex items-center justify-center mb-5 mx-auto">
-                <feature.icon className="w-8 h-8 text-primary" />
+              <div className="w-20 h-20 rounded-xl bg-accent flex items-center justify-center mb-5 mx-auto">
+                <feature.icon className="w-10 h-10 text-primary" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">
                 {feature.title}
@@ -85,6 +85,11 @@ const Features = () => {
               <p className="text-muted-foreground text-sm">
                 {feature.description}
               </p>
+              {feature.description2 && (
+                <p className="text-muted-foreground text-sm mt-1">
+                  {feature.description2}
+                </p>
+              )}
             </div>
           ))}
         </div>
@@ -94,7 +99,7 @@ const Features = () => {
           <Button
             onClick={scrollToForm}
             size="lg"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg shadow-glow transition-all duration-200 hover:scale-105"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg shadow-glow transition-all duration-150 hover:scale-105"
           >
             Richiedi informazioni
           </Button>
