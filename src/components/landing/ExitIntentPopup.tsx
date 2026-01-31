@@ -12,13 +12,17 @@ import {
 
 const ExitIntentPopup = () => {
   const [showPopup, setShowPopup] = useState(false);
-  const [hasShown, setHasShown] = useState(false);
+  const [hasShown, setHasShown] = useState(() => {
+    return sessionStorage.getItem("exitIntentShown") === "true";
+  });
 
   useEffect(() => {
     const handleMouseLeave = (e: MouseEvent) => {
+      // Trigger only when mouse moves to top of viewport (exit intent)
       if (e.clientY <= 0 && !hasShown) {
         setShowPopup(true);
         setHasShown(true);
+        sessionStorage.setItem("exitIntentShown", "true");
       }
     };
 
