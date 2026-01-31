@@ -1,33 +1,47 @@
-import { Globe, Users, Clock } from "lucide-react";
+import { Building2, Briefcase, Users } from "lucide-react";
 import { useCountUp } from "@/hooks/useCountUp";
 
 const SocialProof = () => {
-  const sitesCount = useCountUp({ end: 1250, duration: 2000, prefix: "+" });
-  const satisfactionCount = useCountUp({ end: 97, duration: 2000, suffix: "%" });
-  const hoursCount = useCountUp({ end: 24, duration: 1500, suffix: "h" });
+  const companiesCount = useCountUp({ end: 1000, duration: 1800, prefix: "" });
+  const projectsCount = useCountUp({ end: 1250, duration: 1800, prefix: "" });
+  const satisfactionCount = useCountUp({ end: 97, duration: 1500, suffix: "%" });
 
   return (
     <section className="py-16 md:py-20 bg-navy">
       <div className="container mx-auto px-4">
         <div className="grid sm:grid-cols-3 gap-8 md:gap-12 max-w-4xl mx-auto">
-          {/* Metric 1 */}
+          {/* Metric 1 - Aziende gestite */}
           <div
-            ref={sitesCount.ref}
+            ref={companiesCount.ref}
             className="text-center animate-fade-in-up"
           >
             <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-              <Globe className="w-8 h-8 text-primary" />
+              <Building2 className="w-8 h-8 text-primary" />
             </div>
             <div className="text-3xl md:text-4xl font-bold text-navy-foreground mb-2">
-              {sitesCount.formattedValue}
+              {companiesCount.formattedValue}
             </div>
-            <p className="text-navy-foreground/70 text-sm">siti realizzati nel 2025</p>
+            <p className="text-navy-foreground/70 text-sm">aziende gestite</p>
           </div>
 
-          {/* Metric 2 */}
+          {/* Metric 2 - Progetti lavorati */}
+          <div
+            ref={projectsCount.ref}
+            className="text-center animate-fade-in-up animation-delay-100"
+          >
+            <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+              <Briefcase className="w-8 h-8 text-primary" />
+            </div>
+            <div className="text-3xl md:text-4xl font-bold text-navy-foreground mb-2">
+              {projectsCount.formattedValue}
+            </div>
+            <p className="text-navy-foreground/70 text-sm">progetti lavorati</p>
+          </div>
+
+          {/* Metric 3 - Clienti soddisfatti */}
           <div
             ref={satisfactionCount.ref}
-            className="text-center animate-fade-in-up animation-delay-100"
+            className="text-center animate-fade-in-up animation-delay-200"
           >
             <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
               <Users className="w-8 h-8 text-primary" />
@@ -36,20 +50,6 @@ const SocialProof = () => {
               {satisfactionCount.formattedValue}
             </div>
             <p className="text-navy-foreground/70 text-sm">clienti soddisfatti</p>
-          </div>
-
-          {/* Metric 3 */}
-          <div
-            ref={hoursCount.ref}
-            className="text-center animate-fade-in-up animation-delay-200"
-          >
-            <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-              <Clock className="w-8 h-8 text-primary" />
-            </div>
-            <div className="text-3xl md:text-4xl font-bold text-navy-foreground mb-2">
-              {hoursCount.formattedValue}
-            </div>
-            <p className="text-navy-foreground/70 text-sm">lanci il tuo sito online</p>
           </div>
         </div>
       </div>

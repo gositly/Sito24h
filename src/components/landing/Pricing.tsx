@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Check, Star, Code } from "lucide-react";
+import { Check, Star, Share2 } from "lucide-react";
 
-// Configurazione piani modificabili
 const plans = [
   {
     name: "Sito Web",
@@ -22,40 +21,42 @@ const plans = [
     originalPrice: "499",
     description: "Sito completo, Restyling Logo e Servizi aggiuntivi",
     features: [
-      "Design premium personalizzato",
-      "Restyling del logo aziendale",
-      "Servizi digitali aggiuntivi nel sito",
-      "Supporto dedicato",
-      "12 mesi di assistenza",
+      { text: "Design premium personalizzato", link: null },
+      { text: "Ottimizzazione SEO avanzata", link: null },
+      { text: "Versione mobile per telefono e tablet", link: null },
+      { text: "Dominio incluso", link: null },
+      { text: "Restyling del logo incluso", link: null },
+      { text: "Servizi digitali aggiuntivi", link: "#servizi-digitali" },
     ],
     recommended: true,
     ctaType: "form" as const,
     ctaText: "Richiedi informazioni",
   },
   {
-    name: "Software Personalizzato",
-    price: "999",
-    originalPrice: "1199",
+    name: "Sito premium + creazione e gestione social",
+    price: "549",
+    originalPrice: "699",
     pricePrefix: "a partire da",
-    description: "Soluzioni su misura per esigenze complesse",
+    priceSuffix: "/199€ al mese per gestione completa",
+    description: "Soluzioni complete per la tua presenza digitale",
     features: [
-      "Analisi requisiti dedicata",
-      "Software su misura (CRM, gestione appuntamenti, marketplace)",
-      "Integrazioni personalizzate",
-      "Formazione completa",
-      "Supporto prioritario",
-      "Applicazioni mobile iOS e Android",
-      "Aggiornamenti inclusi",
+      { text: "Lancio profili Instagram e Facebook", link: null },
+      { text: "Gestione settimanale della comunicazione", link: null },
+      { text: "Boost alla visibilità dell'attività", link: null },
+      { text: "Supporto dedicato", link: null },
+      { text: "Formazione completa", link: null },
+      { text: "Aggiornamenti inclusi", link: null },
+      { text: "Assistenza prioritaria", link: null },
     ],
     recommended: false,
     ctaType: "email" as const,
     ctaText: "Contattaci",
-    icon: Code,
+    icon: Share2,
   },
 ];
 
 const sectionContent = {
-  title: "Scegli il piano giusto per te",
+  title: "Scegli il piano più adatto alle esigenze della tua azienda",
   subtitle: "Prezzi trasparenti, nessun costo nascosto",
 };
 
@@ -67,8 +68,15 @@ const Pricing = () => {
     }
   };
 
+  const scrollToSection = (href: string) => {
+    const element = document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   const handleEmailClick = () => {
-    window.location.href = "mailto:info@sito24h.com?subject=Richiesta%20informazioni%20Software%20Personalizzato";
+    window.location.href = "mailto:info@sito24h.com?subject=Richiesta%20informazioni%20Sito%20Premium%20%2B%20Social";
   };
 
   return (
@@ -89,12 +97,12 @@ const Pricing = () => {
           {plans.map((plan, index) => (
             <div
               key={plan.name}
-              className={`relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 transition-all duration-200 hover:shadow-2xl animate-fade-in-up group ${
+              className={`relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 transition-all duration-150 hover:shadow-2xl animate-fade-in-up group ${
                 plan.recommended
                   ? "border-primary scale-105 z-10 animate-bounce-card"
                   : "border-border hover:-translate-y-2 hover:border-primary/50"
               }`}
-              style={{ animationDelay: `${(index + 2) * 80}ms` }}
+              style={{ animationDelay: `${(index + 2) * 60}ms` }}
             >
               {/* Recommended Badge */}
               {plan.recommended && (
@@ -132,19 +140,36 @@ const Pricing = () => {
                     </span>
                     <span className="text-sm text-muted-foreground">+ IVA</span>
                   </div>
+                  {plan.priceSuffix && (
+                    <span className="text-sm text-primary font-medium mt-1">{plan.priceSuffix}</span>
+                  )}
                 </div>
               </div>
 
               {/* Features */}
               <ul className="space-y-3 mb-8">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Check className="w-3 h-3 text-success" />
-                    </div>
-                    <span className="text-foreground text-sm">{feature}</span>
-                  </li>
-                ))}
+                {plan.features.map((feature, featureIndex) => {
+                  const featureText = typeof feature === 'string' ? feature : feature.text;
+                  const featureLink = typeof feature === 'string' ? null : feature.link;
+                  
+                  return (
+                    <li key={featureIndex} className="flex items-start gap-3">
+                      <div className="w-5 h-5 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <Check className="w-3 h-3 text-success" />
+                      </div>
+                      {featureLink ? (
+                        <button 
+                          onClick={() => scrollToSection(featureLink)}
+                          className="text-primary text-sm hover:underline text-left"
+                        >
+                          {featureText}
+                        </button>
+                      ) : (
+                        <span className="text-foreground text-sm">{featureText}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
 
               {/* CTA Button */}
@@ -152,7 +177,7 @@ const Pricing = () => {
                 <Button
                   onClick={scrollToForm}
                   size="lg"
-                  className={`w-full transition-all duration-200 hover:scale-105 hover:shadow-lg ${
+                  className={`w-full transition-all duration-150 hover:scale-105 hover:shadow-lg ${
                     plan.recommended
                       ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow"
                       : "bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary"
@@ -165,7 +190,7 @@ const Pricing = () => {
                   onClick={handleEmailClick}
                   size="lg"
                   variant="outline"
-                  className="w-full border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 hover:scale-105 hover:shadow-lg"
+                  className="w-full border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-150 hover:scale-105 hover:shadow-lg"
                 >
                   {plan.ctaText}
                 </Button>

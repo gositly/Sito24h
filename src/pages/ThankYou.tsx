@@ -7,7 +7,6 @@ import Footer from "@/components/landing/Footer";
 
 const ThankYou = () => {
   useEffect(() => {
-    // Scroll to top on mount
     window.scrollTo(0, 0);
   }, []);
 
@@ -29,8 +28,7 @@ const ThankYou = () => {
             </h1>
             
             <p className="text-lg text-muted-foreground mb-8 animate-fade-in-up animation-delay-200">
-              Abbiamo ricevuto i tuoi dati e stiamo già lavorando alla tua bozza. 
-              Riceverai una preview del tuo sito entro 24 ore.
+              Abbiamo ricevuto i tuoi dati, un nostro consulente dedicato analizzerà la tua richiesta e ti contatterà entro le prossime 24 ore per fornirti tutto il supporto necessario.
             </p>
 
             {/* Info Box */}
@@ -44,7 +42,7 @@ const ThankYou = () => {
                     Controlla la tua email
                   </h3>
                   <p className="text-muted-foreground text-sm">
-                    Ti invieremo la bozza visiva del tuo sito web all'indirizzo email fornito.
+                    Ti invieremo una conferma all'indirizzo email fornito.
                   </p>
                 </div>
               </div>

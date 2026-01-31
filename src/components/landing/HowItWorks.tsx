@@ -6,19 +6,19 @@ const steps = [
     number: "1",
     icon: FileText,
     title: "Compila il form",
-    description: "Inserisci i dati della tua società e verrai ricontattato in breve tempo",
+    description: "verrai contattato da un nostro consulente",
   },
   {
     number: "2",
     icon: Eye,
     title: "Testa il tuo sito",
-    description: "Entro 24 ore riceverai un link per testare il tuo sito direttamente con noi",
+    description: "Entro 24 ore riceverai il link al tuo sito per testarlo con noi",
   },
   {
     number: "3",
     icon: Rocket,
     title: "Sito online",
-    description: "Approva il progetto e il tuo sito sarà online in pochi giorni",
+    description: "Se approvi il progetto, il tuo nuovo sito è immediatamente online",
   },
 ];
 
@@ -56,14 +56,14 @@ const HowItWorks = () => {
               )}
 
               {/* Step card */}
-              <div className="relative bg-card rounded-2xl p-8 shadow-lg border border-border hover:shadow-xl transition-all duration-200 hover:-translate-y-1">
+              <div className="relative bg-card rounded-2xl p-8 shadow-lg border border-border hover:shadow-xl transition-all duration-150 hover:-translate-y-1">
                 {/* Number badge */}
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center text-sm">
                   {step.number}
                 </div>
 
                 {/* Icon */}
-                <div className="w-16 h-16 rounded-2xl bg-accent flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/10 transition-colors duration-200">
+                <div className="w-16 h-16 rounded-2xl bg-accent flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/10 transition-colors duration-150">
                   <step.icon className="w-8 h-8 text-primary" />
                 </div>
 
@@ -84,7 +84,7 @@ const HowItWorks = () => {
           <Button
             onClick={scrollToForm}
             size="lg"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg shadow-glow transition-all duration-200 hover:scale-105"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg shadow-glow transition-all duration-150 hover:scale-105"
           >
             Richiedi informazioni
           </Button>
