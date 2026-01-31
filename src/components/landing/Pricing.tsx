@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Check, Star, Share2 } from "lucide-react";
+import { Check, Star } from "lucide-react";
 
 const plans = [
   {
@@ -51,7 +51,6 @@ const plans = [
     recommended: false,
     ctaType: "email" as const,
     ctaText: "Contattaci",
-    icon: Share2,
   },
 ];
 
@@ -114,11 +113,9 @@ const Pricing = () => {
 
               {/* Plan Header */}
               <div className="text-center mb-6">
-                {plan.icon && (
-                  <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center mx-auto mb-4">
-                    <plan.icon className="w-6 h-6 text-primary" />
-                  </div>
-                )}
+                <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
+                  {plan.name}
+                </h3>
                 <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
                   {plan.name}
                 </h3>
