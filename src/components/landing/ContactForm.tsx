@@ -235,7 +235,7 @@ const ContactForm = () => {
 
               {/* Ho un sito web */}
               <div className="space-y-2">
-                <Label htmlFor="ha_sito">Ho un sito web *</Label>
+                <Label htmlFor="ha_sito">Ho già un sito web *</Label>
                 <Select
                   value={formData.ha_sito}
                   onValueChange={(value) => handleSelectChange("ha_sito", value)}
