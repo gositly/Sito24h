@@ -12,7 +12,6 @@ const plans = [
       "Visualizzazione su tutti i dispositivi",
     ],
     recommended: false,
-    ctaType: "form" as const,
     ctaText: "Richiedi informazioni",
   },
   {
@@ -29,28 +28,26 @@ const plans = [
       { text: "Servizi digitali aggiuntivi", link: "#servizi-digitali" },
     ],
     recommended: true,
-    ctaType: "form" as const,
     ctaText: "Richiedi informazioni",
   },
   {
-    name: "Sito premium + creazione e gestione social",
-    price: "549",
+    name: "Sito Premium + Profili Social",
+    price: "599",
     originalPrice: "699",
-    pricePrefix: "a partire da",
-    priceSuffix: "/199€ al mese per gestione completa",
+    priceSuffix: "/ 199€ al mese per la gestione completa dei tuoi profili social",
     description: "Soluzioni complete per la tua presenza digitale",
     features: [
+      { text: "Analisi strategica sulla comunicazione aziendale", link: null },
       { text: "Lancio profili Instagram e Facebook", link: null },
-      { text: "Gestione settimanale della comunicazione", link: null },
-      { text: "Boost alla visibilità dell'attività", link: null },
+      { text: "12 pubblicazioni post/reel", link: null },
+      { text: "5 nuove pubblicazioni al mese post/reel", link: null },
       { text: "Supporto dedicato", link: null },
       { text: "Formazione completa", link: null },
       { text: "Aggiornamenti inclusi", link: null },
       { text: "Assistenza prioritaria", link: null },
     ],
     recommended: false,
-    ctaType: "email" as const,
-    ctaText: "Contattaci",
+    ctaText: "Richiedi informazioni",
   },
 ];
 
@@ -74,19 +71,15 @@ const Pricing = () => {
     }
   };
 
-  const handleEmailClick = () => {
-    window.location.href = "mailto:info@sito24h.com?subject=Richiesta%20informazioni%20Sito%20Premium%20%2B%20Social";
-  };
-
   return (
     <section id="pricing" className="py-20 md:py-28 bg-secondary">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up-dynamic">
             {sectionContent.title}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-100">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up-dynamic animation-delay-100">
             {sectionContent.subtitle}
           </p>
         </div>
@@ -96,12 +89,12 @@ const Pricing = () => {
           {plans.map((plan, index) => (
             <div
               key={plan.name}
-              className={`relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 transition-all duration-150 hover:shadow-2xl animate-fade-in-up group ${
+              className={`relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 transition-all duration-300 hover:shadow-2xl animate-fade-in-up-dynamic group ${
                 plan.recommended
                   ? "border-primary scale-105 z-10 animate-bounce-card"
-                  : "border-border hover:-translate-y-2 hover:border-primary/50"
+                  : "border-border hover:-translate-y-3 hover:border-primary/50"
               }`}
-              style={{ animationDelay: `${(index + 2) * 60}ms` }}
+              style={{ animationDelay: `${(index + 2) * 80}ms` }}
             >
               {/* Recommended Badge */}
               {plan.recommended && (
@@ -112,7 +105,6 @@ const Pricing = () => {
               )}
 
               {/* Plan Header */}
-              {/* Plan Header */}
               <div className="text-center mb-6">
                 <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
                   {plan.name}
@@ -121,9 +113,6 @@ const Pricing = () => {
                   {plan.description}
                 </p>
                 <div className="flex flex-col items-center justify-center">
-                  {plan.pricePrefix && (
-                    <span className="text-sm text-muted-foreground">{plan.pricePrefix}</span>
-                  )}
                   {plan.originalPrice && (
                     <span className="text-lg text-muted-foreground line-through">
                       €{plan.originalPrice}
@@ -136,7 +125,7 @@ const Pricing = () => {
                     <span className="text-sm text-muted-foreground">+ IVA</span>
                   </div>
                   {plan.priceSuffix && (
-                    <span className="text-sm text-primary font-medium mt-1">{plan.priceSuffix}</span>
+                    <span className="text-sm text-primary font-medium mt-1 text-center">{plan.priceSuffix}</span>
                   )}
                 </div>
               </div>
@@ -168,28 +157,17 @@ const Pricing = () => {
               </ul>
 
               {/* CTA Button */}
-              {plan.ctaType === "form" ? (
-                <Button
-                  onClick={scrollToForm}
-                  size="lg"
-                  className={`w-full transition-all duration-150 hover:scale-105 hover:shadow-lg ${
-                    plan.recommended
-                      ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow"
-                      : "bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary"
-                  }`}
-                >
-                  {plan.ctaText}
-                </Button>
-              ) : (
-                <Button
-                  onClick={handleEmailClick}
-                  size="lg"
-                  variant="outline"
-                  className="w-full border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-150 hover:scale-105 hover:shadow-lg"
-                >
-                  {plan.ctaText}
-                </Button>
-              )}
+              <Button
+                onClick={scrollToForm}
+                size="lg"
+                className={`w-full transition-all duration-300 hover:scale-105 hover:shadow-lg ${
+                  plan.recommended
+                    ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow"
+                    : "bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary"
+                }`}
+              >
+                {plan.ctaText}
+              </Button>
             </div>
           ))}
         </div>

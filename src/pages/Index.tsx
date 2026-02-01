@@ -9,6 +9,7 @@ import Comparison from "@/components/landing/Comparison";
 import DigitalServices from "@/components/landing/DigitalServices";
 import Pricing from "@/components/landing/Pricing";
 import ContactForm from "@/components/landing/ContactForm";
+import FAQ from "@/components/landing/FAQ";
 import Footer from "@/components/landing/Footer";
 import CookieBanner from "@/components/landing/CookieBanner";
 import ExitIntentPopup from "@/components/landing/ExitIntentPopup";
@@ -28,6 +29,7 @@ const Index = () => {
         <DigitalServices />
         <Pricing />
         <ContactForm />
+        <FAQ />
       </main>
       <Footer />
       <CookieBanner />

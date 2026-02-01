@@ -150,58 +150,38 @@ const handler = async (req: Request): Promise<Response> => {
           .field { margin-bottom: 15px; }
           .label { font-weight: 600; color: #64748b; font-size: 12px; text-transform: uppercase; margin-bottom: 4px; }
           .value { color: #1e293b; font-size: 15px; }
-          .highlight { background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #3b82f6; margin: 20px 0; }
         </style>
       </head>
       <body>
         <div class="container">
           <div class="header">
-            <h1 style="margin: 0; font-size: 24px;">🎉 Nuovo Lead Sito24h</h1>
-            <p style="margin: 10px 0 0; opacity: 0.9;">Hai ricevuto una nuova richiesta di preventivo</p>
+            <h1 style="margin: 0; font-size: 24px;">Richiesta informazioni dal sito</h1>
           </div>
           <div class="content">
-            <div class="highlight">
-              <div class="field">
-                <div class="label">Nome Completo</div>
-                <div class="value" style="font-size: 18px; font-weight: 600;">${sanitizedData.nome} ${sanitizedData.cognome}</div>
-              </div>
-              <div class="field">
-                <div class="label">Email</div>
-                <div class="value"><a href="mailto:${sanitizedData.email}" style="color: #3b82f6;">${sanitizedData.email}</a></div>
-              </div>
-              ${sanitizedData.telefono ? `
-              <div class="field">
-                <div class="label">Telefono</div>
-                <div class="value"><a href="tel:${sanitizedData.telefono}" style="color: #3b82f6;">${sanitizedData.telefono}</a></div>
-              </div>
-              ` : ''}
-            </div>
-            
-            ${sanitizedData.nome_societa ? `
             <div class="field">
-              <div class="label">Nome Società</div>
-              <div class="value">${sanitizedData.nome_societa}</div>
+              <div class="label">Nome e Cognome</div>
+              <div class="value">${sanitizedData.nome} ${sanitizedData.cognome}</div>
             </div>
-            ` : ''}
-            
-            ${sanitizedData.settore ? `
+            <div class="field">
+              <div class="label">Azienda</div>
+              <div class="value">${sanitizedData.nome_societa || '-'}</div>
+            </div>
             <div class="field">
               <div class="label">Settore</div>
-              <div class="value">${sanitizedData.settore}</div>
+              <div class="value">${sanitizedData.settore || '-'}</div>
             </div>
-            ` : ''}
-            
-            ${sanitizedData.ha_sito ? `
             <div class="field">
-              <div class="label">Ha già un sito web</div>
+              <div class="label">Ho già un sito web</div>
               <div class="value">${sanitizedData.ha_sito === 'si' ? 'Sì' : 'No'}</div>
             </div>
-            ` : ''}
-            
-            <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 20px 0;">
-            <p style="color: #64748b; font-size: 13px; margin: 0;">
-              Ricevuto il ${new Date().toLocaleString('it-IT', { dateStyle: 'full', timeStyle: 'short' })}
-            </p>
+            <div class="field">
+              <div class="label">Telefono</div>
+              <div class="value">${sanitizedData.telefono || '-'}</div>
+            </div>
+            <div class="field">
+              <div class="label">Email</div>
+              <div class="value">${sanitizedData.email}</div>
+            </div>
           </div>
         </div>
       </body>
@@ -219,40 +199,33 @@ const handler = async (req: Request): Promise<Response> => {
           .container { max-width: 600px; margin: 0 auto; padding: 20px; }
           .header { background: linear-gradient(135deg, #3b82f6, #1e40af); color: white; padding: 40px 30px; border-radius: 12px 12px 0 0; text-align: center; }
           .content { background: #f8fafc; padding: 30px; border-radius: 0 0 12px 12px; }
-          .highlight { background: white; padding: 25px; border-radius: 8px; border-left: 4px solid #10b981; margin: 20px 0; }
-          .cta { text-align: center; margin-top: 30px; }
-          .cta a { background: #3b82f6; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block; }
           .footer { text-align: center; padding: 20px; color: #64748b; font-size: 13px; }
         </style>
       </head>
       <body>
         <div class="container">
           <div class="header">
-            <h1 style="margin: 0; font-size: 28px;">Grazie per averci contattato!</h1>
-            <p style="margin: 15px 0 0; opacity: 0.9; font-size: 16px;">Ciao ${sanitizedData.nome}, abbiamo ricevuto la tua richiesta</p>
+            <h1 style="margin: 0; font-size: 24px;">La tua consulenza è confermata</h1>
           </div>
           <div class="content">
             <p style="font-size: 16px; color: #334155;">
-              Siamo entusiasti di poterti aiutare a realizzare il tuo progetto web!
+              Salve ${sanitizedData.nome} ${sanitizedData.cognome},
             </p>
-            
-            <div class="highlight">
-              <h3 style="margin: 0 0 15px; color: #10b981;">✅ Cosa succede ora?</h3>
-              <ul style="margin: 0; padding-left: 20px; color: #475569;">
-                <li style="margin-bottom: 10px;">Un nostro consulente dedicato analizzerà la tua richiesta</li>
-                <li style="margin-bottom: 10px;">Ti contatteremo entro le prossime <strong>24 ore</strong></li>
-                <li style="margin-bottom: 10px;">Riceverai il link al tuo sito per testarlo insieme a noi</li>
-              </ul>
-            </div>
-            
-            <p style="font-size: 15px; color: #475569;">
-              Nel frattempo, se hai domande o vuoi aggiungere dettagli alla tua richiesta, 
-              non esitare a rispondere a questa email.
+            <p style="font-size: 16px; color: #334155;">
+              Grazie per aver prenotato una consulenza gratuita con il nostro consulente.
             </p>
-            
-            <div class="cta">
-              <a href="https://sito24h.lovable.app">Visita il nostro sito</a>
-            </div>
+            <p style="font-size: 16px; color: #334155;">
+              Entro 24 ore, la contatterà per rispondere alle sue domande e fornirle tutte le informazioni necessarie.
+            </p>
+            <p style="font-size: 16px; color: #334155;">
+              La chiamata avverrà dal numero <strong>+39 3441437763</strong>.
+            </p>
+            <p style="font-size: 16px; color: #334155;">
+              Nel frattempo, se ha bisogno di ulteriori dettagli, non esiti a rispondere a questa email.
+            </p>
+            <p style="font-size: 16px; color: #334155; margin-top: 30px;">
+              A presto.
+            </p>
           </div>
           <div class="footer">
             <p style="margin: 0;">Il team di Sito24h</p>
@@ -265,9 +238,9 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Send email to admin
     const adminEmailResponse = await resend.emails.send({
-      from: "Sito24h <onboarding@resend.dev>",
+      from: "Sito24h <info@sito24h.com>",
       to: ["info@sito24h.com"],
-      subject: `Nuovo Lead: ${sanitizedData.nome} ${sanitizedData.cognome} - ${sanitizedData.nome_societa || 'Privato'}`,
+      subject: "Richiesta informazioni dal sito",
       html: adminEmailHtml,
     });
 
@@ -275,9 +248,9 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Send welcome email to customer
     const customerEmailResponse = await resend.emails.send({
-      from: "Sito24h <onboarding@resend.dev>",
+      from: "Sito24h <info@sito24h.com>",
       to: [leadData.email],
-      subject: "Grazie per la tua richiesta! - Sito24h",
+      subject: "La tua consulenza è confermata: ti chiamiamo entro 24 ore",
       html: customerEmailHtml,
     });
 
