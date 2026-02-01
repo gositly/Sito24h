@@ -25,12 +25,12 @@ const Hero = () => {
       {/* Content */}
       <div className="container mx-auto px-4 pt-20 pb-16 relative z-10">
         <div className="max-w-3xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-navy-foreground mb-6 animate-fade-in-up drop-shadow-lg">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-navy-foreground mb-6 animate-fade-in-up-dynamic drop-shadow-lg">
             {heroContent.headline}
             <br />
             {heroContent.headlineLine2}
           </h1>
-          <p className="text-lg md:text-xl text-navy-foreground/90 animate-fade-in-up animation-delay-100 drop-shadow-md max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-navy-foreground/90 animate-fade-in-up-dynamic animation-delay-200 drop-shadow-md max-w-2xl mx-auto">
             {heroContent.subheadline}
           </p>
         </div>

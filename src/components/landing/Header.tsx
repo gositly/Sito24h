@@ -10,7 +10,7 @@ const Header = () => {
     { label: "Come funziona", href: "#come-funziona" },
     { label: "Vantaggi", href: "#vantaggi" },
     { label: "Piani", href: "#pricing" },
-    { label: "Contatti", href: "#footer" },
+    { label: "FAQ", href: "#faq" },
   ];
 
   const scrollToSection = (href: string) => {
@@ -49,7 +49,7 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* CTA Button */}
+          {/* CTA Button Desktop */}
           <div className="hidden md:block">
             <Button
               onClick={() => scrollToSection("#form")}
@@ -60,18 +60,27 @@ const Header = () => {
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMenuOpen ? (
-              <X className="h-6 w-6 text-foreground" />
-            ) : (
-              <Menu className="h-6 w-6 text-foreground" />
-            )}
-          </button>
+          {/* Mobile: CTA + Menu Button */}
+          <div className="md:hidden flex items-center gap-2">
+            <Button
+              onClick={() => scrollToSection("#form")}
+              size="sm"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold px-3 py-2"
+            >
+              Richiedi info
+            </Button>
+            <button
+              className="p-2"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? (
+                <X className="h-6 w-6 text-foreground" />
+              ) : (
+                <Menu className="h-6 w-6 text-foreground" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
