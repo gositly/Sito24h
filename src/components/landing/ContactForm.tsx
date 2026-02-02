@@ -35,8 +35,11 @@ const formContent = {
   disclaimer: "* Campi obbligatori. I tuoi dati saranno trattati secondo la nostra privacy policy.",
 };
 
-// Phone validation regex - accepts international formats
-const phoneRegex = /^(\+?\d{1,4}[\s.-]?)?(\(?\d{1,4}\)?[\s.-]?)?[\d\s.-]{6,14}$/;
+// Phone validation regex - optional +39, min 9 digits
+const phoneRegex = /^(\+39[\s.-]?)?[\d\s.-]{9,}$/;
+
+// Email validation regex
+const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 interface FormData {
   nome_completo: string;
@@ -47,11 +50,20 @@ interface FormData {
   email: string;
 }
 
+interface FormErrors {
+  nome_completo?: string;
+  nome_societa?: string;
+  settore?: string;
+  ha_sito?: string;
+  telefono?: string;
+  email?: string;
+}
+
 const ContactForm = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [phoneError, setPhoneError] = useState<string | null>(null);
+  const [errors, setErrors] = useState<FormErrors>({});
   const [formData, setFormData] = useState<FormData>({
     nome_completo: "",
     nome_societa: "",
@@ -65,23 +77,59 @@ const ContactForm = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     
-    // Clear phone error when typing
-    if (name === "telefono") {
-      setPhoneError(null);
+    // Clear error when typing
+    if (errors[name as keyof FormErrors]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
   };
 
   const handleSelectChange = (name: string, value: string) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
+    // Clear error when selecting
+    if (errors[name as keyof FormErrors]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
   };
 
-  const validatePhone = (phone: string): boolean => {
-    if (!phoneRegex.test(phone)) {
-      setPhoneError("Inserisci un numero di telefono valido");
-      return false;
+  const validateForm = (): boolean => {
+    const newErrors: FormErrors = {};
+    
+    // Nome e Cognome
+    if (!formData.nome_completo.trim()) {
+      newErrors.nome_completo = "Campo obbligatorio";
     }
-    setPhoneError(null);
-    return true;
+    
+    // Azienda
+    if (!formData.nome_societa.trim()) {
+      newErrors.nome_societa = "Campo obbligatorio";
+    }
+    
+    // Settore
+    if (!formData.settore) {
+      newErrors.settore = "Seleziona un settore";
+    }
+    
+    // Ha sito
+    if (!formData.ha_sito) {
+      newErrors.ha_sito = "Seleziona un'opzione";
+    }
+    
+    // Telefono - min 9 digits, optional +39
+    if (!formData.telefono.trim()) {
+      newErrors.telefono = "Campo obbligatorio";
+    } else if (!phoneRegex.test(formData.telefono.replace(/[\s.-]/g, ''))) {
+      newErrors.telefono = "Inserisci un numero valido (min 9 cifre, +39 opzionale)";
+    }
+    
+    // Email
+    if (!formData.email.trim()) {
+      newErrors.email = "Campo obbligatorio";
+    } else if (!emailRegex.test(formData.email)) {
+      newErrors.email = "Inserisci un indirizzo email valido";
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
   const isFormValid = () => {
@@ -98,17 +146,13 @@ const ContactForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!isFormValid()) {
+    // Validate all fields
+    if (!validateForm()) {
       toast({
-        title: "Campi obbligatori",
-        description: "Compila tutti i campi del form.",
+        title: "Errore di validazione",
+        description: "Correggi i campi evidenziati in rosso.",
         variant: "destructive",
       });
-      return;
-    }
-
-    // Validate phone with regex
-    if (!validatePhone(formData.telefono)) {
       return;
     }
 
@@ -185,7 +229,7 @@ const ContactForm = () => {
             className="bg-card rounded-2xl p-8 md:p-10 shadow-xl border-2 border-primary/20 animate-fade-in-up animation-delay-200"
           >
             <div className="space-y-6">
-              {/* Nome e Cognome */}
+            {/* Nome e Cognome */}
               <div className="space-y-2">
                 <Label htmlFor="nome_completo">Nome e Cognome *</Label>
                 <Input
@@ -194,9 +238,11 @@ const ContactForm = () => {
                   value={formData.nome_completo}
                   onChange={handleChange}
                   placeholder="Mario Rossi"
-                  required
-                  className="h-12"
+                  className={`h-12 ${errors.nome_completo ? 'border-destructive' : ''}`}
                 />
+                {errors.nome_completo && (
+                  <p className="text-sm text-destructive">{errors.nome_completo}</p>
+                )}
               </div>
 
               {/* Azienda */}
@@ -208,9 +254,11 @@ const ContactForm = () => {
                   value={formData.nome_societa}
                   onChange={handleChange}
                   placeholder="Nome della tua azienda"
-                  required
-                  className="h-12"
+                  className={`h-12 ${errors.nome_societa ? 'border-destructive' : ''}`}
                 />
+                {errors.nome_societa && (
+                  <p className="text-sm text-destructive">{errors.nome_societa}</p>
+                )}
               </div>
 
               {/* Settore */}
@@ -220,7 +268,7 @@ const ContactForm = () => {
                   value={formData.settore}
                   onValueChange={(value) => handleSelectChange("settore", value)}
                 >
-                  <SelectTrigger className="h-12 bg-background">
+                  <SelectTrigger className={`h-12 bg-background ${errors.settore ? 'border-destructive' : ''}`}>
                     <SelectValue placeholder="Seleziona il tuo settore" />
                   </SelectTrigger>
                   <SelectContent className="bg-card border border-border">
@@ -231,6 +279,9 @@ const ContactForm = () => {
                     ))}
                   </SelectContent>
                 </Select>
+                {errors.settore && (
+                  <p className="text-sm text-destructive">{errors.settore}</p>
+                )}
               </div>
 
               {/* Ho un sito web */}
@@ -240,7 +291,7 @@ const ContactForm = () => {
                   value={formData.ha_sito}
                   onValueChange={(value) => handleSelectChange("ha_sito", value)}
                 >
-                  <SelectTrigger className="h-12 bg-background">
+                  <SelectTrigger className={`h-12 bg-background ${errors.ha_sito ? 'border-destructive' : ''}`}>
                     <SelectValue placeholder="Seleziona un'opzione" />
                   </SelectTrigger>
                   <SelectContent className="bg-card border border-border">
@@ -248,6 +299,9 @@ const ContactForm = () => {
                     <SelectItem value="no">No</SelectItem>
                   </SelectContent>
                 </Select>
+                {errors.ha_sito && (
+                  <p className="text-sm text-destructive">{errors.ha_sito}</p>
+                )}
               </div>
 
               {/* Telefono */}
@@ -260,11 +314,10 @@ const ContactForm = () => {
                   value={formData.telefono}
                   onChange={handleChange}
                   placeholder="+39 123 456 7890"
-                  required
-                  className={`h-12 ${phoneError ? 'border-destructive' : ''}`}
+                  className={`h-12 ${errors.telefono ? 'border-destructive' : ''}`}
                 />
-                {phoneError && (
-                  <p className="text-sm text-destructive">{phoneError}</p>
+                {errors.telefono && (
+                  <p className="text-sm text-destructive">{errors.telefono}</p>
                 )}
               </div>
 
@@ -278,9 +331,11 @@ const ContactForm = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="email@esempio.it"
-                  required
-                  className="h-12"
+                  className={`h-12 ${errors.email ? 'border-destructive' : ''}`}
                 />
+                {errors.email && (
+                  <p className="text-sm text-destructive">{errors.email}</p>
+                )}
               </div>
             </div>
 
