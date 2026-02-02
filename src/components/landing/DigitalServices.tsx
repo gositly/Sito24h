@@ -13,13 +13,13 @@ import {
 const services = [
   {
     icon: FileDown,
-    title: "Download pdf per cataloghi o servizi",
-    description: "Link a cataloghi di beni e/o servizi",
+    title: "Download PDF",
+    description: "Link diretto a cataloghi di beni/servizi offerti",
   },
   {
     icon: Calculator,
-    title: "Calcolatore dinamico di preventivo",
-    description: "Modulo dinamico che calcola un prezzo indicativo in base alle scelte dell'utente",
+    title: "Calcolatore preventivi",
+    description: "Modulo dinamico di calcolo dei prezzi in base alle scelte dell'utente",
   },
   {
     icon: MapPin,
@@ -28,7 +28,7 @@ const services = [
   },
   {
     icon: ClipboardList,
-    title: "Form di contatto avanzata",
+    title: "Modulo di contatto avanzato",
     description: "Campi condizionali che cambiano in base alle risposte dell'utente per qualificare meglio il contatto",
   },
   {

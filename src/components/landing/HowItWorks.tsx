@@ -6,13 +6,13 @@ const steps = [
     number: "1",
     icon: FileText,
     title: "Compila il form",
-    description: "verrai contattato da un nostro consulente",
+    description: "Verrai contattato da un nostro consulente in breve tempo",
   },
   {
     number: "2",
     icon: Eye,
     title: "Testa il tuo sito",
-    description: "Entro 24 ore riceverai il link al tuo sito per testarlo con noi",
+    description: "Entro 24 ore riceverai il link del tuo sito per testarlo con noi",
   },
   {
     number: "3",

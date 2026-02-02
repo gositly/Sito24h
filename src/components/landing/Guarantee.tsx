@@ -6,11 +6,11 @@ const guaranteeContent = {
 };
 
 const guaranteePoints = [
-  "Link al tuo sito in 24 ore",
   "Nessun vincolo",
   "Pagamento solo in caso di soddisfazione",
-  "Revisioni gratuite incluse nel preventivo",
 ];
+
+const guaranteePointCentered = "Revisioni gratuite incluse nel preventivo";
 
 const Guarantee = () => {
   return (
@@ -32,19 +32,32 @@ const Guarantee = () => {
 
           {/* Guarantee Points */}
           <div className="bg-card rounded-2xl p-8 md:p-10 shadow-lg border border-border animate-fade-in-up animation-delay-300 transition-all duration-150 hover:shadow-xl hover:border-primary/30">
-            <div className="grid sm:grid-cols-2 gap-4 text-left">
+            {/* First row - 2 items side by side */}
+            <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-12">
               {guaranteePoints.map((point, index) => (
                 <div 
                   key={point} 
-                  className="flex items-start gap-3 animate-fade-in-up"
+                  className="flex items-center gap-3 animate-fade-in-up"
                   style={{ animationDelay: `${(index + 4) * 60}ms` }}
                 >
-                  <div className="w-6 h-6 rounded-full bg-success flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-success flex items-center justify-center flex-shrink-0">
                     <Check className="w-4 h-4 text-success-foreground" />
                   </div>
                   <span className="text-foreground">{point}</span>
                 </div>
               ))}
+            </div>
+            {/* Second row - centered item */}
+            <div className="flex justify-center mt-4">
+              <div 
+                className="flex items-center gap-3 animate-fade-in-up"
+                style={{ animationDelay: `360ms` }}
+              >
+                <div className="w-6 h-6 rounded-full bg-success flex items-center justify-center flex-shrink-0">
+                  <Check className="w-4 h-4 text-success-foreground" />
+                </div>
+                <span className="text-foreground">{guaranteePointCentered}</span>
+              </div>
             </div>
           </div>
 

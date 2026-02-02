@@ -7,9 +7,9 @@ const plans = [
     price: "299",
     description: "Ideale per presentare la tua attività",
     features: [
-      "Design personalizzato",
-      "Ottimizzazione SEO base",
-      "Visualizzazione su tutti i dispositivi",
+      { text: "Design personalizzato", link: null },
+      { text: "Ottimizzazione SEO base", link: null },
+      { text: "Versione mobile per telefono e tablet", link: null },
     ],
     recommended: false,
     ctaText: "Richiedi informazioni",
@@ -25,6 +25,7 @@ const plans = [
       { text: "Versione mobile per telefono e tablet", link: null },
       { text: "Dominio incluso", link: null },
       { text: "Restyling del logo incluso", link: null },
+      { text: "Assistenza 12 mesi inclusa", link: null },
       { text: "Servizi digitali aggiuntivi", link: "#servizi-digitali" },
     ],
     recommended: true,
@@ -37,14 +38,17 @@ const plans = [
     priceSuffix: "/ 199€ al mese per la gestione completa dei tuoi profili social",
     description: "Soluzioni complete per la tua presenza digitale",
     features: [
+      { text: "Design premium personalizzato", link: null },
+      { text: "Ottimizzazione SEO avanzata", link: null },
+      { text: "Versione mobile per telefono e tablet", link: null },
+      { text: "Dominio incluso", link: null },
+      { text: "Restyling del logo incluso", link: null },
+      { text: "Assistenza 12 mesi inclusa", link: null },
+      { text: "Servizi digitali aggiuntivi", link: "#servizi-digitali" },
       { text: "Analisi strategica sulla comunicazione aziendale", link: null },
       { text: "Lancio profili Instagram e Facebook", link: null },
       { text: "12 pubblicazioni post/reel", link: null },
       { text: "5 nuove pubblicazioni al mese post/reel", link: null },
-      { text: "Supporto dedicato", link: null },
-      { text: "Formazione completa", link: null },
-      { text: "Aggiornamenti inclusi", link: null },
-      { text: "Assistenza prioritaria", link: null },
     ],
     recommended: false,
     ctaText: "Richiedi informazioni",
@@ -133,8 +137,8 @@ const Pricing = () => {
               {/* Features */}
               <ul className="space-y-3 mb-8">
                 {plan.features.map((feature, featureIndex) => {
-                  const featureText = typeof feature === 'string' ? feature : feature.text;
-                  const featureLink = typeof feature === 'string' ? null : feature.link;
+                  const featureText = feature.text;
+                  const featureLink = feature.link;
                   
                   return (
                     <li key={featureIndex} className="flex items-start gap-3">

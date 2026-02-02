@@ -2,9 +2,9 @@ import { Building2, Briefcase, Users } from "lucide-react";
 import { useCountUp } from "@/hooks/useCountUp";
 
 const SocialProof = () => {
-  const companiesCount = useCountUp({ end: 1000, duration: 1800, prefix: "" });
-  const projectsCount = useCountUp({ end: 1250, duration: 1800, prefix: "" });
-  const satisfactionCount = useCountUp({ end: 97, duration: 1500, suffix: "%" });
+  const companiesCount = useCountUp({ end: 1000, duration: 1800, prefix: "+" });
+  const projectsCount = useCountUp({ end: 1250, duration: 1800, prefix: "+" });
+  const satisfactionCount = useCountUp({ end: 97, duration: 1500, suffix: "%", prefix: "+" });
 
   return (
     <section className="py-16 md:py-20 bg-navy">

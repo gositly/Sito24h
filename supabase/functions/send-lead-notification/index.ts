@@ -218,7 +218,7 @@ const handler = async (req: Request): Promise<Response> => {
               Entro 24 ore, la contatterà per rispondere alle sue domande e fornirle tutte le informazioni necessarie.
             </p>
             <p style="font-size: 16px; color: #334155;">
-              La chiamata avverrà dal numero <strong>+39 3441437763</strong>.
+              La chiamata avverrà dal numero <strong>+39 344 143 7763</strong>.
             </p>
             <p style="font-size: 16px; color: #334155;">
               Nel frattempo, se ha bisogno di ulteriori dettagli, non esiti a rispondere a questa email.
