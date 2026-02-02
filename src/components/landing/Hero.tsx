@@ -1,8 +1,8 @@
 import heroImage from "@/assets/hero-image.png";
 
 const heroContent = {
-  headline: "Il tuo sito web pronto in 24 ore",
-  headlineLine2: "a soli 299€",
+  headlineBold: "Il tuo sito web pronto",
+  headlineLine2: "in 24 ore a soli 299€",
   subheadline: "Ricevi il link del tuo sito web in sole 24 ore, se ti piace lo acquisti, altrimenti non paghi nulla.",
 };
 
@@ -25,10 +25,10 @@ const Hero = () => {
       {/* Content */}
       <div className="container mx-auto px-4 pt-20 pb-16 relative z-10">
         <div className="max-w-3xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-navy-foreground mb-6 animate-fade-in-up-dynamic drop-shadow-lg">
-            {heroContent.headline}
+          <h1 className="text-4xl md:text-5xl lg:text-6xl text-navy-foreground mb-6 animate-fade-in-up-dynamic drop-shadow-lg">
+            <span className="font-bold">{heroContent.headlineBold}</span>
             <br />
-            {heroContent.headlineLine2}
+            <span className="font-normal">{heroContent.headlineLine2}</span>
           </h1>
           <p className="text-lg md:text-xl text-navy-foreground/90 animate-fade-in-up-dynamic animation-delay-200 drop-shadow-md max-w-2xl mx-auto">
             {heroContent.subheadline}

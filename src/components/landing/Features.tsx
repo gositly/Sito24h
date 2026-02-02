@@ -23,7 +23,7 @@ const features = [
   {
     icon: Smartphone,
     title: "Versione mobile",
-    description: "Ottimizzato per versioni mobile come telefoni e tablet",
+    description: "Design integrato nelle versioni mobile",
   },
   {
     icon: Headphones,

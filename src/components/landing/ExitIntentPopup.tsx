@@ -17,17 +17,20 @@ const ExitIntentPopup = () => {
   });
 
   useEffect(() => {
-    const handleMouseLeave = (e: MouseEvent) => {
-      // Trigger only when mouse moves to top of viewport (exit intent)
-      if (e.clientY <= 0 && !hasShown) {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      // Only show popup if not already shown and user is trying to close the page
+      if (!hasShown) {
         setShowPopup(true);
         setHasShown(true);
         sessionStorage.setItem("exitIntentShown", "true");
+        // Prevent default to show browser's own confirmation
+        e.preventDefault();
+        e.returnValue = '';
       }
     };
 
-    document.addEventListener("mouseleave", handleMouseLeave);
-    return () => document.removeEventListener("mouseleave", handleMouseLeave);
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [hasShown]);
 
   const scrollToForm = () => {
@@ -54,10 +57,10 @@ const ExitIntentPopup = () => {
             Esci dal sito
           </AlertDialogCancel>
           <AlertDialogAction 
-            onClick={scrollToForm}
+            onClick={() => setShowPopup(false)}
             className="sm:flex-1 bg-primary hover:bg-primary/90"
           >
-            Richiedi informazioni
+            Continua a navigare
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
