@@ -15,15 +15,10 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
 const settori = [
-  "Ristorazione",
-  "Moda e Abbigliamento",
-  "Tecnologia",
-  "Salute e Benessere",
-  "Edilizia e Costruzioni",
-  "Commercio al dettaglio",
-  "Servizi professionali",
-  "Turismo e Ospitalità",
-  "Automotive",
+  "Produzione e Manifattura",
+  "Commercio e Distribuzione",
+  "Servizi e Consulenza",
+  "Turismo e Ristorazione",
   "Altro",
 ];
 
@@ -35,8 +30,8 @@ const formContent = {
   disclaimer: "* Campi obbligatori. I tuoi dati saranno trattati secondo la nostra privacy policy.",
 };
 
-// Phone validation regex - optional +39, min 9 digits
-const phoneRegex = /^(\+39[\s.-]?)?[\d\s.-]{9,}$/;
+// Phone validation regex - optional +39, min 9 digits, max 10 digits (excluding +39)
+const phoneRegex = /^(\+39[\s.-]?)?[\d]{9,10}$/;
 
 // Email validation regex
 const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
@@ -114,11 +109,11 @@ const ContactForm = () => {
       newErrors.ha_sito = "Seleziona un'opzione";
     }
     
-    // Telefono - min 9 digits, optional +39
+    // Telefono - min 9 digits, max 10 digits, optional +39
     if (!formData.telefono.trim()) {
       newErrors.telefono = "Campo obbligatorio";
     } else if (!phoneRegex.test(formData.telefono.replace(/[\s.-]/g, ''))) {
-      newErrors.telefono = "Inserisci un numero valido (min 9 cifre, +39 opzionale)";
+      newErrors.telefono = "Inserisci un numero valido (9-10 cifre, +39 opzionale)";
     }
     
     // Email
