@@ -22,14 +22,14 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-sm border-b border-border/30" style={{ backgroundColor: '#f4f4f4' }}>
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/20" style={{ backgroundColor: '#f8f8f8' }}>
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="flex items-center justify-between h-18 md:h-24">
           {/* Logo */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" style={{ backgroundColor: '#f8f8f8' }}>
             <img 
               alt="Sito24h" 
-              className="h-10 md:h-12 w-auto object-contain" 
+              className="h-14 md:h-16 w-auto object-contain" 
               src={logo} 
             />
           </div>
