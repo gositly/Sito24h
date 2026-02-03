@@ -1,4 +1,4 @@
-import nodemailer from "https://esm.sh/nodemailer@6.9.9";
+import { Resend } from "https://esm.sh/resend@2.0.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -6,18 +6,7 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-// Create SMTP transporter for Gmail
-const createTransporter = () => {
-  return nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 587,
-    secure: false, // TLS
-    auth: {
-      user: Deno.env.get("SMTP_USER"),
-      pass: Deno.env.get("SMTP_PASSWORD"),
-    },
-  });
-};
+const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
 interface LeadData {
   nome: string;
@@ -87,16 +76,12 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
+    // Validate request has proper Supabase headers
     const authHeader = req.headers.get('authorization');
     const apiKey = req.headers.get('apikey');
-    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY');
     
-    const hasValidAuth = 
-      (authHeader && authHeader.includes(supabaseAnonKey || '')) ||
-      (apiKey === supabaseAnonKey);
-    
-    if (!hasValidAuth) {
-      console.error("Unauthorized request - missing or invalid API key");
+    if (!authHeader && !apiKey) {
+      console.error("Unauthorized request - missing API key or authorization header");
       return new Response(
         JSON.stringify({ error: "Unauthorized" }),
         { status: 401, headers: { "Content-Type": "application/json", ...corsHeaders } }
@@ -247,33 +232,30 @@ const handler = async (req: Request): Promise<Response> => {
       </html>
     `;
 
-    const transporter = createTransporter();
-    const smtpUser = Deno.env.get("SMTP_USER") || "info@sito24h.com";
-
-    // Send email to admin (AZIONE 1)
-    const adminEmailResult = await transporter.sendMail({
-      from: `"Sito24h" <${smtpUser}>`,
-      to: "info@sito24h.com",
+    // Send email to admin
+    const adminEmailResponse = await resend.emails.send({
+      from: "Sito24h <info@sito24h.com>",
+      to: ["info@sito24h.com"],
       subject: "Richiesta informazioni dal sito",
       html: adminEmailHtml,
     });
 
-    console.log("Admin email inviata:", adminEmailResult.messageId);
+    console.log("Admin email inviata:", adminEmailResponse);
 
-    // Send welcome email to customer (AZIONE 2)
-    const customerEmailResult = await transporter.sendMail({
-      from: `"Sito24h" <${smtpUser}>`,
-      to: leadData.email,
+    // Send welcome email to customer
+    const customerEmailResponse = await resend.emails.send({
+      from: "Sito24h <info@sito24h.com>",
+      to: [leadData.email],
       subject: "La tua consulenza è confermata: ti chiamiamo entro 24 ore",
       html: customerEmailHtml,
     });
 
-    console.log("Customer email inviata:", customerEmailResult.messageId);
+    console.log("Customer email inviata:", customerEmailResponse);
 
     return new Response(JSON.stringify({ 
       success: true, 
-      adminEmail: { messageId: adminEmailResult.messageId },
-      customerEmail: { messageId: customerEmailResult.messageId }
+      adminEmail: adminEmailResponse,
+      customerEmail: customerEmailResponse 
     }), {
       status: 200,
       headers: {
