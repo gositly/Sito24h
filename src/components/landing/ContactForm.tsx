@@ -175,7 +175,7 @@ const ContactForm = () => {
 
       if (error) throw error;
 
-      // Send data to Make webhook
+      // Send data to Make webhook (handles both internal alert and customer email)
       await fetch("https://hook.eu1.make.com/gpnx73v5glcjvpbyzkejas918elo638w", {
         method: "POST",
         headers: {
@@ -190,23 +190,6 @@ const ContactForm = () => {
           ha_sito: formData.ha_sito
         })
       });
-
-      // Send emails via edge function
-      const emailResponse = await supabase.functions.invoke("send-lead-notification", {
-        body: {
-          nome,
-          cognome: cognome || nome,
-          nome_societa: formData.nome_societa,
-          email: formData.email,
-          telefono: formData.telefono,
-          settore: formData.settore,
-          ha_sito: formData.ha_sito,
-        },
-      });
-
-      if (emailResponse.error) {
-        console.error("Email sending error:", emailResponse.error);
-      }
 
       // Navigate to thank you page
       navigate("/grazie");
