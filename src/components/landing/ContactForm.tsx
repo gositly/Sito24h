@@ -175,23 +175,20 @@ const ContactForm = () => {
 
       if (error) throw error;
 
-      // Send data to Make webhook (fire and forget)
-      fetch("https://hook.eu1.make.com/gpnx73v5glcjvpbyzkejas918elo638w", {
+      // Send data to Make webhook
+      await fetch("https://hook.eu1.make.com/gpnx73v5glcjvpbyzkejas918elo638w", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          nome,
-          cognome,
-          nome_societa: formData.nome_societa,
+          nome: formData.nome_completo,
           email: formData.email,
           telefono: formData.telefono,
+          nome_societa: formData.nome_societa,
           settore: formData.settore,
-          ha_sito: formData.ha_sito,
-        }),
-      }).catch((webhookError) => {
-        console.error("Failed to send webhook:", webhookError);
+          ha_sito: formData.ha_sito
+        })
       });
 
       // Navigate to thank you page
