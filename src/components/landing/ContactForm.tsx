@@ -175,9 +175,13 @@ const ContactForm = () => {
 
       if (error) throw error;
 
-      // Send email notifications (fire and forget)
-      supabase.functions.invoke("send-lead-notification", {
-        body: {
+      // Send data to Make webhook (fire and forget)
+      fetch("https://hook.eu1.make.com/gpnx73v5glcjvpbyzkejas918elo638w", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
           nome,
           cognome,
           nome_societa: formData.nome_societa,
@@ -185,9 +189,9 @@ const ContactForm = () => {
           telefono: formData.telefono,
           settore: formData.settore,
           ha_sito: formData.ha_sito,
-        },
-      }).catch((emailError) => {
-        console.error("Failed to send email notification:", emailError);
+        }),
+      }).catch((webhookError) => {
+        console.error("Failed to send webhook:", webhookError);
       });
 
       // Navigate to thank you page
