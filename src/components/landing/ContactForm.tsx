@@ -191,6 +191,23 @@ const ContactForm = () => {
         })
       });
 
+      // Send emails via edge function
+      const emailResponse = await supabase.functions.invoke("send-lead-notification", {
+        body: {
+          nome,
+          cognome: cognome || nome,
+          nome_societa: formData.nome_societa,
+          email: formData.email,
+          telefono: formData.telefono,
+          settore: formData.settore,
+          ha_sito: formData.ha_sito,
+        },
+      });
+
+      if (emailResponse.error) {
+        console.error("Email sending error:", emailResponse.error);
+      }
+
       // Navigate to thank you page
       navigate("/grazie");
     } catch (error) {
