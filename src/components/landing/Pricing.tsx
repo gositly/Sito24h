@@ -47,7 +47,7 @@ const plans = [
       { text: "Servizi digitali aggiuntivi", link: "#servizi-digitali" },
       { text: "Analisi strategica sulla comunicazione aziendale", link: null },
       { text: "Lancio profili Instagram e Facebook", link: null },
-      { text: "12 pubblicazioni post/reel", link: null },
+      { text: "9 pubblicazioni post/reel", link: null },
       { text: "5 nuove pubblicazioni al mese post/reel", link: null },
     ],
     recommended: false,
