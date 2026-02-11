@@ -11,7 +11,7 @@ const footerContent = {
   description: "Il tuo sito web pronto in 24 ore. Design professionale, veloce e garantito.",
   copyright: `© ${new Date().getFullYear()} Sito24h. Tutti i diritti riservati.`,
   socialLinks: {
-    instagram: "https://instagram.com/sito24h",
+    instagram: "https://www.instagram.com/sito.24h?igsh=aGZxMms5YTdpeml2",
     facebook: "https://facebook.com/sito24h"
   }
 };
