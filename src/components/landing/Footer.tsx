@@ -12,7 +12,7 @@ const footerContent = {
   copyright: `© ${new Date().getFullYear()} Sito24h. Tutti i diritti riservati.`,
   socialLinks: {
     instagram: "https://www.instagram.com/sito.24h?igsh=aGZxMms5YTdpeml2",
-    facebook: "https://facebook.com/sito24h"
+    facebook: "https://www.facebook.com/share/1C2PP84JdT/?mibextid=wwXIfr"
   }
 };
 
