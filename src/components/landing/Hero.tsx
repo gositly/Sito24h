@@ -26,12 +26,16 @@ const Hero = () => {
       <div className="container mx-auto px-4 pt-20 pb-16 relative z-10">
         <div className="max-w-3xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl lg:text-6xl text-navy-foreground mb-6 animate-fade-in-up-dynamic drop-shadow-lg">
+            <span className="sr-only">Sito 24h — </span>
             <span className="font-bold">{heroContent.headlineBold}</span>
             <br />
             <span className="font-normal">{heroContent.headlineLine2}</span>
           </h1>
           <p className="text-lg md:text-xl text-navy-foreground/90 animate-fade-in-up-dynamic animation-delay-200 drop-shadow-md max-w-2xl mx-auto">
             {heroContent.subheadline}
+          </p>
+          <p className="sr-only">
+            Sito24h è una piattaforma che crea siti web professionali pronti in 24 ore. Offriamo siti veloci, moderni e ottimizzati per convertire, con un modello prova prima di pagare.
           </p>
         </div>
       </div>
