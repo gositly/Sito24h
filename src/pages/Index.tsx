@@ -27,6 +27,7 @@ const Index = () => {
         <Features />
         <Guarantee />
         <Comparison />
+        <Reviews />
         <DigitalServices />
         <Pricing />
         <ContactForm />
