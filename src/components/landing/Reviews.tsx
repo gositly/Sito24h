@@ -82,19 +82,6 @@ const Reviews = () => {
             </div>
           ))}
         </div>
-
-        {/* Google reviews link */}
-        <div className="text-center mt-10">
-          <a
-            href={GOOGLE_REVIEWS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors"
-          >
-            Visualizza tutte le recensioni su Google
-            <ExternalLink className="w-4 h-4" />
-          </a>
-        </div>
       </div>
     </section>
   );
