@@ -1,7 +1,4 @@
-import { Star, ExternalLink } from "lucide-react";
-
-const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/maps/place/Sito24h/@41.9365271,12.6326488,17z/data=!4m8!3m7!1s0x132f7b4eb9707931:0xe7becfd9799f25d!8m2!3d41.9365271!4d12.6326488!9m1!1b1!16s%2Fg%2F11z2c3pzwr?entry=ttu&g_ep=EgoyMDI2MDMxNS4wIKXMDSoASAFQAw%3D%3D";
+import { Star } from "lucide-react";
 
 const reviews = [
   {
@@ -84,19 +81,6 @@ const Reviews = () => {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Google reviews link */}
-        <div className="text-center mt-10">
-          <a
-            href={GOOGLE_REVIEWS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors"
-          >
-            Visualizza tutte le recensioni su Google
-            <ExternalLink className="w-4 h-4" />
-          </a>
         </div>
       </div>
     </section>
