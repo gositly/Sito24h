@@ -1,5 +1,5 @@
 import { Star, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { Button } from "@/components/ui/button";
 
@@ -89,8 +89,15 @@ const Reviews = () => {
     setCanScrollNext(emblaApi.canScrollNext());
   }, [emblaApi]);
 
-  // Set up the callback when emblaApi is ready
-  useEmblaCallback(emblaApi, onSelect);
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect();
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect);
+    };
+  }, [emblaApi, onSelect]);
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
@@ -108,14 +115,14 @@ const Reviews = () => {
         </div>
 
         {/* Carousel */}
-        <div className="relative max-w-6xl mx-auto">
+        <div className="relative max-w-6xl mx-auto px-12 md:px-16">
           {/* Navigation buttons */}
           <Button
             variant="outline"
             size="icon"
             onClick={scrollPrev}
             disabled={!canScrollPrev}
-            className="absolute -left-4 md:-left-12 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-background shadow-md border-border"
+            className="absolute left-0 md:left-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-background shadow-md border-border"
             aria-label="Recensione precedente"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -126,7 +133,7 @@ const Reviews = () => {
             size="icon"
             onClick={scrollNext}
             disabled={!canScrollNext}
-            className="absolute -right-4 md:-right-12 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-background shadow-md border-border"
+            className="absolute right-0 md:right-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-background shadow-md border-border"
             aria-label="Recensione successiva"
           >
             <ChevronRight className="h-5 w-5" />
@@ -148,7 +155,7 @@ const Reviews = () => {
 
                     {/* Review text */}
                     <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4">
-                      "{review.text}"
+                      &ldquo;{review.text}&rdquo;
                     </p>
 
                     {/* Reviewer name */}
@@ -185,24 +192,5 @@ const Reviews = () => {
     </section>
   );
 };
-
-// Helper hook to register embla callbacks
-function useEmblaCallback(
-  emblaApi: ReturnType<typeof useEmblaCarousel>[1],
-  onSelect: () => void
-) {
-  import("react").then(({ useEffect }) => {});
-  // Use useEffect inline
-  const { useEffect } = require("react");
-  useEffect(() => {
-    if (!emblaApi) return;
-    onSelect();
-    emblaApi.on("select", onSelect);
-    emblaApi.on("reInit", onSelect);
-    return () => {
-      emblaApi.off("select", onSelect);
-    };
-  }, [emblaApi, onSelect]);
-}
 
 export default Reviews;
