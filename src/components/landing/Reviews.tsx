@@ -62,19 +62,10 @@ const StarRating = ({ rating }: { rating: number }) => (
 );
 
 const ReviewCard = ({ review }: { review: typeof reviews[0] }) => (
-  <div className="bg-card border border-border rounded-xl p-6 flex flex-col shadow-sm h-full">
-    <div className="flex items-center justify-between mb-3">
-      <StarRating rating={review.rating} />
-      <GoogleLogo />
-    </div>
-
-    <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4">
-      &ldquo;{review.text}&rdquo;
-    </p>
-
-    <div className="flex items-center gap-3 pt-3 border-t border-border">
-      <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-        <span className="text-sm font-semibold text-primary">
+  <div className="bg-card border border-border rounded-xl p-5 flex flex-col shadow-sm h-full">
+    <div className="flex items-center gap-3 mb-3">
+      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+        <span className="text-xs font-semibold text-primary">
           {review.name.charAt(0)}
         </span>
       </div>
@@ -82,6 +73,15 @@ const ReviewCard = ({ review }: { review: typeof reviews[0] }) => (
         {review.name}
       </span>
     </div>
+
+    <div className="flex items-center justify-between mb-2">
+      <StarRating rating={review.rating} />
+      <GoogleLogo />
+    </div>
+
+    <p className="text-muted-foreground text-sm leading-relaxed line-clamp-4">
+      &ldquo;{review.text}&rdquo;
+    </p>
   </div>
 );
 
