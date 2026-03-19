@@ -1,0 +1,1 @@
+ALTER TABLE public.assistance_requests ADD COLUMN email TEXT NOT NULL DEFAULT '';

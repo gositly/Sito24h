@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           created_at: string
           description: string
+          email: string
           file_urls: string[]
           id: string
           site_url: string
@@ -25,6 +26,7 @@ export type Database = {
         Insert: {
           created_at?: string
           description: string
+          email?: string
           file_urls?: string[]
           id?: string
           site_url: string
@@ -32,6 +34,7 @@ export type Database = {
         Update: {
           created_at?: string
           description?: string
+          email?: string
           file_urls?: string[]
           id?: string
           site_url?: string

@@ -12,8 +12,11 @@ import Footer from "@/components/landing/Footer";
 
 const MAX_FILES = 5;
 
+const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
 interface FormErrors {
   site_url?: string;
+  email?: string;
   description?: string;
   files?: string;
 }
@@ -26,6 +29,7 @@ const Assistenza = () => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [siteUrl, setSiteUrl] = useState("");
   const [description, setDescription] = useState("");
+  const [email, setEmail] = useState("");
   const [files, setFiles] = useState<File[]>([]);
 
   const validateForm = (): boolean => {
@@ -33,6 +37,12 @@ const Assistenza = () => {
 
     if (!siteUrl.trim()) {
       newErrors.site_url = "Inserisci il link del tuo sito web";
+    }
+
+    if (!email.trim()) {
+      newErrors.email = "Campo obbligatorio";
+    } else if (!emailRegex.test(email.trim())) {
+      newErrors.email = "Inserisci un indirizzo email valido";
     }
 
     if (!description.trim() || description.trim().length < 100) {
@@ -48,7 +58,7 @@ const Assistenza = () => {
   };
 
   const isFormValid = () => {
-    return siteUrl.trim() !== "" && description.trim().length >= 100 && files.length > 0;
+    return siteUrl.trim() !== "" && email.trim() !== "" && emailRegex.test(email.trim()) && description.trim().length >= 100 && files.length > 0;
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -116,6 +126,7 @@ const Assistenza = () => {
       const { error } = await supabase.from("assistance_requests").insert([
         {
           site_url: siteUrl.trim(),
+          email: email.trim(),
           description: description.trim(),
           file_urls: fileUrls,
         },
@@ -176,6 +187,25 @@ const Assistenza = () => {
                   />
                   {errors.site_url && (
                     <p className="text-sm text-destructive">{errors.site_url}</p>
+                  )}
+                </div>
+
+                {/* Email */}
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email *</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                    }}
+                    placeholder="email@esempio.it"
+                    className={`h-12 ${errors.email ? "border-destructive" : ""}`}
+                  />
+                  {errors.email && (
+                    <p className="text-sm text-destructive">{errors.email}</p>
                   )}
                 </div>
 
