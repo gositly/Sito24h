@@ -35,9 +35,9 @@ const reviews = [
     text: "Nessun costo nascosto e nessuna perdita di tempo. Il prezzo è fisso e il risultato lo vedi prima di pagare. Il ragazzo che ha gestito il mio progetto è stato super disponibile anche per qualche piccola modifica post-vendita. Molto soddisfatto.",
   },
   {
-    name: "Amministrazione Plustik Service",
+    name: "Simone Mancini",
     rating: 5,
-    text: "Sinceramente all'inizio ero un po' scettico: oggi online ti promettono tutti mari e monti. Ma la formula 'paghi solo se ti piace' mi ha tolto ogni dubbio, tanto non dovevo anticipare un euro. Abbiamo fatto una prima chiamata veloce per capire cosa mi servisse e, assurdo ma vero, il giorno dopo eravamo già in call a vedere la bozza pronta. Mi è piaciuto subito, abbiamo sistemato due cavolate in diretta e con un click era online. Zero stress e zero rischi.",
+    text: "Ho parlato con Francesco per la consulenza, un ragazzo d'oro e super preparato. Ha capito subito che tipo di sito serviva alla mia attività. Zero perdite di tempo e disponibilità massima pure dopo la messa online.",
   },
 ];
 
