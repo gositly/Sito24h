@@ -29,6 +29,7 @@ const Assistenza = () => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [siteUrl, setSiteUrl] = useState("");
   const [description, setDescription] = useState("");
+  const [email, setEmail] = useState("");
   const [files, setFiles] = useState<File[]>([]);
 
   const validateForm = (): boolean => {
