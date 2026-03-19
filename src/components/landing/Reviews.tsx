@@ -1,6 +1,6 @@
 import { Star, ExternalLink } from "lucide-react";
 
-const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJMXlwuU57LxMRXfKZl_3sew4";
+const GOOGLE_REVIEWS_URL = "https://www.google.com/search?sa=X&authuser=0&hl=it&sca_esv=f818ef0c6d37c692&cs=0&sxsrf=ANbL-n6mwLr4lsOIss07OSko3Ml-rAtKxg:1773937143708&q=Sito24h+Recensioni&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxI2NDAxNrOwMDY0MrUwMDc2NLEw3cDI-IpRKDizJN_IJEMhKDU5Na84Mz8vcxErFkEA-3-IdUQAAAA&rldimm=1043688312580731485&tbm=lcl&ved=2ahUKEwjNzbfqrqyTAxUm5QIHHeBHLJkQ9fQKegQIPhAG&biw=1280&bih=551&dpr=1.5#lkt=LocalPoiReviews";
 
 const reviews = [
   {
