@@ -358,6 +358,19 @@ const ContactForm = () => {
               {formContent.disclaimer}
             </p>
           </form>
+
+          {/* Link assistenza */}
+          <div className="text-center mt-8 animate-fade-in-up animation-delay-300">
+            <p className="text-muted-foreground">
+              Sei già nostro cliente e desideri modificare il tuo sito web?{" "}
+              <a
+                href="/assistenza"
+                className="text-primary font-semibold hover:underline transition-colors"
+              >
+                Clicca qui per inoltrare la tua richiesta di assistenza
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
