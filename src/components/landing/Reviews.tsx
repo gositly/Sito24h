@@ -1,9 +1,7 @@
-import { useState } from "react";
-import { Star, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Star, ExternalLink } from "lucide-react";
 
 const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/search?sa=X&sca_esv=945a4ea532ea43f8&nfpr=1&sxsrf=ANbL-n5c1NE8m0esmI_aKWlzNUR2HOBrKg:1773934813707&q=Sito24h+Recensioni&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxI2NDAxNrOwMDY0MrUwMDc2NLEw3cDI-IpRKDizJN_IJEMhKDU5Na84Mz8vcxErFkEA-3-IdUQAAAA&rldimm=1043688312580731485&tbm=lcl&hl=it-IT&ved=2ahUKEwiRzrOTpqyTAxUag_0HHY79GLsQ9fQKegQITxAG&cshid=1773934897593348&biw=1280&bih=551&dpr=1.5#lkt=LocalPoiReviews";
+  "https://www.google.com/maps/place/Sito24h/@41.9365271,12.6326488,17z/data=!4m8!3m7!1s0x132f7b4eb9707931:0xe7becfd9799f25d!8m2!3d41.9365271!4d12.6326488!9m1!1b1!16s%2Fg%2F11z2c3pzwr?entry=ttu";
 
 const reviews = [
   {
@@ -20,21 +18,6 @@ const reviews = [
     name: "Monica Passalacqua",
     rating: 5,
     text: "Ho fatto una call veloce per spiegare cosa mi servisse e il giorno dopo eravamo già in videochiamata a vedere la bozza. Mi è piaciuto subito, abbiamo cliccato e siamo andati online. Prezzo onestissimo e zero sbatti.",
-  },
-  {
-    name: "Marco Bianchi",
-    rating: 5,
-    text: "Servizio eccellente! Hanno capito subito le nostre esigenze e ci hanno consegnato un sito professionale in tempi record. Comunicazione impeccabile dall'inizio alla fine.",
-  },
-  {
-    name: "Giulia Ferretti",
-    rating: 5,
-    text: "Esperienza fantastica. Il sito è esattamente come lo volevamo, veloce e moderno. Ci hanno seguito passo passo con grande pazienza e competenza. Super consigliati!",
-  },
-  {
-    name: "Alessandro Conti",
-    rating: 5,
-    text: "Rapidi, precisi e con un ottimo rapporto qualità-prezzo. Il nostro nuovo sito ha già portato nuovi clienti. Non potevamo chiedere di meglio, torneremo sicuramente per altri progetti.",
   },
 ];
 
@@ -58,16 +41,7 @@ const StarRating = ({ rating }: { rating: number }) => (
   </div>
 );
 
-const ITEMS_PER_PAGE = 3;
-
 const Reviews = () => {
-  const [page, setPage] = useState(0);
-  const totalPages = Math.ceil(reviews.length / ITEMS_PER_PAGE);
-  const visibleReviews = reviews.slice(
-    page * ITEMS_PER_PAGE,
-    page * ITEMS_PER_PAGE + ITEMS_PER_PAGE
-  );
-
   return (
     <section id="recensioni" className="py-16 md:py-24 bg-muted/30">
       <div className="container mx-auto px-4">
@@ -80,72 +54,33 @@ const Reviews = () => {
           </p>
         </div>
 
-        <div className="relative max-w-5xl mx-auto">
-          {/* Navigation arrows */}
-          <Button
-            variant="outline"
-            size="icon"
-            className="absolute -left-4 md:-left-14 top-1/2 -translate-y-1/2 z-10 rounded-full h-10 w-10 border-border bg-card shadow-sm"
-            onClick={() => setPage((p) => p - 1)}
-            disabled={page === 0}
-            aria-label="Recensioni precedenti"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </Button>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {reviews.map((review, index) => (
+            <div
+              key={index}
+              className="bg-card border border-border rounded-xl p-6 flex flex-col shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <StarRating rating={review.rating} />
+                <GoogleLogo />
+              </div>
 
-          <Button
-            variant="outline"
-            size="icon"
-            className="absolute -right-4 md:-right-14 top-1/2 -translate-y-1/2 z-10 rounded-full h-10 w-10 border-border bg-card shadow-sm"
-            onClick={() => setPage((p) => p + 1)}
-            disabled={page === totalPages - 1}
-            aria-label="Recensioni successive"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </Button>
+              <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4">
+                &ldquo;{review.text}&rdquo;
+              </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visibleReviews.map((review, index) => (
-              <div
-                key={page * ITEMS_PER_PAGE + index}
-                className="bg-card border border-border rounded-xl p-6 flex flex-col shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <StarRating rating={review.rating} />
-                  <GoogleLogo />
-                </div>
-
-                <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4">
-                  &ldquo;{review.text}&rdquo;
-                </p>
-
-                <div className="flex items-center gap-3 pt-3 border-t border-border">
-                  <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center">
-                    <span className="text-sm font-semibold text-primary">
-                      {review.name.charAt(0)}
-                    </span>
-                  </div>
-                  <span className="font-medium text-foreground text-sm">
-                    {review.name}
+              <div className="flex items-center gap-3 pt-3 border-t border-border">
+                <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center">
+                  <span className="text-sm font-semibold text-primary">
+                    {review.name.charAt(0)}
                   </span>
                 </div>
+                <span className="font-medium text-foreground text-sm">
+                  {review.name}
+                </span>
               </div>
-            ))}
-          </div>
-
-          {/* Dots indicator */}
-          <div className="flex justify-center gap-2 mt-8">
-            {Array.from({ length: totalPages }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setPage(i)}
-                className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                  i === page ? "bg-primary" : "bg-muted-foreground/30"
-                }`}
-                aria-label={`Vai alla pagina ${i + 1}`}
-              />
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
 
         {/* Google reviews link */}
