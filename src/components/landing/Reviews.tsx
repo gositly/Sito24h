@@ -1,6 +1,6 @@
 import { Star, ExternalLink } from "lucide-react";
 
-const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/?q=place_id:ChIJMXlwuU57LxMRXfKZl_3sew4";
+const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/search/?api=1&query=Google&query_place_id=ChIJMXlwuU57LxMRXfKZl_3sew4";
 
 const reviews = [
   {
