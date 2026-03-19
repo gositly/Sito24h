@@ -12,8 +12,11 @@ import Footer from "@/components/landing/Footer";
 
 const MAX_FILES = 5;
 
+const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
 interface FormErrors {
   site_url?: string;
+  email?: string;
   description?: string;
   files?: string;
 }
