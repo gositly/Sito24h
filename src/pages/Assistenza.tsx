@@ -134,6 +134,21 @@ const Assistenza = () => {
 
       if (error) throw error;
 
+      // Send data to Make.com webhook
+      console.log("Dati inviati al webhook:", siteUrl.trim(), email.trim(), description.trim(), fileUrls);
+      await fetch("https://hook.eu1.make.com/ccz0gox6r9hwwsdsmwmnwwsau4mnlu47", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          urlSito: siteUrl.trim(),
+          email: email.trim(),
+          richiestaModifiche: description.trim(),
+          caricaDocumenti: fileUrls,
+        }),
+      });
+
       navigate("/assistenza/grazie");
     } catch (error) {
       console.error("Error submitting assistance request:", error);
