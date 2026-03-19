@@ -3,7 +3,7 @@ import { Star, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/search?sca_esv=945a4ea532ea43f8&nfpr=1&sxsrf=ANbL-n61eUw6Fb-SEYAdmiRrMMIqx4k8fA:1773934805918&q=sito24h&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOe9227wNbTP1OgYyJZMfyMlJQuXU7RAknVQoq6n-JU_MhiBC4vkmVCo2dY3NkOBeUR9FxL0%3D&uds=ALYpb_kK6YhFHQxo2hGQSXFiioX3z0MBd7WDo4pC0QjKSJQnoZvBlbiA4CFq7F34ccEWSiAO4u5oCIB58ODjIECAF60WJzhZHH7b7hyrO4Z2WbeKz33fwwc&sa=X&ved=2ahUKEwj5ltiPpqyTAxW3hv0HHZKSLiIQ3PALegQIGhAE&biw=1280&bih=551&dpr=1.5";
+  "https://www.google.com/search?sa=X&sca_esv=945a4ea532ea43f8&nfpr=1&sxsrf=ANbL-n5c1NE8m0esmI_aKWlzNUR2HOBrKg:1773934813707&q=Sito24h+Recensioni&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxI2NDAxNrOwMDY0MrUwMDc2NLEw3cDI-IpRKDizJN_IJEMhKDU5Na84Mz8vcxErFkEA-3-IdUQAAAA&rldimm=1043688312580731485&tbm=lcl&hl=it-IT&ved=2ahUKEwiRzrOTpqyTAxUag_0HHY79GLsQ9fQKegQITxAG&cshid=1773934897593348&biw=1280&bih=551&dpr=1.5#lkt=LocalPoiReviews";
 
 const reviews = [
   {
