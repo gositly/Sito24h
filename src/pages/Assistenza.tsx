@@ -190,6 +190,25 @@ const Assistenza = () => {
                   )}
                 </div>
 
+                {/* Email */}
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email *</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                    }}
+                    placeholder="email@esempio.it"
+                    className={`h-12 ${errors.email ? "border-destructive" : ""}`}
+                  />
+                  {errors.email && (
+                    <p className="text-sm text-destructive">{errors.email}</p>
+                  )}
+                </div>
+
                 {/* Richiesta modifiche */}
                 <div className="space-y-2">
                   <Label htmlFor="description">Richiesta modifiche *</Label>
