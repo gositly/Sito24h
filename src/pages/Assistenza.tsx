@@ -223,9 +223,6 @@ const Assistenza = () => {
                     placeholder="Descrivi le modifiche che desideri..."
                     className={`min-h-[150px] ${errors.description ? "border-destructive" : ""}`}
                   />
-                  <p className="text-xs text-muted-foreground text-right">
-                    {description.length}/100 caratteri minimi
-                  </p>
                   {errors.description && (
                     <p className="text-sm text-destructive">{errors.description}</p>
                   )}
