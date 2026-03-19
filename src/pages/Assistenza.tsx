@@ -39,6 +39,12 @@ const Assistenza = () => {
       newErrors.site_url = "Inserisci il link del tuo sito web";
     }
 
+    if (!email.trim()) {
+      newErrors.email = "Campo obbligatorio";
+    } else if (!emailRegex.test(email.trim())) {
+      newErrors.email = "Inserisci un indirizzo email valido";
+    }
+
     if (!description.trim() || description.trim().length < 100) {
       newErrors.description = "Inserisci almeno 100 caratteri per descrivere la richiesta";
     }
