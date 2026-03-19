@@ -58,7 +58,7 @@ const Assistenza = () => {
   };
 
   const isFormValid = () => {
-    return siteUrl.trim() !== "" && email.trim() !== "" && emailRegex.test(email.trim()) && description.trim().length >= 100 && files.length > 0;
+    return siteUrl.trim() !== "" && email.trim() !== "" && emailRegex.test(email.trim()) && description.trim().length >= 200 && files.length > 0;
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
