@@ -126,6 +126,7 @@ const Assistenza = () => {
       const { error } = await supabase.from("assistance_requests").insert([
         {
           site_url: siteUrl.trim(),
+          email: email.trim(),
           description: description.trim(),
           file_urls: fileUrls,
         },
