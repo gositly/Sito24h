@@ -1,6 +1,12 @@
-import { Star, ExternalLink } from "lucide-react";
-
-const GOOGLE_REVIEWS_URL = "https://www.google.com/search?sa=X&authuser=0&hl=it&sca_esv=f818ef0c6d37c692&cs=0&sxsrf=ANbL-n6mwLr4lsOIss07OSko3Ml-rAtKxg:1773937143708&q=Sito24h+Recensioni&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxI2NDAxNrOwMDY0MrUwMDc2NLEw3cDI-IpRKDizJN_IJEMhKDU5Na84Mz8vcxErFkEA-3-IdUQAAAA&rldimm=1043688312580731485&tbm=lcl&ved=2ahUKEwjNzbfqrqyTAxUm5QIHHeBHLJkQ9fQKegQIPhAG&biw=1280&bih=551&dpr=1.5#lkt=LocalPoiReviews";
+import { Star } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 
 const reviews = [
   {
@@ -17,6 +23,21 @@ const reviews = [
     name: "Monica Passalacqua",
     rating: 5,
     text: "Ho fatto una call veloce per spiegare cosa mi servisse e il giorno dopo eravamo già in videochiamata a vedere la bozza. Mi è piaciuto subito, abbiamo cliccato e siamo andati online. Prezzo onestissimo e zero sbatti.",
+  },
+  {
+    name: "Paolo La Fratta",
+    rating: 5,
+    text: "Vedere il sito prima di pagarlo ti dà una tranquillità incredibile. Personale preparato e sempre sul pezzo. Cinque stelle meritate.",
+  },
+  {
+    name: "Leonardo Di Napoli",
+    rating: 5,
+    text: "Nessun costo nascosto e nessuna perdita di tempo. Il prezzo è fisso e il risultato lo vedi prima di pagare. Il ragazzo che ha gestito il mio progetto è stato super disponibile anche per qualche piccola modifica post-vendita. Molto soddisfatto.",
+  },
+  {
+    name: "Amministrazione Plustik Service",
+    rating: 5,
+    text: "Sinceramente all'inizio ero un po' scettico: oggi online ti promettono tutti mari e monti. Ma la formula 'paghi solo se ti piace' mi ha tolto ogni dubbio, tanto non dovevo anticipare un euro. Abbiamo fatto una prima chiamata veloce per capire cosa mi servisse e, assurdo ma vero, il giorno dopo eravamo già in call a vedere la bozza pronta. Mi è piaciuto subito, abbiamo sistemato due cavolate in diretta e con un click era online. Zero stress e zero rischi.",
   },
 ];
 
@@ -40,6 +61,30 @@ const StarRating = ({ rating }: { rating: number }) => (
   </div>
 );
 
+const ReviewCard = ({ review }: { review: typeof reviews[0] }) => (
+  <div className="bg-card border border-border rounded-xl p-6 flex flex-col shadow-sm h-full">
+    <div className="flex items-center justify-between mb-3">
+      <StarRating rating={review.rating} />
+      <GoogleLogo />
+    </div>
+
+    <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4">
+      &ldquo;{review.text}&rdquo;
+    </p>
+
+    <div className="flex items-center gap-3 pt-3 border-t border-border">
+      <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+        <span className="text-sm font-semibold text-primary">
+          {review.name.charAt(0)}
+        </span>
+      </div>
+      <span className="font-medium text-foreground text-sm">
+        {review.name}
+      </span>
+    </div>
+  </div>
+);
+
 const Reviews = () => {
   return (
     <section id="recensioni" className="py-16 md:py-24 bg-muted/30">
@@ -53,46 +98,29 @@ const Reviews = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {reviews.map((review, index) => (
-            <div
-              key={index}
-              className="bg-card border border-border rounded-xl p-6 flex flex-col shadow-sm hover:shadow-md transition-shadow"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <StarRating rating={review.rating} />
-                <GoogleLogo />
-              </div>
-
-              <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4">
-                &ldquo;{review.text}&rdquo;
-              </p>
-
-              <div className="flex items-center gap-3 pt-3 border-t border-border">
-                <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center">
-                  <span className="text-sm font-semibold text-primary">
-                    {review.name.charAt(0)}
-                  </span>
-                </div>
-                <span className="font-medium text-foreground text-sm">
-                  {review.name}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Google reviews link */}
-        <div className="text-center mt-8">
-          <a
-            href={GOOGLE_REVIEWS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-medium transition-colors"
+        <div className="max-w-5xl mx-auto px-12">
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            plugins={[
+              Autoplay({ delay: 5000, stopOnInteraction: true }),
+            ]}
           >
-            Visualizza tutte le recensioni su Google
-            <ExternalLink className="w-4 h-4" />
-          </a>
+            <CarouselContent>
+              {reviews.map((review, index) => (
+                <CarouselItem
+                  key={index}
+                  className="basis-full md:basis-1/3"
+                >
+                  <ReviewCard review={review} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
         </div>
       </div>
     </section>
