@@ -45,8 +45,8 @@ const Assistenza = () => {
       newErrors.email = "Inserisci un indirizzo email valido";
     }
 
-    if (!description.trim() || description.trim().length < 100) {
-      newErrors.description = "Inserisci almeno 100 caratteri per descrivere la richiesta";
+    if (!description.trim() || description.trim().length < 200) {
+      newErrors.description = "Inserisci almeno 200 caratteri per descrivere la richiesta";
     }
 
     if (files.length === 0) {
@@ -58,7 +58,7 @@ const Assistenza = () => {
   };
 
   const isFormValid = () => {
-    return siteUrl.trim() !== "" && email.trim() !== "" && emailRegex.test(email.trim()) && description.trim().length >= 100 && files.length > 0;
+    return siteUrl.trim() !== "" && email.trim() !== "" && emailRegex.test(email.trim()) && description.trim().length >= 200 && files.length > 0;
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -223,9 +223,6 @@ const Assistenza = () => {
                     placeholder="Descrivi le modifiche che desideri..."
                     className={`min-h-[150px] ${errors.description ? "border-destructive" : ""}`}
                   />
-                  <p className="text-xs text-muted-foreground text-right">
-                    {description.length}/100 caratteri minimi
-                  </p>
                   {errors.description && (
                     <p className="text-sm text-destructive">{errors.description}</p>
                   )}
