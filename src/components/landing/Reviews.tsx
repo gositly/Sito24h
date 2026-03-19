@@ -35,9 +35,9 @@ const reviews = [
     text: "Nessun costo nascosto e nessuna perdita di tempo. Il prezzo è fisso e il risultato lo vedi prima di pagare. Il ragazzo che ha gestito il mio progetto è stato super disponibile anche per qualche piccola modifica post-vendita. Molto soddisfatto.",
   },
   {
-    name: "Amministrazione Plustik Service",
+    name: "Simone Mancini",
     rating: 5,
-    text: "Sinceramente all'inizio ero un po' scettico: oggi online ti promettono tutti mari e monti. Ma la formula 'paghi solo se ti piace' mi ha tolto ogni dubbio, tanto non dovevo anticipare un euro. Abbiamo fatto una prima chiamata veloce per capire cosa mi servisse e, assurdo ma vero, il giorno dopo eravamo già in call a vedere la bozza pronta. Mi è piaciuto subito, abbiamo sistemato due cavolate in diretta e con un click era online. Zero stress e zero rischi.",
+    text: "Ho parlato con Francesco per la consulenza, un ragazzo d'oro e super preparato. Ha capito subito che tipo di sito serviva alla mia attività. Zero perdite di tempo e disponibilità massima pure dopo la messa online.",
   },
 ];
 
@@ -62,19 +62,10 @@ const StarRating = ({ rating }: { rating: number }) => (
 );
 
 const ReviewCard = ({ review }: { review: typeof reviews[0] }) => (
-  <div className="bg-card border border-border rounded-xl p-6 flex flex-col shadow-sm h-full">
-    <div className="flex items-center justify-between mb-3">
-      <StarRating rating={review.rating} />
-      <GoogleLogo />
-    </div>
-
-    <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4">
-      &ldquo;{review.text}&rdquo;
-    </p>
-
-    <div className="flex items-center gap-3 pt-3 border-t border-border">
-      <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-        <span className="text-sm font-semibold text-primary">
+  <div className="bg-card border border-border rounded-xl p-5 flex flex-col shadow-sm h-full">
+    <div className="flex items-center gap-3 mb-3">
+      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+        <span className="text-xs font-semibold text-primary">
           {review.name.charAt(0)}
         </span>
       </div>
@@ -82,6 +73,15 @@ const ReviewCard = ({ review }: { review: typeof reviews[0] }) => (
         {review.name}
       </span>
     </div>
+
+    <div className="flex items-center justify-between mb-2">
+      <StarRating rating={review.rating} />
+      <GoogleLogo />
+    </div>
+
+    <p className="text-muted-foreground text-sm leading-relaxed line-clamp-4">
+      &ldquo;{review.text}&rdquo;
+    </p>
   </div>
 );
 
