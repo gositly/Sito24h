@@ -9,6 +9,9 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Assistenza from "./pages/Assistenza";
 import AssistenzaThankYou from "./pages/AssistenzaThankYou";
 import NotFound from "./pages/NotFound";
+import PagamentoSitoWeb from "./pages/PagamentoSitoWeb";
+import PagamentoSitoPremium from "./pages/PagamentoSitoPremium";
+import PagamentoGrazie from "./pages/PagamentoGrazie";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +27,9 @@ const App = () => (
           <Route path="/assistenza" element={<Assistenza />} />
           <Route path="/assistenza/grazie" element={<AssistenzaThankYou />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/pagamento/sito-web" element={<PagamentoSitoWeb />} />
+          <Route path="/pagamento/sito-premium" element={<PagamentoSitoPremium />} />
+          <Route path="/pagamento/grazie" element={<PagamentoGrazie />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
