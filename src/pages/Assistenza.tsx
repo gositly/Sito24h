@@ -145,7 +145,7 @@ const Assistenza = () => {
           urlSito: siteUrl.trim(),
           email: email.trim(),
           richiestaModifiche: description.trim(),
-          caricaDocumenti: fileUrls,
+          caricaDocumenti: fileUrls.join(",") || "",
         }),
       });
 
