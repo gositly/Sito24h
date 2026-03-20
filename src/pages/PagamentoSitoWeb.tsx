@@ -9,6 +9,7 @@ const features = [
   "Design personalizzato",
   "Ottimizzazione SEO base",
   "Versione mobile per telefono e tablet",
+  "Dominio incluso",
 ];
 
 const PagamentoSitoWeb = () => {
@@ -19,8 +20,7 @@ const PagamentoSitoWeb = () => {
   }, []);
 
   const handlePayment = () => {
-    // TODO: integrate payment gateway
-    navigate("/pagamento/grazie");
+    window.location.href = "https://checkout.revolut.com/pay/c84cf10b-8c94-4f7a-94fd-eb5e9c604a0c";
   };
 
   return (

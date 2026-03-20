@@ -23,8 +23,7 @@ const PagamentoSitoPremium = () => {
   }, []);
 
   const handlePayment = () => {
-    // TODO: integrate payment gateway
-    navigate("/pagamento/grazie");
+    window.location.href = "https://checkout.revolut.com/pay/88d62bed-d847-4770-9fb6-5ea7200ac18e";
   };
 
   return (

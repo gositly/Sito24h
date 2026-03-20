@@ -10,6 +10,7 @@ const plans = [
       { text: "Design personalizzato", link: null },
       { text: "Ottimizzazione SEO base", link: null },
       { text: "Versione mobile per telefono e tablet", link: null },
+      { text: "Dominio incluso", link: null },
     ],
     recommended: false,
     ctaText: "Richiedi informazioni",
