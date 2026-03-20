@@ -146,10 +146,8 @@ const Assistenza = () => {
           email: email.trim(),
           richiestaModifiche: description.trim(),
           caricaDocumenti: Array.isArray(fileUrls)
-            ? fileUrls
-                .filter(url => url && url.startsWith("http"))
-                .join(",")
-            : "",
+            ? fileUrls.filter(url => url && url.startsWith("http"))
+            : [],
         }),
       });
 
