@@ -9,6 +9,9 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Assistenza from "./pages/Assistenza";
 import AssistenzaThankYou from "./pages/AssistenzaThankYou";
 import NotFound from "./pages/NotFound";
+import PagamentoSitoWeb from "./pages/PagamentoSitoWeb";
+import PagamentoSitoPremium from "./pages/PagamentoSitoPremium";
+import PagamentoGrazie from "./pages/PagamentoGrazie";
 
 const queryClient = new QueryClient();
 
