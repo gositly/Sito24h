@@ -9,6 +9,7 @@ const features = [
   "Design personalizzato",
   "Ottimizzazione SEO base",
   "Versione mobile per telefono e tablet",
+  "Dominio incluso",
 ];
 
 const PagamentoSitoWeb = () => {
