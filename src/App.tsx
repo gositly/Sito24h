@@ -12,6 +12,7 @@ import NotFound from "./pages/NotFound";
 import PagamentoSitoWeb from "./pages/PagamentoSitoWeb";
 import PagamentoSitoPremium from "./pages/PagamentoSitoPremium";
 import PagamentoGrazie from "./pages/PagamentoGrazie";
+import Pagamenti from "./pages/Pagamenti";
 
 const queryClient = new QueryClient();
 
