@@ -78,7 +78,7 @@ const Footer = () => {
           </div>
 
           {/* Pagamenti sicuri */}
-          <div className="mb-8">
+          <div className="mb-2">
             <Link
               to="/pagamenti"
               className="text-navy-foreground font-semibold hover:text-primary transition-colors duration-200 text-sm"
