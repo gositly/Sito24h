@@ -89,7 +89,7 @@ const Footer = () => {
         </div>
 
         {/* Payment logos - full width white strip */}
-        <div className="bg-white -mx-4 px-4 py-4 mb-10" style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', paddingLeft: 0, paddingRight: 0 }}>
+        <div className="bg-white -mx-4 px-4 py-4 mb-10 mt-3" style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', paddingLeft: 0, paddingRight: 0 }}>
           <div className="flex items-center justify-center gap-6">
             <img src={mastercardLogo} alt="Mastercard" className="h-8 w-auto object-contain" />
             <img src={visaLogo} alt="Visa" className="h-8 w-auto object-contain" />
