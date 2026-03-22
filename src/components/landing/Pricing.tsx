@@ -126,8 +126,8 @@ const Pricing = () => {
                     </span>
                     <span className="text-sm text-muted-foreground">+ IVA</span>
                   </div>
-                  {plan.priceSuffix && (
-                    <span className="text-sm text-primary font-medium mt-1 text-center">{plan.priceSuffix}</span>
+                  {'priceSuffix' in plan && (plan as any).priceSuffix && (
+                    <span className="text-sm text-primary font-medium mt-1 text-center">{(plan as any).priceSuffix}</span>
                   )}
                 </div>
               </div>
