@@ -23,7 +23,7 @@ const footerContent = {
 
 const Footer = () => {
   return (
-    <footer id="footer" className="bg-navy py-12 md:py-16">
+    <footer id="footer" className="bg-navy py-12 md:py-16 overflow-hidden">
       <div className="container mx-auto px-4">
         {/* Main Content */}
         <div className="flex flex-col items-center text-center mb-10">
