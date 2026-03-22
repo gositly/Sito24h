@@ -45,12 +45,8 @@ const Assistenza = () => {
       newErrors.email = "Inserisci un indirizzo email valido";
     }
 
-    if (!description.trim() || description.trim().length < 200) {
-      newErrors.description = "Inserisci almeno 200 caratteri per descrivere la richiesta";
-    }
-
-    if (files.length === 0) {
-      newErrors.files = "Carica almeno un file (max 5)";
+    if (!description.trim()) {
+      newErrors.description = "Inserisci una descrizione della richiesta";
     }
 
     setErrors(newErrors);
