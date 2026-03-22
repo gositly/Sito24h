@@ -85,14 +85,21 @@ const Footer = () => {
             >
               Pagamenti sicuri
             </Link>
-            <div className="flex items-center justify-center gap-4 mt-3">
-              <img src={mastercardLogo} alt="Mastercard" className="h-8 w-auto object-contain" />
-              <img src={visaLogo} alt="Visa" className="h-8 w-auto object-contain" />
-              <img src={amexLogo} alt="American Express" className="h-8 w-auto object-contain" />
-              <img src={applePayLogo} alt="Apple Pay" className="h-8 w-auto object-contain" />
-              <img src={googlePayLogo} alt="Google Pay" className="h-8 w-auto object-contain" />
-            </div>
           </div>
+        </div>
+
+        {/* Payment logos - full width white strip */}
+        <div className="bg-white -mx-4 px-4 py-4 mb-10" style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', paddingLeft: 0, paddingRight: 0 }}>
+          <div className="flex items-center justify-center gap-6">
+            <img src={mastercardLogo} alt="Mastercard" className="h-8 w-auto object-contain" />
+            <img src={visaLogo} alt="Visa" className="h-8 w-auto object-contain" />
+            <img src={amexLogo} alt="American Express" className="h-8 w-auto object-contain" />
+            <img src={applePayLogo} alt="Apple Pay" className="h-8 w-auto object-contain" />
+            <img src={googlePayLogo} alt="Google Pay" className="h-8 w-auto object-contain" />
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center text-center">
 
           {/* Powered By */}
           <p className="text-navy-foreground/50 text-sm my-0 mb-[5px]">
