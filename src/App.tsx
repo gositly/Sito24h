@@ -28,7 +28,6 @@ const App = () => (
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/pagamenti" element={<Pagamenti />} />
           <Route path="/pagamento/grazie" element={<PagamentoGrazie />} />
-          <Route path="/pagamenti" element={<Pagamenti />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
