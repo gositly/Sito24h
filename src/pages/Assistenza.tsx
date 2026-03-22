@@ -45,12 +45,8 @@ const Assistenza = () => {
       newErrors.email = "Inserisci un indirizzo email valido";
     }
 
-    if (!description.trim() || description.trim().length < 200) {
-      newErrors.description = "Inserisci almeno 200 caratteri per descrivere la richiesta";
-    }
-
-    if (files.length === 0) {
-      newErrors.files = "Carica almeno un file (max 5)";
+    if (!description.trim()) {
+      newErrors.description = "Inserisci una descrizione della richiesta";
     }
 
     setErrors(newErrors);
@@ -58,7 +54,7 @@ const Assistenza = () => {
   };
 
   const isFormValid = () => {
-    return siteUrl.trim() !== "" && email.trim() !== "" && emailRegex.test(email.trim()) && description.trim().length >= 200 && files.length > 0;
+    return siteUrl.trim() !== "" && email.trim() !== "" && emailRegex.test(email.trim()) && description.trim() !== "";
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -247,7 +243,7 @@ const Assistenza = () => {
 
                 {/* Upload file */}
                 <div className="space-y-2">
-                  <Label>Carica documenti *</Label>
+                  <Label>Carica documenti</Label>
                   <p className="text-sm text-muted-foreground">Inserisci qui le immagini che desideri inserire</p>
 
                   <input

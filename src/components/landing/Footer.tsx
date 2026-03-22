@@ -1,6 +1,11 @@
 import { Instagram, Facebook, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import CookiePolicyDialog from "./CookiePolicyDialog";
+import mastercardLogo from "@/assets/mastercard.png";
+import visaLogo from "@/assets/visa.png";
+import amexLogo from "@/assets/amex.png";
+import applePayLogo from "@/assets/apple-pay.png";
+import googlePayLogo from "@/assets/google-pay.png";
 
 // Configurazione testi modificabili
 const footerContent = {
@@ -70,6 +75,23 @@ const Footer = () => {
             >
               <Facebook className="w-6 h-6 text-navy-foreground group-hover:text-primary-foreground" />
             </a>
+          </div>
+
+          {/* Pagamenti sicuri */}
+          <div className="mb-8">
+            <Link
+              to="/pagamenti"
+              className="text-navy-foreground font-semibold hover:text-primary transition-colors duration-200 text-sm"
+            >
+              Pagamenti sicuri
+            </Link>
+            <div className="flex items-center justify-center gap-4 mt-3">
+              <img src={mastercardLogo} alt="Mastercard" className="h-8 w-auto object-contain" />
+              <img src={visaLogo} alt="Visa" className="h-8 w-auto object-contain" />
+              <img src={amexLogo} alt="American Express" className="h-8 w-auto object-contain" />
+              <img src={applePayLogo} alt="Apple Pay" className="h-8 w-auto object-contain" />
+              <img src={googlePayLogo} alt="Google Pay" className="h-8 w-auto object-contain" />
+            </div>
           </div>
 
           {/* Powered By */}

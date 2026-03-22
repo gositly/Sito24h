@@ -361,15 +361,15 @@ const ContactForm = () => {
 
           {/* Link assistenza */}
           <div className="text-center mt-8 animate-fade-in-up animation-delay-300">
-            <p className="text-muted-foreground">
-              Sei già nostro cliente e desideri modificare il tuo sito web?{" "}
-              <a
-                href="/assistenza"
-                className="text-primary font-semibold hover:underline transition-colors"
-              >
-                Clicca qui per inoltrare la tua richiesta di assistenza
-              </a>
+            <p className="text-muted-foreground mb-1">
+              Sei già nostro cliente e desideri modificare il tuo sito web?
             </p>
+            <a
+              href="/assistenza"
+              className="text-primary font-semibold hover:underline transition-colors"
+            >
+              Clicca qui per inoltrare la tua richiesta di assistenza
+            </a>
           </div>
         </div>
       </div>

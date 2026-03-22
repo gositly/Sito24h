@@ -3,12 +3,27 @@ import { Check, Star } from "lucide-react";
 
 const plans = [
   {
+    name: "Abbonamento Social",
+    price: "249",
+    description: "Gestione completa dei tuoi profili social",
+    badge: "Servizio in abbonamento",
+    features: [
+      { text: "Analisi strategica del brand", link: null },
+      { text: "Lancio profili social", link: null },
+      { text: "Creazione contenuti professionali", link: null },
+      { text: "Pubblicazione contenuti mensili", link: null },
+      { text: "Posizionamento multicanale", link: null },
+      { text: "Supporto continuo", link: null },
+    ],
+    recommended: false,
+    ctaText: "Richiedi informazioni",
+  },
+  {
     name: "Sito Web",
     price: "299",
     description: "Ideale per presentare la tua attività",
     features: [
       { text: "Design personalizzato", link: null },
-      { text: "Ottimizzazione SEO base", link: null },
       { text: "Versione mobile per telefono e tablet", link: null },
       { text: "Dominio incluso", link: null },
     ],
@@ -22,7 +37,6 @@ const plans = [
     description: "Sito completo, Restyling Logo e Servizi aggiuntivi",
     features: [
       { text: "Design premium personalizzato", link: null },
-      { text: "Ottimizzazione SEO avanzata", link: null },
       { text: "Versione mobile per telefono e tablet", link: null },
       { text: "Dominio incluso", link: null },
       { text: "Restyling del logo incluso", link: null },
@@ -30,28 +44,6 @@ const plans = [
       { text: "Servizi digitali aggiuntivi", link: "#servizi-digitali" },
     ],
     recommended: true,
-    ctaText: "Richiedi informazioni",
-  },
-  {
-    name: "Sito Premium + Profili Social",
-    price: "599",
-    originalPrice: "699",
-    priceSuffix: "/ 199€ al mese per la gestione completa dei tuoi profili social",
-    description: "Soluzioni complete per la tua presenza digitale",
-    features: [
-      { text: "Design premium personalizzato", link: null },
-      { text: "Ottimizzazione SEO avanzata", link: null },
-      { text: "Versione mobile per telefono e tablet", link: null },
-      { text: "Dominio incluso", link: null },
-      { text: "Restyling del logo incluso", link: null },
-      { text: "Assistenza 12 mesi inclusa", link: null },
-      { text: "Servizi digitali aggiuntivi", link: "#servizi-digitali" },
-      { text: "Analisi strategica sulla comunicazione aziendale", link: null },
-      { text: "Lancio profili Instagram e Facebook", link: null },
-      { text: "9 pubblicazioni post/reel", link: null },
-      { text: "5 nuove pubblicazioni al mese post/reel", link: null },
-    ],
-    recommended: false,
     ctaText: "Richiedi informazioni",
   },
 ];
@@ -101,7 +93,12 @@ const Pricing = () => {
               }`}
               style={{ animationDelay: `${(index + 2) * 80}ms` }}
             >
-              {/* Recommended Badge */}
+              {/* Badge */}
+              {'badge' in plan && (plan as any).badge && (
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent-foreground text-accent px-4 py-1 rounded-full text-sm font-medium whitespace-nowrap">
+                  {(plan as any).badge}
+                </div>
+              )}
               {plan.recommended && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium flex items-center gap-1">
                   <Star className="w-4 h-4" />
@@ -129,8 +126,8 @@ const Pricing = () => {
                     </span>
                     <span className="text-sm text-muted-foreground">+ IVA</span>
                   </div>
-                  {plan.priceSuffix && (
-                    <span className="text-sm text-primary font-medium mt-1 text-center">{plan.priceSuffix}</span>
+                  {'priceSuffix' in plan && (plan as any).priceSuffix && (
+                    <span className="text-sm text-primary font-medium mt-1 text-center">{(plan as any).priceSuffix}</span>
                   )}
                 </div>
               </div>
