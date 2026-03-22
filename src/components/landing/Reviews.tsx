@@ -122,6 +122,18 @@ const Reviews = () => {
             <CarouselNext />
           </Carousel>
         </div>
+
+        {/* Google Reviews Link */}
+        <div className="text-center mt-8">
+          <a
+            href="https://www.google.com/maps/place/Sito24h/@41.9365311,12.6300739,17z/data=!4m16!1m9!3m8!1s0x132f7b4eb9707931:0xe7becfd9799f25d!2sSito24h!8m2!3d41.9365271!4d12.6326488!9m1!1b1!16s%2Fg%2F11z2c3pzwr!3m5!1s0x132f7b4eb9707931:0xe7becfd9799f25d!8m2!3d41.9365271!4d12.6326488!16s%2Fg%2F11z2c3pzwr?entry=ttu&g_ep=EgoyMDI2MDMxOC4xIKXMDSoASAFQAw%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary font-semibold hover:underline transition-colors inline-flex items-center gap-2"
+          >
+            Leggi tutte le recensioni su Google →
+          </a>
+        </div>
       </div>
     </section>
   );

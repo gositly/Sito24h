@@ -243,7 +243,7 @@ const Assistenza = () => {
 
                 {/* Upload file */}
                 <div className="space-y-2">
-                  <Label>Carica documenti *</Label>
+                  <Label>Carica documenti</Label>
                   <p className="text-sm text-muted-foreground">Inserisci qui le immagini che desideri inserire</p>
 
                   <input

@@ -93,7 +93,12 @@ const Pricing = () => {
               }`}
               style={{ animationDelay: `${(index + 2) * 80}ms` }}
             >
-              {/* Recommended Badge */}
+              {/* Badge */}
+              {'badge' in plan && (plan as any).badge && (
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent-foreground text-accent px-4 py-1 rounded-full text-sm font-medium whitespace-nowrap">
+                  {(plan as any).badge}
+                </div>
+              )}
               {plan.recommended && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium flex items-center gap-1">
                   <Star className="w-4 h-4" />

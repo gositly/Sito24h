@@ -35,13 +35,18 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-18 md:h-24">
           {/* Logo */}
-          <div className="flex items-center gap-2" style={{ backgroundColor: '#f8f8f8' }}>
+          <Link 
+            to="/" 
+            onClick={() => { if (isHomePage) window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            className="flex items-center gap-2" 
+            style={{ backgroundColor: '#f8f8f8' }}
+          >
             <img 
               alt="Sito24h" 
               className="h-14 md:h-16 w-auto object-contain" 
               src={logo} 
             />
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
