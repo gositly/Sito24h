@@ -31,6 +31,7 @@ const App = () => (
           <Route path="/pagamento/sito-web" element={<PagamentoSitoWeb />} />
           <Route path="/pagamento/sito-premium" element={<PagamentoSitoPremium />} />
           <Route path="/pagamento/grazie" element={<PagamentoGrazie />} />
+          <Route path="/pagamenti" element={<Pagamenti />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
