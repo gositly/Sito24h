@@ -9,7 +9,7 @@ const plans = [
     name: "Abbonamento Social",
     price: "249",
     description: "Gestione completa dei tuoi profili social",
-    badge: "Servizio in abbonamento",
+    badge: "Canone mensile",
     features: [
       "Analisi e posizionamento del brand",
       "Piano editoriale iniziale strategico",

@@ -3,24 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
-
-const settori = [
-  "Produzione e Manifattura",
-  "Commercio e Distribuzione",
-  "Servizi e Consulenza",
-  "Turismo e Ristorazione",
-  "Altro",
-];
 
 const formContent = {
   title: "Richiedi informazioni",
@@ -30,17 +15,12 @@ const formContent = {
   disclaimer: "* Campi obbligatori. I tuoi dati saranno trattati secondo la nostra privacy policy.",
 };
 
-// Phone validation regex - optional +39, min 9 digits, max 10 digits (excluding +39)
 const phoneRegex = /^(\+39[\s.-]?)?[\d]{9,10}$/;
-
-// Email validation regex
 const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
 interface FormData {
   nome_completo: string;
   nome_societa: string;
-  settore: string;
-  ha_sito: string;
   telefono: string;
   email: string;
 }
@@ -48,8 +28,6 @@ interface FormData {
 interface FormErrors {
   nome_completo?: string;
   nome_societa?: string;
-  settore?: string;
-  ha_sito?: string;
   telefono?: string;
   email?: string;
 }
@@ -62,8 +40,6 @@ const ContactForm = () => {
   const [formData, setFormData] = useState<FormData>({
     nome_completo: "",
     nome_societa: "",
-    settore: "",
-    ha_sito: "",
     telefono: "",
     email: "",
   });
@@ -71,16 +47,6 @@ const ContactForm = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    
-    // Clear error when typing
-    if (errors[name as keyof FormErrors]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
-    }
-  };
-
-  const handleSelectChange = (name: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear error when selecting
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
@@ -88,41 +54,27 @@ const ContactForm = () => {
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
-    
-    // Nome e Cognome
+
     if (!formData.nome_completo.trim()) {
       newErrors.nome_completo = "Campo obbligatorio";
     }
-    
-    // Azienda
+
     if (!formData.nome_societa.trim()) {
       newErrors.nome_societa = "Campo obbligatorio";
     }
-    
-    // Settore
-    if (!formData.settore) {
-      newErrors.settore = "Seleziona un settore";
-    }
-    
-    // Ha sito
-    if (!formData.ha_sito) {
-      newErrors.ha_sito = "Seleziona un'opzione";
-    }
-    
-    // Telefono - min 9 digits, max 10 digits, optional +39
+
     if (!formData.telefono.trim()) {
       newErrors.telefono = "Campo obbligatorio";
     } else if (!phoneRegex.test(formData.telefono.replace(/[\s.-]/g, ''))) {
       newErrors.telefono = "Inserisci un numero valido (9-10 cifre, +39 opzionale)";
     }
-    
-    // Email
+
     if (!formData.email.trim()) {
       newErrors.email = "Campo obbligatorio";
     } else if (!emailRegex.test(formData.email)) {
       newErrors.email = "Inserisci un indirizzo email valido";
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -131,8 +83,6 @@ const ContactForm = () => {
     return (
       formData.nome_completo.trim() !== "" &&
       formData.nome_societa.trim() !== "" &&
-      formData.settore !== "" &&
-      formData.ha_sito !== "" &&
       formData.telefono.trim() !== "" &&
       formData.email.trim() !== ""
     );
@@ -141,7 +91,6 @@ const ContactForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Validate all fields
     if (!validateForm()) {
       toast({
         title: "Errore di validazione",
@@ -154,20 +103,18 @@ const ContactForm = () => {
     setIsSubmitting(true);
 
     try {
-      // Split nome e cognome
       const nameParts = formData.nome_completo.trim().split(" ");
       const nome = nameParts[0] || "";
       const cognome = nameParts.slice(1).join(" ") || "";
 
-      // Save to database
       const { error } = await supabase.from("leads").insert([{
         nome,
         cognome: cognome || nome,
         nome_societa: formData.nome_societa,
         email: formData.email,
         telefono: formData.telefono,
-        settore: formData.settore,
-        servizi_offerti: formData.ha_sito === "si" ? "Ha già un sito web" : "Non ha un sito web",
+        settore: "",
+        servizi_offerti: "",
         indirizzo: "",
         colori_preferiti: "",
         descrizione_business: "",
@@ -175,23 +122,17 @@ const ContactForm = () => {
 
       if (error) throw error;
 
-      // Send data to Make webhook (handles both internal alert and customer email)
       await fetch("https://hook.eu1.make.com/gpnx73v5glcjvpbyzkejas918elo638w", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           nome: formData.nome_completo,
           email: formData.email,
           telefono: formData.telefono,
           nome_societa: formData.nome_societa,
-          settore: formData.settore,
-          ha_sito: formData.ha_sito
         })
       });
 
-      // Navigate to thank you page
       navigate("/grazie");
     } catch (error) {
       console.error("Error submitting form:", error);
@@ -208,7 +149,6 @@ const ContactForm = () => {
   return (
     <section id="form" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4">
-        {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up">
             {formContent.title}
@@ -218,14 +158,13 @@ const ContactForm = () => {
           </p>
         </div>
 
-        {/* Form */}
         <div className="max-w-xl mx-auto">
           <form
             onSubmit={handleSubmit}
             className="bg-card rounded-2xl p-8 md:p-10 shadow-xl border-2 border-primary/20 animate-fade-in-up animation-delay-200"
           >
             <div className="space-y-6">
-            {/* Nome e Cognome */}
+              {/* Nome e Cognome */}
               <div className="space-y-2">
                 <Label htmlFor="nome_completo">Nome e Cognome *</Label>
                 <Input
@@ -257,52 +196,9 @@ const ContactForm = () => {
                 )}
               </div>
 
-              {/* Settore */}
-              <div className="space-y-2">
-                <Label htmlFor="settore">Settore *</Label>
-                <Select
-                  value={formData.settore}
-                  onValueChange={(value) => handleSelectChange("settore", value)}
-                >
-                  <SelectTrigger className={`h-12 bg-background ${errors.settore ? 'border-destructive' : ''}`}>
-                    <SelectValue placeholder="Seleziona il tuo settore" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-card border border-border">
-                    {settori.map((settore) => (
-                      <SelectItem key={settore} value={settore}>
-                        {settore}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                {errors.settore && (
-                  <p className="text-sm text-destructive">{errors.settore}</p>
-                )}
-              </div>
-
-              {/* Ho un sito web */}
-              <div className="space-y-2">
-                <Label htmlFor="ha_sito">Ho già un sito web *</Label>
-                <Select
-                  value={formData.ha_sito}
-                  onValueChange={(value) => handleSelectChange("ha_sito", value)}
-                >
-                  <SelectTrigger className={`h-12 bg-background ${errors.ha_sito ? 'border-destructive' : ''}`}>
-                    <SelectValue placeholder="Seleziona un'opzione" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-card border border-border">
-                    <SelectItem value="si">Sì</SelectItem>
-                    <SelectItem value="no">No</SelectItem>
-                  </SelectContent>
-                </Select>
-                {errors.ha_sito && (
-                  <p className="text-sm text-destructive">{errors.ha_sito}</p>
-                )}
-              </div>
-
               {/* Telefono */}
               <div className="space-y-2">
-                <Label htmlFor="telefono">Numero di telefono *</Label>
+                <Label htmlFor="telefono">Numero di Telefono *</Label>
                 <Input
                   id="telefono"
                   name="telefono"
