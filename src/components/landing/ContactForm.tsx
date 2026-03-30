@@ -122,14 +122,14 @@ const ContactForm = () => {
 
       if (error) throw error;
 
-      await fetch("https://hook.eu1.make.com/gpnx73v5glcjvpbyzkejas918elo638w", {
+      await fetch("https://hook.eu1.make.com/8vfvsx73q94v3r5pn6jxlhfn5pqamwic", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          nome: formData.nome_completo,
+          nomeECognome: formData.nome_completo,
+          azienda: formData.nome_societa,
+          numeroDiTelefono: formData.telefono,
           email: formData.email,
-          telefono: formData.telefono,
-          nome_societa: formData.nome_societa,
         })
       });
 
