@@ -29,7 +29,7 @@ const Projects = () => {
     <>
       <section className="py-3 md:py-6 bg-white">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-6">
+          <div className="text-center mb-3">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               Alcuni dei nostri progetti
             </h2>
