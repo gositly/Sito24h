@@ -62,7 +62,7 @@ const plans = [
       "Dashboard Vendite: Monitora ordini e fatturato in tempo reale",
     ],
     recommended: false,
-    checkoutUrl: "https://checkout.revolut.com/pay/3246096a-38cf-41c0-8ef1-a9f9d797c176",
+    badge: "50% acconto e 50% alla consegna",
   },
 ];
 
