@@ -53,7 +53,7 @@ const Projects = () => {
                     className="basis-full"
                   >
                     <div
-                      className="cursor-pointer overflow-hidden px-8 md:px-24 lg:px-48 xl:px-64"
+                      className="cursor-pointer overflow-hidden px-12 md:px-32 lg:px-56 xl:px-72"
                       onClick={() => setLightbox(index)}
                     >
                       <img
