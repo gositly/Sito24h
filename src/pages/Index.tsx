@@ -6,6 +6,7 @@ import HowItWorks from "@/components/landing/HowItWorks";
 import Features from "@/components/landing/Features";
 import Guarantee from "@/components/landing/Guarantee";
 import Comparison from "@/components/landing/Comparison";
+import Projects from "@/components/landing/Projects";
 import Reviews from "@/components/landing/Reviews";
 import DigitalServices from "@/components/landing/DigitalServices";
 import Pricing from "@/components/landing/Pricing";
@@ -27,6 +28,7 @@ const Index = () => {
         <Features />
         <Guarantee />
         <Comparison />
+        <Projects />
         <Reviews />
         <DigitalServices />
         <Pricing />

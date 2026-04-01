@@ -1,0 +1,119 @@
+import { useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from "@/components/ui/carousel";
+
+import project1 from "@/assets/project-1.svg";
+import project2 from "@/assets/project-2.svg";
+import project3 from "@/assets/project-3.svg";
+import project4 from "@/assets/project-4.svg";
+
+const projects = [
+  { src: project1, alt: "Progetto cliente 1" },
+  { src: project2, alt: "Progetto cliente 2" },
+  { src: project3, alt: "Progetto cliente 3" },
+  { src: project4, alt: "Progetto cliente 4" },
+];
+
+const Projects = () => {
+  const [lightbox, setLightbox] = useState<number | null>(null);
+
+  return (
+    <>
+      <section className="py-16 md:py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Alcuni dei nostri progetti
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Guarda alcuni dei siti web realizzati per i nostri clienti
+            </p>
+          </div>
+
+          <div className="relative px-12">
+            <Carousel
+              opts={{
+                align: "start",
+                loop: true,
+                dragFree: true,
+              }}
+            >
+              <CarouselContent>
+                {projects.map((project, index) => (
+                  <CarouselItem
+                    key={index}
+                    className="basis-full md:basis-1/2 lg:basis-1/3"
+                  >
+                    <div
+                      className="cursor-pointer overflow-hidden rounded-xl border border-border shadow-sm transition-shadow hover:shadow-lg"
+                      onClick={() => setLightbox(index)}
+                    >
+                      <img
+                        src={project.src}
+                        alt={project.alt}
+                        loading="lazy"
+                        className="w-full h-auto object-contain"
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
+          </div>
+        </div>
+      </section>
+
+      {/* Lightbox */}
+      {lightbox !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            className="absolute top-4 right-4 text-white hover:text-white/80"
+            onClick={() => setLightbox(null)}
+            aria-label="Chiudi"
+          >
+            <X className="h-8 w-8" />
+          </button>
+          <button
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-white/80"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightbox((lightbox - 1 + projects.length) % projects.length);
+            }}
+            aria-label="Precedente"
+          >
+            <ChevronLeft className="h-10 w-10" />
+          </button>
+          <img
+            src={projects[lightbox].src}
+            alt={projects[lightbox].alt}
+            className="max-h-[90vh] max-w-[90vw] object-contain rounded-lg"
+            onClick={(e) => e.stopPropagation()}
+          />
+          <button
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-white/80"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightbox((lightbox + 1) % projects.length);
+            }}
+            aria-label="Successivo"
+          >
+            <ChevronRight className="h-10 w-10" />
+          </button>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default Projects;
