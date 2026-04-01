@@ -59,6 +59,7 @@ const plans = [
       { text: "Dashboard Vendite: Monitora ordini e fatturato in tempo reale", link: null },
     ],
     recommended: false,
+    badge: "50% acconto e 50% alla consegna",
     ctaText: "Richiedi informazioni",
   },
 ];
