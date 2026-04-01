@@ -49,6 +49,21 @@ const plans = [
     recommended: true,
     checkoutUrl: "https://checkout.revolut.com/pay/88d62bed-d847-4770-9fb6-5ea7200ac18e",
   },
+  {
+    name: "E-Commerce Express",
+    price: "949",
+    description: "Soluzione rapida per vendere i tuoi prodotti e servizi online",
+    features: [
+      "Sviluppo Rapido in 5 Giorni",
+      "Catalogo Prodotti Illimitato",
+      "Social Commerce Ready: Sincronizzazione con Instagram & Facebook",
+      "Pagamenti Sicuri: Configurazione Stripe, PayPal e Bonifico inclusa",
+      "Mobile First Design: Ottimizzato per acquisti da smartphone",
+      "Dashboard Vendite: Monitora ordini e fatturato in tempo reale",
+    ],
+    recommended: false,
+    checkoutUrl: "https://checkout.revolut.com/pay/3246096a-38cf-41c0-8ef1-a9f9d797c176",
+  },
 ];
 
 const Pagamenti = () => {
@@ -63,7 +78,7 @@ const Pagamenti = () => {
       <main className="flex-1 py-20 pt-32">
         <div className="container mx-auto px-4">
           {/* Title */}
-          <div className="text-center mb-10 animate-fade-in-up">
+          <div className="text-center mb-6 animate-fade-in-up">
             <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
               Completa il tuo acquisto
             </h1>
@@ -72,8 +87,17 @@ const Pagamenti = () => {
             </p>
           </div>
 
+          {/* Banner 50% acconto */}
+          <div className="max-w-7xl mx-auto mb-8 animate-fade-in-up">
+            <div className="bg-primary/10 border border-primary/30 rounded-xl px-6 py-4 text-center">
+              <span className="text-lg md:text-xl font-bold text-primary tracking-wide">
+                50% ACCONTO E 50% ALLA CONSEGNA
+              </span>
+            </div>
+          </div>
+
           {/* Cards Grid */}
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto mb-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto mb-8">
             {plans.map((plan, index) => (
               <div
                 key={plan.name}

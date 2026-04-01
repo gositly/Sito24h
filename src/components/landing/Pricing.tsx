@@ -46,6 +46,21 @@ const plans = [
     recommended: true,
     ctaText: "Richiedi informazioni",
   },
+  {
+    name: "E-Commerce Express",
+    price: "949",
+    description: "Soluzione rapida per vendere i tuoi prodotti e servizi online",
+    features: [
+      { text: "Sviluppo Rapido in 5 Giorni", link: null },
+      { text: "Catalogo Prodotti Illimitato", link: null },
+      { text: "Social Commerce Ready: Sincronizzazione con Instagram & Facebook", link: null },
+      { text: "Pagamenti Sicuri: Configurazione Stripe, PayPal e Bonifico inclusa", link: null },
+      { text: "Mobile First Design: Ottimizzato per acquisti da smartphone", link: null },
+      { text: "Dashboard Vendite: Monitora ordini e fatturato in tempo reale", link: null },
+    ],
+    recommended: false,
+    ctaText: "Richiedi informazioni",
+  },
 ];
 
 const sectionContent = {
@@ -82,7 +97,7 @@ const Pricing = () => {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto">
           {plans.map((plan, index) => (
             <div
               key={plan.name}
