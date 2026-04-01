@@ -50,17 +50,17 @@ const Projects = () => {
                 {projects.map((project, index) => (
                   <CarouselItem
                     key={index}
-                    className="basis-full md:basis-1/2 lg:basis-1/3"
+                    className="basis-full"
                   >
                     <div
-                      className="cursor-pointer overflow-hidden rounded-xl border border-border shadow-sm transition-shadow hover:shadow-lg"
+                      className="cursor-pointer overflow-hidden px-4 md:px-16 lg:px-32"
                       onClick={() => setLightbox(index)}
                     >
                       <img
                         src={project.src}
                         alt={project.alt}
                         loading="lazy"
-                        className="w-full h-auto object-contain"
+                        className="w-full h-auto object-contain rounded-lg transition-transform hover:scale-[1.02]"
                       />
                     </div>
                   </CarouselItem>
