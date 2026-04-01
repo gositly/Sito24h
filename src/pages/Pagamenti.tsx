@@ -87,14 +87,8 @@ const Pagamenti = () => {
             </p>
           </div>
 
-          {/* Banner 50% acconto */}
-          <div className="max-w-7xl mx-auto mb-8 animate-fade-in-up">
-            <div className="bg-primary/10 border border-primary/30 rounded-xl px-6 py-4 text-center">
-              <span className="text-lg md:text-xl font-bold text-primary tracking-wide">
-                50% ACCONTO E 50% ALLA CONSEGNA
-              </span>
-            </div>
-          </div>
+
+
 
           {/* Cards Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto mb-8">
