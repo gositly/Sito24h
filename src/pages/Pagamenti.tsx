@@ -49,6 +49,21 @@ const plans = [
     recommended: true,
     checkoutUrl: "https://checkout.revolut.com/pay/88d62bed-d847-4770-9fb6-5ea7200ac18e",
   },
+  {
+    name: "E-Commerce Express",
+    price: "949",
+    description: "Soluzione rapida per vendere i tuoi prodotti e servizi online",
+    features: [
+      "Sviluppo Rapido in 5 Giorni",
+      "Catalogo Prodotti Illimitato",
+      "Social Commerce Ready: Sincronizzazione con Instagram & Facebook",
+      "Pagamenti Sicuri: Configurazione Stripe, PayPal e Bonifico inclusa",
+      "Mobile First Design: Ottimizzato per acquisti da smartphone",
+      "Dashboard Vendite: Monitora ordini e fatturato in tempo reale",
+    ],
+    recommended: false,
+    checkoutUrl: "https://checkout.revolut.com/pay/3246096a-38cf-41c0-8ef1-a9f9d797c176",
+  },
 ];
 
 const Pagamenti = () => {
