@@ -12,12 +12,14 @@ import project1 from "@/assets/project-1.svg";
 import project2 from "@/assets/project-2.svg";
 import project3 from "@/assets/project-3.svg";
 import project4 from "@/assets/project-4.svg";
+import project5 from "@/assets/project-5.svg";
 
 const projects = [
   { src: project1, alt: "Progetto cliente 1" },
   { src: project2, alt: "Progetto cliente 2" },
   { src: project3, alt: "Progetto cliente 3" },
   { src: project4, alt: "Progetto cliente 4" },
+  { src: project5, alt: "Progetto cliente 5" },
 ];
 
 const Projects = () => {
