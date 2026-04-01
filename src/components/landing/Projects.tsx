@@ -12,12 +12,14 @@ import project1 from "@/assets/project-1.svg";
 import project2 from "@/assets/project-2.svg";
 import project3 from "@/assets/project-3.svg";
 import project4 from "@/assets/project-4.svg";
+import project5 from "@/assets/project-5.svg";
 
 const projects = [
   { src: project1, alt: "Progetto cliente 1" },
   { src: project2, alt: "Progetto cliente 2" },
   { src: project3, alt: "Progetto cliente 3" },
   { src: project4, alt: "Progetto cliente 4" },
+  { src: project5, alt: "Progetto cliente 5" },
 ];
 
 const Projects = () => {
@@ -48,17 +50,17 @@ const Projects = () => {
                 {projects.map((project, index) => (
                   <CarouselItem
                     key={index}
-                    className="basis-full md:basis-1/2 lg:basis-1/3"
+                    className="basis-full"
                   >
                     <div
-                      className="cursor-pointer overflow-hidden rounded-xl border border-border shadow-sm transition-shadow hover:shadow-lg"
+                      className="cursor-pointer overflow-hidden px-4 md:px-16 lg:px-32"
                       onClick={() => setLightbox(index)}
                     >
                       <img
                         src={project.src}
                         alt={project.alt}
                         loading="lazy"
-                        className="w-full h-auto object-contain"
+                        className="w-full h-auto object-contain rounded-lg transition-transform hover:scale-[1.02]"
                       />
                     </div>
                   </CarouselItem>
