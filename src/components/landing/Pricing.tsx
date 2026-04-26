@@ -5,8 +5,8 @@ const plans = [
   {
     name: "Abbonamento Social",
     price: "249",
+    priceSuffix: "Canone mensile",
     description: "Gestione completa dei tuoi profili social",
-    badge: "Canone mensile",
     features: [
       { text: "Analisi e posizionamento del brand", link: null },
       { text: "Piano editoriale iniziale strategico", link: null },
@@ -21,6 +21,7 @@ const plans = [
   {
     name: "Sito Web",
     price: "299",
+    priceSuffix: "una tantum",
     description: "Ideale per presentare la tua attività",
     features: [
       { text: "Design personalizzato", link: null },
@@ -34,6 +35,7 @@ const plans = [
     name: "Sito Premium",
     price: "399",
     originalPrice: "499",
+    priceSuffix: "una tantum",
     description: "Sito completo, Restyling Logo e Servizi aggiuntivi",
     features: [
       { text: "Design premium personalizzato", link: null },
@@ -49,17 +51,16 @@ const plans = [
   {
     name: "E-Commerce Express",
     price: "949",
+    priceSuffix: "Acconto 50% e saldo alla consegna",
     description: "Soluzione rapida per vendere i tuoi prodotti e servizi online",
     features: [
       { text: "Sviluppo Rapido in 5 Giorni", link: null },
       { text: "Catalogo Prodotti Illimitato", link: null },
-      { text: "Social Commerce Ready: Sincronizzazione con Instagram & Facebook", link: null },
-      { text: "Pagamenti Sicuri: Configurazione Stripe, PayPal e Bonifico inclusa", link: null },
-      { text: "Mobile First Design: Ottimizzato per acquisti da smartphone", link: null },
-      { text: "Dashboard Vendite: Monitora ordini e fatturato in tempo reale", link: null },
+      { text: "Pagamenti Sicuri: Configurazione con i principali sistemi di pagamento", link: null },
+      { text: "Ottimizzato per acquisti da smartphone", link: null },
+      { text: "Dashboard di monitoraggio delle vendite in tempo reale", link: null },
     ],
     recommended: false,
-    badge: "50% acconto e 50% alla consegna",
     ctaText: "Richiedi informazioni",
   },
 ];
