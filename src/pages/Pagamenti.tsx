@@ -94,19 +94,9 @@ const Pagamenti = () => {
             {plans.map((plan, index) => (
               <div
                 key={plan.name}
-                className={`relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 transition-all duration-300 hover:shadow-2xl animate-fade-in-up group ${
-                  plan.recommended
-                    ? "border-primary scale-105 z-10"
-                    : "border-border hover:-translate-y-3 hover:border-primary/50"
-                }`}
+                className="relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 border-border hover:-translate-y-3 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl animate-fade-in-up group"
                 style={{ animationDelay: `${(index + 2) * 80}ms` }}
               >
-                {plan.recommended && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                    <Star className="w-4 h-4" />
-                    Consigliato
-                  </div>
-                )}
 
                 {/* Plan Header */}
                 <div className="text-center mb-6">
