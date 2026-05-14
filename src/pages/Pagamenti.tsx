@@ -49,7 +49,7 @@ const plans = [
       { text: "Servizi digitali aggiuntivi", link: null },
     ],
     recommended: true,
-    checkoutUrl: "https://checkout.revolut.com/pay/88d62bed-d847-4770-9fb6-5ea7200ac18e",
+    checkoutUrl: "https://checkout.revolut.com/pay/8e1bb238-0be5-45a3-ad5e-dcd373d6234a",
   },
   {
     name: "E-Commerce Express",
