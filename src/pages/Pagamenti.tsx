@@ -82,21 +82,15 @@ const Pagamenti = () => {
               Completa il tuo acquisto
             </h1>
             <p className="text-muted-foreground">
-              Scegli il piano e procedi al pagamento sicuro
+              Scegli il piano selezionato e procedi al pagamento sicuro
             </p>
           </div>
 
           {/* Cards Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto mb-12 items-stretch">
-            {plans.map((plan, index) => (
-              <Reveal key={plan.name} from="up" delay={index * 110} className="h-full">
-                <div
-                  className={`relative h-full flex flex-col card-premium rounded-2xl p-6 lg:p-8 shadow-lg border-2 ${
-                    plan.name === "Sito Premium"
-                      ? "border-primary lg:scale-[1.04] z-10 animate-bounce-card shadow-glow"
-                      : "border-border"
-                  }`}
-                >
+            {plans.map((plan) => (
+              <div key={plan.name} className="h-full">
+                <div className="relative h-full flex flex-col rounded-2xl p-6 lg:p-8 shadow-lg border-2 border-border bg-card">
                   {/* Plan Header */}
                   <div className="text-center mb-6">
                     <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
