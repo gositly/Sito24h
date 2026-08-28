@@ -142,7 +142,7 @@ const Pagamenti = () => {
                     Paga Ora
                   </Button>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
 
