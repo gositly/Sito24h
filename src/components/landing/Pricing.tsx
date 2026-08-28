@@ -1,26 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Check, Star } from "lucide-react";
+import { Reveal } from "@/hooks/useReveal";
 
 const plans = [
   {
-    name: "Abbonamento Social",
-    price: "249",
-    priceSuffix: "Canone mensile",
-    description: "Gestione completa dei tuoi profili social",
-    features: [
-      { text: "Analisi e posizionamento del brand", link: null },
-      { text: "Piano editoriale iniziale strategico", link: null },
-      { text: "5 contenuti professionali al mese", link: null },
-      { text: "Calendario contenuti condiviso", link: null },
-      { text: "Pubblicazione e gestione profili", link: null },
-      { text: "Assistenza continua", link: null },
-    ],
-    recommended: false,
-    ctaText: "Richiedi informazioni",
-  },
-  {
     name: "Sito Web",
-    price: "299",
+    price: "399",
     priceSuffix: "una tantum",
     description: "Ideale per presentare la tua attività",
     features: [
@@ -33,8 +18,8 @@ const plans = [
   },
   {
     name: "Sito Premium",
-    price: "399",
-    originalPrice: "499",
+    price: "499",
+    originalPrice: "599",
     priceSuffix: "una tantum",
     description: "Sito completo, Restyling Logo e Servizi aggiuntivi",
     features: [
@@ -63,6 +48,21 @@ const plans = [
     recommended: false,
     ctaText: "Richiedi informazioni",
   },
+  {
+    name: "Company Profile",
+    price: "49",
+    priceSuffix: "una tantum",
+    description: "La soluzione entry-level per essere subito online",
+    features: [
+      { text: "Profilo aziendale professionale", link: null },
+      { text: "Presentazione attività e servizi", link: null },
+      { text: "Contatti e riferimenti aziendali", link: null },
+      { text: "Design responsive", link: null },
+      { text: "Ottimizzazione per smartphone", link: null },
+    ],
+    recommended: false,
+    ctaText: "Richiedi informazioni",
+  },
 ];
 
 const sectionContent = {
@@ -86,102 +86,104 @@ const Pricing = () => {
   };
 
   return (
-    <section id="pricing" className="py-20 md:py-28 bg-secondary">
-      <div className="container mx-auto px-4">
+    <section id="pricing" className="relative py-20 md:py-28 bg-secondary overflow-hidden">
+      <div className="absolute inset-0 tech-glow pointer-events-none" />
+      <div className="container mx-auto px-4 relative">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up-dynamic">
-            {sectionContent.title}
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up-dynamic animation-delay-100">
-            {sectionContent.subtitle}
-          </p>
+          <Reveal from="left">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+              {sectionContent.title}
+            </h2>
+          </Reveal>
+          <Reveal from="left" delay={120}>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              {sectionContent.subtitle}
+            </p>
+          </Reveal>
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto items-stretch">
           {plans.map((plan, index) => (
-            <div
-              key={plan.name}
-              className={`relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 transition-all duration-300 hover:shadow-2xl animate-fade-in-up-dynamic group ${
-                plan.recommended
-                  ? "border-primary scale-105 z-10 animate-bounce-card"
-                  : "border-border hover:-translate-y-3 hover:border-primary/50"
-              }`}
-              style={{ animationDelay: `${(index + 2) * 80}ms` }}
-            >
-              {plan.recommended && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                  <Star className="w-4 h-4" />
-                  Consigliato
-                </div>
-              )}
-
-              {/* Plan Header */}
-              <div className="text-center mb-6">
-                <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
-                  {plan.name}
-                </h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  {plan.description}
-                </p>
-                <div className="flex flex-col items-center justify-center">
-                  {plan.originalPrice && (
-                    <span className="text-lg text-muted-foreground line-through">
-                      €{plan.originalPrice}
-                    </span>
-                  )}
-                  <div className="flex items-baseline gap-1">
-                    <span className={`text-4xl font-bold ${plan.recommended ? 'text-primary' : 'text-foreground'}`}>
-                      €{plan.price}
-                    </span>
-                    <span className="text-sm text-muted-foreground">+ IVA</span>
+            <Reveal key={plan.name} from="up" delay={index * 110} className="h-full">
+              <div
+                className={`relative h-full flex flex-col card-premium rounded-2xl p-6 lg:p-8 shadow-lg border-2 ${
+                  plan.recommended
+                    ? "border-primary lg:scale-[1.04] z-10 animate-bounce-card shadow-glow"
+                    : "border-border"
+                }`}
+              >
+                {plan.recommended && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium flex items-center gap-1 shadow-lg">
+                    <Star className="w-4 h-4" />
+                    Consigliato
                   </div>
-                  {'priceSuffix' in plan && (plan as any).priceSuffix && (
-                    <span className="text-xs italic text-muted-foreground mt-1 text-center">{(plan as any).priceSuffix}</span>
-                  )}
-                </div>
-              </div>
+                )}
 
-              {/* Features */}
-              <ul className="space-y-3 mb-8">
-                {plan.features.map((feature, featureIndex) => {
-                  const featureText = feature.text;
-                  const featureLink = feature.link;
-                  
-                  return (
+                {/* Plan Header */}
+                <div className="text-center mb-6">
+                  <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
+                    {plan.name}
+                  </h3>
+                  <p className="text-muted-foreground text-sm mb-4 min-h-[2.5rem]">
+                    {plan.description}
+                  </p>
+                  <div className="flex flex-col items-center justify-center">
+                    {plan.originalPrice && (
+                      <span className="text-lg text-muted-foreground line-through">
+                        €{plan.originalPrice}
+                      </span>
+                    )}
+                    <div className="flex items-baseline gap-1">
+                      <span className={`text-4xl font-bold ${plan.recommended ? "text-primary" : "text-foreground"}`}>
+                        €{plan.price}
+                      </span>
+                      <span className="text-sm text-muted-foreground">+ IVA</span>
+                    </div>
+                    {plan.priceSuffix && (
+                      <span className="text-xs italic text-muted-foreground mt-1 text-center">
+                        {plan.priceSuffix}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Features */}
+                <ul className="space-y-3 mb-8 flex-1">
+                  {plan.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-start gap-3">
                       <div className="w-5 h-5 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                         <Check className="w-3 h-3 text-success" />
                       </div>
-                      {featureLink ? (
-                        <button 
-                          onClick={() => scrollToSection(featureLink)}
+                      {feature.link ? (
+                        <button
+                          onClick={() => scrollToSection(feature.link!)}
                           className="text-primary text-sm hover:underline text-left"
                         >
-                          {featureText}
+                          {feature.text}
                         </button>
                       ) : (
-                        <span className="text-foreground text-sm">{featureText}</span>
+                        <span className="text-foreground text-sm">{feature.text}</span>
                       )}
                     </li>
-                  );
-                })}
-              </ul>
+                  ))}
+                </ul>
 
-              {/* CTA Button */}
-              <Button
-                onClick={scrollToForm}
-                size="lg"
-                className={`w-full transition-all duration-300 hover:scale-105 hover:shadow-lg ${
-                  plan.recommended
-                    ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow"
-                    : "bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary"
-                }`}
-              >
-                {plan.ctaText}
-              </Button>
-            </div>
+                {/* CTA Button */}
+                <Button
+                  onClick={scrollToForm}
+                  size="lg"
+                  className={`w-full mt-auto transition-all duration-300 hover:scale-105 hover:shadow-lg ${
+                    plan.recommended
+                      ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow"
+                      : "bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary"
+                  }`}
+                >
+                  {plan.ctaText}
+                </Button>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

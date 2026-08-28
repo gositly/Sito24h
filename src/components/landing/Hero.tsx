@@ -1,4 +1,5 @@
 import heroImage from "@/assets/hero-image.png";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
 
 const heroContent = {
   headlineBold: "Il tuo sito web pronto",
@@ -9,19 +10,35 @@ const heroContent = {
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Hero image as background */}
-      <div 
+      {/* Static fallback (also poster while the video loads) */}
+      <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
+
+      {/* Video background */}
+      <video
+        className="absolute inset-0 w-full h-full object-cover"
+        src={heroVideo.url}
+        poster={heroImage}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+      />
+
       {/* Dark overlay for readability */}
       <div className="absolute inset-0 bg-navy/70" />
       {/* Gradient overlay */}
-      <div 
+      <div
         className="absolute inset-0 opacity-50"
         style={{ background: "var(--gradient-hero)" }}
       />
-      
+      {/* Subtle tech grid */}
+      <div className="absolute inset-0 tech-grid opacity-30" />
+
       {/* Content */}
       <div className="container mx-auto px-4 pt-20 pb-16 relative z-10">
         <div className="max-w-3xl mx-auto text-center">
