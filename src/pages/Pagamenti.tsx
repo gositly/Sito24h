@@ -97,12 +97,6 @@ const Pagamenti = () => {
                       : "border-border"
                   }`}
                 >
-                  {plan.name === "Sito Premium" && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium flex items-center gap-1 shadow-lg">
-                      <Star className="w-4 h-4" />
-                      Consigliato
-                    </div>
-                  )}
                   {/* Plan Header */}
                   <div className="text-center mb-6">
                     <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
