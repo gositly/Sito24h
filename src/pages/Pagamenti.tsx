@@ -90,7 +90,19 @@ const Pagamenti = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto mb-12 items-stretch">
             {plans.map((plan, index) => (
               <Reveal key={plan.name} from="up" delay={index * 110} className="h-full">
-                <div className="relative h-full flex flex-col card-premium rounded-2xl p-6 lg:p-8 shadow-lg border-2 border-border">
+                <div
+                  className={`relative h-full flex flex-col card-premium rounded-2xl p-6 lg:p-8 shadow-lg border-2 ${
+                    plan.name === "Sito Premium"
+                      ? "border-primary lg:scale-[1.04] z-10 animate-bounce-card shadow-glow"
+                      : "border-border"
+                  }`}
+                >
+                  {plan.name === "Sito Premium" && (
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium flex items-center gap-1 shadow-lg">
+                      <Star className="w-4 h-4" />
+                      Consigliato
+                    </div>
+                  )}
                   {/* Plan Header */}
                   <div className="text-center mb-6">
                     <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
