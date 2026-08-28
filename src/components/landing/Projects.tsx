@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import AutoScroll from "embla-carousel-auto-scroll";
 import {
   Carousel,
   CarouselContent,
@@ -44,7 +45,16 @@ const Projects = () => {
                 align: "start",
                 loop: true,
                 dragFree: true,
+                containScroll: false,
               }}
+              plugins={[
+                AutoScroll({
+                  speed: 0.6,
+                  startDelay: 0,
+                  stopOnInteraction: false,
+                  stopOnMouseEnter: true,
+                }),
+              ]}
             >
               <CarouselContent>
                 {projects.map((project, index) => (

@@ -6,7 +6,7 @@ import {
   CarouselPrevious,
   CarouselNext,
 } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
+import AutoScroll from "embla-carousel-auto-scroll";
 
 const reviews = [
   {
@@ -103,9 +103,16 @@ const Reviews = () => {
             opts={{
               align: "start",
               loop: true,
+              dragFree: true,
+              containScroll: false,
             }}
             plugins={[
-              Autoplay({ delay: 5000, stopOnInteraction: true }),
+              AutoScroll({
+                speed: 0.7,
+                startDelay: 0,
+                stopOnInteraction: false,
+                stopOnMouseEnter: true,
+              }),
             ]}
           >
             <CarouselContent>
