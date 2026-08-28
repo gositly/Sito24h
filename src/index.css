@@ -352,6 +352,18 @@
     transform: none;
   }
 
+  /* Global scroll-triggered animations: hold mount animations until in view */
+  .scroll-pending {
+    opacity: 0 !important;
+    animation: none !important;
+    transform: translateY(24px);
+  }
+  .scroll-in {
+    opacity: 1;
+    transform: none;
+  }
+
+
   /* Subtle technological grid pattern */
   .tech-grid {
     background-image:
