@@ -1,54 +1,37 @@
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Check, Shield, Clock, CreditCard, Star } from "lucide-react";
+import { Check, Shield, Clock, CreditCard } from "lucide-react";
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
+import { Reveal } from "@/hooks/useReveal";
 
 const plans = [
   {
-    name: "Abbonamento Social",
-    price: "249",
-    priceSuffix: "Canone mensile",
-    description: "Gestione completa dei tuoi profili social",
-    features: [
-      { text: "Analisi e posizionamento del brand", link: null },
-      { text: "Piano editoriale iniziale strategico", link: null },
-      { text: "5 contenuti professionali al mese", link: null },
-      { text: "Calendario contenuti condiviso", link: null },
-      { text: "Pubblicazione e gestione profili", link: null },
-      { text: "Assistenza continua", link: null },
-    ],
-    recommended: false,
-    checkoutUrl: "https://checkout.revolut.com/subscription/b4b64fc0-af43-423d-9b0a-c3d8a8ee2558",
-  },
-  {
     name: "Sito Web",
-    price: "299",
+    price: "399",
     priceSuffix: "una tantum",
     description: "Ideale per presentare la tua attività",
     features: [
-      { text: "Design personalizzato", link: null },
-      { text: "Versione mobile per telefono e tablet", link: null },
-      { text: "Dominio incluso", link: null },
+      { text: "Design personalizzato" },
+      { text: "Versione mobile per telefono e tablet" },
+      { text: "Dominio incluso" },
     ],
-    recommended: false,
     checkoutUrl: "https://checkout.revolut.com/pay/c84cf10b-8c94-4f7a-94fd-eb5e9c604a0c",
   },
   {
     name: "Sito Premium",
-    price: "399",
-    originalPrice: "499",
+    price: "499",
+    originalPrice: "599",
     priceSuffix: "una tantum",
     description: "Sito completo, Restyling Logo e Servizi aggiuntivi",
     features: [
-      { text: "Design premium personalizzato", link: null },
-      { text: "Versione mobile per telefono e tablet", link: null },
-      { text: "Dominio incluso", link: null },
-      { text: "Restyling del logo incluso", link: null },
-      { text: "Assistenza 12 mesi inclusa", link: null },
-      { text: "Servizi digitali aggiuntivi", link: null },
+      { text: "Design premium personalizzato" },
+      { text: "Versione mobile per telefono e tablet" },
+      { text: "Dominio incluso" },
+      { text: "Restyling del logo incluso" },
+      { text: "Assistenza 12 mesi inclusa" },
+      { text: "Servizi digitali aggiuntivi" },
     ],
-    recommended: true,
     checkoutUrl: "https://checkout.revolut.com/pay/8e1bb238-0be5-45a3-ad5e-dcd373d6234a",
   },
   {
@@ -57,14 +40,27 @@ const plans = [
     priceSuffix: "Acconto 50% e saldo alla consegna",
     description: "Soluzione rapida per vendere i tuoi prodotti e servizi online",
     features: [
-      { text: "Sviluppo Rapido in 5 Giorni", link: null },
-      { text: "Catalogo Prodotti Illimitato", link: null },
-      { text: "Pagamenti Sicuri: Configurazione con i principali sistemi di pagamento", link: null },
-      { text: "Ottimizzato per acquisti da smartphone", link: null },
-      { text: "Dashboard di monitoraggio delle vendite in tempo reale", link: null },
+      { text: "Sviluppo Rapido in 5 Giorni" },
+      { text: "Catalogo Prodotti Illimitato" },
+      { text: "Pagamenti Sicuri: Configurazione con i principali sistemi di pagamento" },
+      { text: "Ottimizzato per acquisti da smartphone" },
+      { text: "Dashboard di monitoraggio delle vendite in tempo reale" },
     ],
-    recommended: false,
     checkoutUrl: "https://checkout.revolut.com/pay/3246096a-38cf-41c0-8ef1-a9f9d797c176",
+  },
+  {
+    name: "Company Profile",
+    price: "49",
+    priceSuffix: "una tantum",
+    description: "La soluzione entry-level per essere subito online",
+    features: [
+      { text: "Profilo aziendale professionale" },
+      { text: "Presentazione attività e servizi" },
+      { text: "Contatti e riferimenti aziendali" },
+      { text: "Design responsive" },
+      { text: "Ottimizzazione per smartphone" },
+    ],
+    checkoutUrl: "https://checkout.revolut.com/pay/75ca5c00-b3eb-4ad6-a846-8f64c101ebd9",
   },
 ];
 
@@ -77,8 +73,9 @@ const Pagamenti = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
 
-      <main className="flex-1 py-20 pt-32 bg-secondary">
-        <div className="container mx-auto px-4">
+      <main className="flex-1 py-20 pt-32 bg-secondary relative overflow-hidden">
+        <div className="absolute inset-0 tech-glow pointer-events-none" />
+        <div className="container mx-auto px-4 relative">
           {/* Title */}
           <div className="text-center mb-16 animate-fade-in-up">
             <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
@@ -90,65 +87,62 @@ const Pagamenti = () => {
           </div>
 
           {/* Cards Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto mb-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto mb-12 items-stretch">
             {plans.map((plan, index) => (
-              <div
-                key={plan.name}
-                className="relative bg-card rounded-2xl p-6 lg:p-8 shadow-lg border-2 border-border hover:-translate-y-3 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl animate-fade-in-up group"
-                style={{ animationDelay: `${(index + 2) * 80}ms` }}
-              >
-
-                {/* Plan Header */}
-                <div className="text-center mb-6">
-                  <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
-                    {plan.name}
-                  </h3>
-                  <p className="text-muted-foreground text-sm mb-4">
-                    {plan.description}
-                  </p>
-                  <div className="flex flex-col items-center justify-center">
-                    {plan.originalPrice && (
-                      <span className="text-lg text-muted-foreground line-through">
-                        €{plan.originalPrice}
-                      </span>
-                    )}
-                    <div className="flex items-baseline gap-1">
-                      <span className={`text-4xl font-bold ${plan.recommended ? 'text-primary' : 'text-foreground'}`}>
-                        €{plan.price}
-                      </span>
-                      <span className="text-sm text-muted-foreground">+ IVA</span>
-                    </div>
-                    {plan.priceSuffix && (
-                      <span className="text-xs italic text-muted-foreground mt-1 text-center">{plan.priceSuffix}</span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Features */}
-                <ul className="space-y-3 mb-8">
-                  {plan.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-start gap-3">
-                      <div className="w-5 h-5 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <Check className="w-3 h-3 text-success" />
+              <Reveal key={plan.name} from="up" delay={index * 110} className="h-full">
+                <div className="relative h-full flex flex-col card-premium rounded-2xl p-6 lg:p-8 shadow-lg border-2 border-border">
+                  {/* Plan Header */}
+                  <div className="text-center mb-6">
+                    <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
+                      {plan.name}
+                    </h3>
+                    <p className="text-muted-foreground text-sm mb-4 min-h-[2.5rem]">
+                      {plan.description}
+                    </p>
+                    <div className="flex flex-col items-center justify-center">
+                      {plan.originalPrice && (
+                        <span className="text-lg text-muted-foreground line-through">
+                          €{plan.originalPrice}
+                        </span>
+                      )}
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-4xl font-bold text-foreground">
+                          €{plan.price}
+                        </span>
+                        <span className="text-sm text-muted-foreground">+ IVA</span>
                       </div>
-                      <span className="text-foreground text-sm">{feature.text}</span>
-                    </li>
-                  ))}
-                </ul>
+                      {plan.priceSuffix && (
+                        <span className="text-xs italic text-muted-foreground mt-1 text-center">
+                          {plan.priceSuffix}
+                        </span>
+                      )}
+                    </div>
+                  </div>
 
-                {/* CTA Button */}
-                <Button
-                  onClick={() => { window.location.href = plan.checkoutUrl; }}
-                  size="lg"
-                  className={`w-full transition-all duration-300 hover:scale-105 hover:shadow-lg ${
-                    plan.recommended
-                      ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow"
-                      : "bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary"
-                  }`}
-                >
-                  Paga Ora
-                </Button>
-              </div>
+                  {/* Features */}
+                  <ul className="space-y-3 mb-8 flex-1">
+                    {plan.features.map((feature, featureIndex) => (
+                      <li key={featureIndex} className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <Check className="w-3 h-3 text-success" />
+                        </div>
+                        <span className="text-foreground text-sm">{feature.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA Button */}
+                  <Button
+                    onClick={() => {
+                      window.location.href = plan.checkoutUrl;
+                    }}
+                    size="lg"
+                    className="w-full mt-auto bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                  >
+                    Paga Ora
+                  </Button>
+                </div>
+              </Reveal>
             ))}
           </div>
 
