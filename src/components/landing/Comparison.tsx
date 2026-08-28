@@ -7,7 +7,7 @@ const comparisonContent = {
 
 const ourPros = [
   { label: "Velocità", description: "Sito in 24 ore" },
-  { label: "Costo", description: "A partire da soli 299€" },
+  { label: "Costo", description: "A partire da soli 399€" },
   { label: "Paghi solo se ti piace", description: "Zero rischi per te" },
 ];
 

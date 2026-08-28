@@ -3,7 +3,7 @@ import heroVideo from "@/assets/hero-video.mp4.asset.json";
 
 const heroContent = {
   headlineBold: "Il tuo sito web pronto",
-  headlineLine2: "in 24 ore a soli 299€",
+  headlineLine2: "in 24 ore a soli 399€",
   subheadline: "Ricevi il link del tuo sito web in sole 24 ore, se ti piace lo acquisti, altrimenti non paghi nulla.",
 };
 
