@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Check, Shield, Clock, CreditCard } from "lucide-react";
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
-import { Reveal } from "@/hooks/useReveal";
 
 const plans = [
   {
