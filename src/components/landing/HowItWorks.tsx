@@ -1,4 +1,4 @@
-import { FileText, Eye, Rocket } from "lucide-react";
+import { FileText, Eye, Rocket, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, useReveal } from "@/hooks/useReveal";
 
