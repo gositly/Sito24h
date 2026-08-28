@@ -1,5 +1,6 @@
 import { FileText, Eye, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Reveal, useReveal } from "@/hooks/useReveal";
 
 const steps = [
   {
@@ -23,6 +24,8 @@ const steps = [
 ];
 
 const HowItWorks = () => {
+  const { ref: gridRef, visible } = useReveal<HTMLDivElement>(0.25);
+
   const scrollToForm = () => {
     const element = document.querySelector("#form");
     if (element) {
@@ -31,64 +34,76 @@ const HowItWorks = () => {
   };
 
   return (
-    <section id="come-funziona" className="py-20 md:py-28 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="come-funziona" className="relative py-20 md:py-28 bg-background overflow-hidden">
+      <div className="absolute inset-0 tech-glow pointer-events-none" />
+
+      <div className="container mx-auto px-4 relative">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Come funziona
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Un processo semplice e veloce per ottenere il tuo sito web
-          </p>
+          <Reveal from="up">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+              Come funziona
+            </h2>
+          </Reveal>
+          <Reveal from="up" delay={100}>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Un processo semplice e veloce per ottenere il tuo sito web
+            </p>
+          </Reveal>
         </div>
 
         {/* Steps */}
-        <div className="grid md:grid-cols-3 gap-8 md:gap-12">
+        <div ref={gridRef} className="relative grid md:grid-cols-3 gap-10 md:gap-12">
+          {/* Animated connector rail (desktop) */}
+          <div className="hidden md:block absolute top-14 left-[16%] right-[16%] h-0.5 bg-border overflow-hidden rounded-full">
+            <span
+              className={`block h-full w-full bg-gradient-to-r from-primary/30 via-primary to-primary/30 origin-left transition-transform duration-[1200ms] ease-out ${
+                visible ? "scale-x-100" : "scale-x-0"
+              }`}
+            />
+          </div>
+
           {steps.map((step, index) => (
-            <div
-              key={step.number}
-              className="relative text-center group"
-            >
-              {/* Connector line (desktop only) */}
-              {index < steps.length - 1 && (
-                <div className="hidden md:block absolute top-16 left-1/2 w-full h-0.5 bg-border" />
-              )}
+            <Reveal key={step.number} from="up" delay={index * 200} className="h-full">
+              <div className="relative text-center group h-full">
+                {/* Step card */}
+                <div className="relative h-full card-premium rounded-2xl p-8 pt-12 shadow-lg border border-border">
+                  {/* Big step number watermark */}
+                  <span className="absolute top-3 right-5 text-6xl font-extrabold leading-none text-primary/10 select-none">
+                    {step.number}
+                  </span>
 
-              {/* Step card */}
-              <div className="relative bg-card rounded-2xl p-8 shadow-lg border border-border hover:shadow-xl transition-all duration-150 hover:-translate-y-1">
-                {/* Number badge */}
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center text-sm">
-                  {step.number}
+                  {/* Number badge */}
+                  <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center text-lg shadow-glow ring-4 ring-background">
+                    {step.number}
+                  </div>
+
+                  {/* Icon */}
+                  <div className="relative w-16 h-16 rounded-2xl bg-accent flex items-center justify-center mx-auto mb-6 transition-all duration-300 group-hover:scale-105 group-hover:shadow-glow">
+                    <step.icon className="w-8 h-8 text-primary" />
+                  </div>
+
+                  {/* Content */}
+                  <h3 className="text-xl font-semibold text-foreground mb-3">
+                    {step.title}
+                  </h3>
+                  <p className="text-muted-foreground">{step.description}</p>
                 </div>
-
-                {/* Icon */}
-                <div className="w-16 h-16 rounded-2xl bg-accent flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/10 transition-colors duration-150">
-                  <step.icon className="w-8 h-8 text-primary" />
-                </div>
-
-                {/* Content */}
-                <h3 className="text-xl font-semibold text-foreground mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-muted-foreground">
-                  {step.description}
-                </p>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 
         {/* CTA */}
-        <div className="text-center mt-12 animate-fade-in-up animation-delay-300">
+        <Reveal from="up" delay={200} className="text-center mt-12 block">
           <Button
             onClick={scrollToForm}
             size="lg"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg shadow-glow transition-all duration-150 hover:scale-105"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg shadow-glow transition-all duration-300 hover:scale-105"
           >
             Richiedi informazioni
           </Button>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
