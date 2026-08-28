@@ -423,6 +423,11 @@
       transform: none !important;
       transition: none !important;
     }
+    .scroll-pending {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
     .animate-bounce-card,
     .animate-float,
     .animate-pulse-glow {
