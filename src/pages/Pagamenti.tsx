@@ -136,7 +136,7 @@ const Pagamenti = () => {
                       window.location.href = plan.checkoutUrl;
                     }}
                     size="lg"
-                    className="w-full mt-auto bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                    className="w-full mt-auto bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary transition-colors duration-300"
                   >
                     Paga Ora
                   </Button>
