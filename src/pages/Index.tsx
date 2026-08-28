@@ -15,10 +15,14 @@ import FAQ from "@/components/landing/FAQ";
 import Footer from "@/components/landing/Footer";
 import CookieBanner from "@/components/landing/CookieBanner";
 import ExitIntentPopup from "@/components/landing/ExitIntentPopup";
+import { useScrollAnimations } from "@/hooks/useReveal";
 
 const Index = () => {
+  useScrollAnimations();
+
   return (
     <div className="min-h-screen bg-background">
+
       <Header />
       <main>
         <Hero />
