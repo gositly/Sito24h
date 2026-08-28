@@ -59,3 +59,57 @@ export const Reveal = ({
 };
 
 export default Reveal;
+
+/**
+ * Global scroll-triggered reveal.
+ * Holds mount animations (animate-fade-in*, animate-scale-in) until the element
+ * scrolls into view, so content appears progressively while the user scrolls.
+ */
+export function useScrollAnimations() {
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+
+    const selector =
+      ".animate-fade-in-up, .animate-fade-in-up-dynamic, .animate-fade-in, .animate-scale-in";
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          el.classList.remove("scroll-pending");
+          el.classList.add("scroll-in");
+          observer.unobserve(el);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    const register = () => {
+      document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+        if (el.dataset.scrollAnim) return;
+        el.dataset.scrollAnim = "1";
+        const rect = el.getBoundingClientRect();
+        const alreadyVisible = rect.top < window.innerHeight * 0.9;
+        if (alreadyVisible) {
+          el.classList.add("scroll-in");
+          return;
+        }
+        el.style.transition =
+          "opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)";
+        el.classList.add("scroll-pending");
+        observer.observe(el);
+      });
+    };
+
+    register();
+    const mo = new MutationObserver(() => register());
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mo.disconnect();
+    };
+  }, []);
+}
