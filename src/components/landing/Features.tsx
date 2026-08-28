@@ -8,6 +8,12 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/hooks/useReveal";
+import bgDominio from "@/assets/feature-dominio.jpg";
+import bgDesign from "@/assets/feature-design.jpg";
+import bgMobile from "@/assets/feature-mobile.jpg";
+import bgSupporto from "@/assets/feature-supporto.jpg";
+import bgSeo from "@/assets/feature-seo.jpg";
+import bgVelocita from "@/assets/feature-velocita.jpg";
 
 const features = [
   {
@@ -15,31 +21,37 @@ const features = [
     title: "Dominio personalizzato",
     description: "Creiamo noi il tuo dominio",
     description2: "es: www.iltuodominio.com",
+    image: bgDominio,
   },
   {
     icon: PenTool,
     title: "Design completo",
     description: "Design professionale di alta qualità su misura per la tua azienda",
+    image: bgDesign,
   },
   {
     icon: Smartphone,
     title: "Versione mobile",
     description: "Design integrato nelle versioni mobile",
+    image: bgMobile,
   },
   {
     icon: Headphones,
     title: "Supporto dedicato",
     description: "Assistenza tecnica sempre disponibile",
+    image: bgSupporto,
   },
   {
     icon: BarChart,
     title: "Ottimizzazione SEO",
     description: "Struttura ottimizzata per i motori di ricerca",
+    image: bgSeo,
   },
   {
     icon: Zap,
     title: "Velocità estrema",
     description: "Siti ottimizzati per caricamenti rapidi",
+    image: bgVelocita,
   },
 ];
 
@@ -77,26 +89,37 @@ const Features = () => {
         </div>
 
         {/* Features Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
           {features.map((feature, index) => (
             <Reveal key={feature.title} from="up" delay={index * 90} className="h-full">
-              <div className="group relative h-full card-premium rounded-2xl p-6 md:p-8 shadow-md border border-border text-center overflow-hidden">
-                {/* Top accent line */}
-                <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+              <div className="group relative h-full min-h-[280px] md:min-h-[320px] rounded-2xl overflow-hidden shadow-lg border border-border flex flex-col justify-end text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-glow">
+                {/* Background image */}
+                <img
+                  src={feature.image}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  width={768}
+                  height={512}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                {/* Readability overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/85 to-navy/45" />
 
-                <div className="relative w-20 h-20 rounded-2xl bg-accent flex items-center justify-center mb-5 mx-auto transition-all duration-300 group-hover:shadow-glow group-hover:scale-105">
-                  <span className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <feature.icon className="w-10 h-10 text-primary relative" />
+                <div className="relative p-6 md:p-8">
+                  <div className="relative w-16 h-16 rounded-2xl bg-primary/20 backdrop-blur-sm border border-primary/40 flex items-center justify-center mb-5 mx-auto transition-all duration-300 group-hover:scale-110 group-hover:shadow-glow">
+                    <feature.icon className="w-8 h-8 text-primary-foreground" />
+                  </div>
+                  <h3 className="text-lg md:text-xl font-bold text-navy-foreground mb-2 drop-shadow">
+                    {feature.title}
+                  </h3>
+                  <p className="text-navy-foreground/85 text-sm">{feature.description}</p>
+                  {feature.description2 && (
+                    <p className="text-navy-foreground/85 text-sm mt-1">
+                      {feature.description2}
+                    </p>
+                  )}
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-muted-foreground text-sm">{feature.description}</p>
-                {feature.description2 && (
-                  <p className="text-muted-foreground text-sm mt-1">
-                    {feature.description2}
-                  </p>
-                )}
               </div>
             </Reveal>
           ))}

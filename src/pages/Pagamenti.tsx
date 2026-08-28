@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Check, Star, Shield, Clock, CreditCard } from "lucide-react";
+import { Check, Shield, Clock, CreditCard } from "lucide-react";
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
 import { Reveal } from "@/hooks/useReveal";
@@ -90,7 +90,13 @@ const Pagamenti = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto mb-12 items-stretch">
             {plans.map((plan, index) => (
               <Reveal key={plan.name} from="up" delay={index * 110} className="h-full">
-                <div className="relative h-full flex flex-col card-premium rounded-2xl p-6 lg:p-8 shadow-lg border-2 border-border">
+                <div
+                  className={`relative h-full flex flex-col card-premium rounded-2xl p-6 lg:p-8 shadow-lg border-2 ${
+                    plan.name === "Sito Premium"
+                      ? "border-primary lg:scale-[1.04] z-10 animate-bounce-card shadow-glow"
+                      : "border-border"
+                  }`}
+                >
                   {/* Plan Header */}
                   <div className="text-center mb-6">
                     <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
