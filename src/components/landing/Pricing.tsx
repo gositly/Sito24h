@@ -27,7 +27,7 @@ const plans = [
       { text: "Versione mobile per telefono e tablet", link: null },
       { text: "Dominio incluso", link: null },
       { text: "Restyling del logo incluso", link: null },
-      { text: "Assistenza 12 mesi inclusa", link: null },
+      { text: "Assistenza 3 mesi inclusa", link: null },
       { text: "Servizi digitali aggiuntivi", link: "#servizi-digitali" },
     ],
     recommended: true,
