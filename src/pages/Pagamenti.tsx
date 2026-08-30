@@ -28,7 +28,7 @@ const plans = [
       { text: "Versione mobile per telefono e tablet" },
       { text: "Dominio incluso" },
       { text: "Restyling del logo incluso" },
-      { text: "Assistenza 12 mesi inclusa" },
+      { text: "Assistenza 3 mesi inclusa" },
       { text: "Servizi digitali aggiuntivi" },
     ],
     checkoutUrl: "https://checkout.revolut.com/pay/8e1bb238-0be5-45a3-ad5e-dcd373d6234a",
