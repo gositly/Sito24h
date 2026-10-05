@@ -45,7 +45,7 @@ const plans = [
       { text: "Ottimizzato per acquisti da smartphone" },
       { text: "Dashboard di monitoraggio delle vendite in tempo reale" },
     ],
-    checkoutUrl: "https://checkout.revolut.com/pay/3246096a-38cf-41c0-8ef1-a9f9d797c176",
+    checkoutUrl: "https://checkout.revolut.com/payment-link/37936556-ed55-4794-bb71-232f847eaa20",
   },
   {
     name: "Company Profile",
