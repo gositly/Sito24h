@@ -15,7 +15,7 @@ const plans = [
       { text: "Versione mobile per telefono e tablet" },
       { text: "Dominio incluso" },
     ],
-    checkoutUrl: "https://checkout.revolut.com/pay/c84cf10b-8c94-4f7a-94fd-eb5e9c604a0c",
+    checkoutUrl: "https://checkout.revolut.com/pay/a5ddc774-7198-4005-a5d0-7559c645489b",
   },
   {
     name: "Sito Premium",
