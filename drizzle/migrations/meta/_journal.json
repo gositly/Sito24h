@@ -15,6 +15,13 @@
       "when": 1796465491518,
       "tag": "0001_remove_assistance_public_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796506591757,
+      "tag": "0002_chiusura_accessi_anonimi",
+      "breakpoints": true
     }
   ]
 }
