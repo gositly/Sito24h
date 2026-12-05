@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Menu, UserRound, X } from "lucide-react";
-
-const AREA_CLIENTI_URL = "https://clienti.sito24h.com";
+import { ArrowRight, Menu, X } from "lucide-react";
 import logo from "@/assets/logo-header.webp.asset.json";
 
 const Header = () => {
@@ -68,14 +66,8 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* Area clienti + CTA Desktop */}
-          <div className="hidden md:flex items-center gap-3">
-            <Button asChild variant="outline" size="lg" className="hidden lg:inline-flex px-5 text-base font-semibold">
-              <a href={AREA_CLIENTI_URL} target="_blank" rel="noopener noreferrer">
-                <UserRound className="mr-1" aria-hidden="true" />
-                Area clienti
-              </a>
-            </Button>
+          {/* CTA Desktop */}
+          <div className="hidden md:block">
             <Button
               onClick={() => scrollToSection("#contatti")}
               size="lg"
@@ -136,12 +128,6 @@ const Header = () => {
               >
                 Voglio il mio sito
                 <ArrowRight className="ml-1" />
-              </Button>
-              <Button asChild variant="outline" size="lg" className="w-full font-semibold">
-                <a href={AREA_CLIENTI_URL} target="_blank" rel="noopener noreferrer">
-                  <UserRound className="mr-1" aria-hidden="true" />
-                  Area clienti
-                </a>
               </Button>
             </div>
           </nav>
