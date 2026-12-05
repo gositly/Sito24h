@@ -11,18 +11,13 @@ const guaranteeContent = {
   points: ["Nessun vincolo", "Pagamento solo in caso di soddisfazione"],
 };
 
-const ourPros = [
-  { label: "Velocità", description: "Sito in 24 ore" },
-  { label: "Costo", description: "A partire da soli 399€" },
-  { label: "Paghi solo se ti piace", description: "Zero rischi per te" },
-  { label: "Il sito è tuo", description: "Pagamento unico, nessun abbonamento" },
-];
-
-const competitorCons = [
-  { label: "Tempi lunghi", description: "Oltre 20 giorni di attesa" },
-  { label: "Costi elevati", description: "Oltre 1000€ di investimento iniziale" },
-  { label: "Poca trasparenza", description: "Ogni modifica è un costo extra" },
-  { label: "Canoni ricorrenti", description: "Abbonamenti mensili o annuali da pagare" },
+// Confronto riga per riga: Sito24h contro agenzie tradizionali
+const rows = [
+  { topic: "Tempi", ours: "Sito in 24 ore", theirs: "Oltre 20 giorni di attesa" },
+  { topic: "Costo", ours: "A partire da soli 399€", theirs: "Oltre 1000€ di investimento iniziale" },
+  { topic: "Rischio", ours: "Paghi solo se ti piace", theirs: "Paghi prima di vedere il risultato" },
+  { topic: "Modifiche", ours: "Le facciamo insieme in videocall", theirs: "Ogni modifica è un costo extra" },
+  { topic: "Proprietà", ours: "Il sito è tuo, pagamento unico", theirs: "Canoni e abbonamenti ricorrenti" },
 ];
 
 const Comparison = () => {
@@ -39,61 +34,48 @@ const Comparison = () => {
           </p>
         </div>
 
-        {/* Comparison Grid */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* Noi - PRO */}
-          <div className="bg-card rounded-2xl p-8 shadow-lg border-2 border-primary animate-fade-in-up animation-delay-200">
-            <div className="text-center mb-6">
-              <span className="inline-block bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-medium mb-4">
-                Sito24h
-              </span>
-              <h3 className="text-xl font-bold text-foreground">I nostri vantaggi</h3>
-            </div>
-            <ul className="space-y-4">
-              {ourPros.map((pro, index) => (
-                <li
-                  key={pro.label}
-                  className="flex items-start gap-3 animate-fade-in-up"
-                  style={{ animationDelay: `${(index + 3) * 60}ms` }}
-                >
-                  <div className="w-6 h-6 rounded-full bg-success flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-4 h-4 text-success-foreground" />
-                  </div>
-                  <div>
-                    <span className="font-semibold text-foreground">{pro.label}</span>
-                    <p className="text-sm text-muted-foreground">{pro.description}</p>
-                  </div>
-                </li>
+        {/* Tabella di confronto */}
+        <div className="max-w-4xl mx-auto rounded-2xl bg-card shadow-xl overflow-hidden animate-fade-in-up animation-delay-200">
+          <table className="w-full text-left text-sm md:text-base">
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className="w-1/4 px-3 md:px-6 py-4">
+                  <span className="sr-only">Aspetto</span>
+                </th>
+                <th scope="col" className="w-[37.5%] px-3 md:px-6 py-4 bg-primary/5">
+                  <span className="inline-block rounded-full bg-primary text-primary-foreground px-3 py-1 text-xs md:text-sm font-semibold">
+                    Sito24h
+                  </span>
+                </th>
+                <th scope="col" className="w-[37.5%] px-3 md:px-6 py-4">
+                  <span className="inline-block rounded-full bg-muted text-muted-foreground px-3 py-1 text-xs md:text-sm font-semibold">
+                    Agenzie tradizionali
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.topic} className="border-b border-border last:border-0">
+                  <th scope="row" className="px-3 md:px-6 py-4 font-semibold text-foreground align-top">
+                    {row.topic}
+                  </th>
+                  <td className="px-3 md:px-6 py-4 bg-primary/5 align-top">
+                    <span className="flex items-start gap-2 text-foreground font-medium">
+                      <Check className="w-4 h-4 md:w-5 md:h-5 mt-0.5 shrink-0 text-success" aria-label="Sì" />
+                      {row.ours}
+                    </span>
+                  </td>
+                  <td className="px-3 md:px-6 py-4 align-top">
+                    <span className="flex items-start gap-2 text-muted-foreground">
+                      <X className="w-4 h-4 md:w-5 md:h-5 mt-0.5 shrink-0 text-destructive" aria-label="No" />
+                      {row.theirs}
+                    </span>
+                  </td>
+                </tr>
               ))}
-            </ul>
-          </div>
-
-          {/* Competitor - CONTRO */}
-          <div className="bg-card rounded-2xl p-8 shadow-md border border-border animate-fade-in-up animation-delay-300">
-            <div className="text-center mb-6">
-              <span className="inline-block bg-muted text-muted-foreground px-4 py-2 rounded-full text-sm font-medium mb-4">
-                Agenzie marketing tradizionali
-              </span>
-              <h3 className="text-xl font-bold text-foreground">Svantaggi tipici</h3>
-            </div>
-            <ul className="space-y-4">
-              {competitorCons.map((con, index) => (
-                <li
-                  key={con.label}
-                  className="flex items-start gap-3 animate-fade-in-up"
-                  style={{ animationDelay: `${(index + 4) * 60}ms` }}
-                >
-                  <div className="w-6 h-6 rounded-full bg-destructive/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <X className="w-4 h-4 text-destructive" />
-                  </div>
-                  <div>
-                    <span className="font-semibold text-foreground">{con.label}</span>
-                    <p className="text-sm text-muted-foreground">{con.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+            </tbody>
+          </table>
         </div>
 
         {/* Garanzia: marchio, senza riquadro */}
