@@ -15,3 +15,5 @@
 - [x] Align the four navigation links with matching section IDs and H2 titles.
 - [x] Preserve every CTA after renaming the contact section anchor.
 - [x] Add WebSite JSON-LD and verify the sitelink structure in the preview.
+- [x] Add Organization JSON-LD with logo, contact email and official social profiles.
+- [ ] Add LinkedIn and Google Business Profile URLs to the Organization sameAs array (waiting on the URLs).
