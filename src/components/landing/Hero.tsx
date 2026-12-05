@@ -41,7 +41,11 @@ const Hero = () => {
             aria-hidden="true"
             fetchPriority="high"
             decoding="async"
-            className="mx-auto mb-8 w-40 h-40 md:w-56 md:h-56 rounded-full shadow-xl ring-4 ring-white animate-fade-in-up-dynamic"
+            className="mx-auto mb-8 w-40 h-40 md:w-56 md:h-56 rounded-full ring-4 ring-white animate-fade-in-up-dynamic"
+            style={{
+              boxShadow:
+                "0 25px 60px -12px rgba(15, 23, 42, 0.35), 0 0 70px 18px hsl(var(--primary) / 0.28), 0 0 140px 40px hsl(262 83% 70% / 0.18)",
+            }}
           />
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl text-foreground mb-6 tracking-tight animate-fade-in-up-dynamic">
