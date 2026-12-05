@@ -9,18 +9,18 @@ import {
   CarouselNext,
 } from "@/components/ui/carousel";
 
-import project1 from "@/assets/project-1.svg";
-import project2 from "@/assets/project-2.svg";
-import project3 from "@/assets/project-3.svg";
-import project4 from "@/assets/project-4.svg";
-import project5 from "@/assets/project-5.svg";
+import project1 from "@/assets/project-1.webp.asset.json";
+import project2 from "@/assets/project-2.webp.asset.json";
+import project3 from "@/assets/project-3.webp.asset.json";
+import project4 from "@/assets/project-4.webp.asset.json";
+import project5 from "@/assets/project-5.webp.asset.json";
 
 const projects = [
-  { src: project1, alt: "Progetto cliente 1" },
-  { src: project2, alt: "Progetto cliente 2" },
-  { src: project3, alt: "Progetto cliente 3" },
-  { src: project4, alt: "Progetto cliente 4" },
-  { src: project5, alt: "Progetto cliente 5" },
+  { src: project1.url, alt: "Progetto cliente 1" },
+  { src: project2.url, alt: "Progetto cliente 2" },
+  { src: project3.url, alt: "Progetto cliente 3" },
+  { src: project4.url, alt: "Progetto cliente 4" },
+  { src: project5.url, alt: "Progetto cliente 5" },
 ];
 
 const Projects = () => {
@@ -70,6 +70,9 @@ const Projects = () => {
                         src={project.src}
                         alt={project.alt}
                         loading="lazy"
+                        decoding="async"
+                        width={1080}
+                        height={1350}
                         className="w-full h-auto object-contain rounded-lg transition-transform hover:scale-[1.02]"
                       />
                     </div>
@@ -107,6 +110,8 @@ const Projects = () => {
             <ChevronLeft className="h-10 w-10" />
           </button>
           <img
+            width={1080}
+            height={1350}
             src={projects[lightbox].src}
             alt={projects[lightbox].alt}
             className="max-h-[90vh] max-w-[90vw] object-contain rounded-lg"

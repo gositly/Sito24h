@@ -26,6 +26,12 @@ export default {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
         },
+        accessible: {
+          DEFAULT: "hsl(var(--accessible))",
+          foreground: "hsl(var(--accessible-foreground))",
+          hover: "hsl(var(--accessible-hover))",
+          link: "hsl(var(--accessible-link))",
+        },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",

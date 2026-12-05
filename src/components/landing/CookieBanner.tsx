@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import CookiePolicyDialog from "./CookiePolicyDialog";
 import { X } from "lucide-react";
 
 const CookieBanner = () => {
@@ -32,13 +34,15 @@ const CookieBanner = () => {
             <p className="text-foreground text-sm">
               Utilizziamo i cookie per migliorare la tua esperienza sul nostro sito. 
               Continuando a navigare, accetti la nostra{" "}
-              <a href="#" className="text-primary hover:underline">
-                Cookie Policy
-              </a>{" "}
+              <CookiePolicyDialog>
+                <Button variant="link" className="text-accessible-link h-auto p-0 text-sm font-normal align-baseline underline">
+                  Cookie Policy
+                </Button>
+              </CookiePolicyDialog>{" "}
               e la{" "}
-              <a href="#" className="text-primary hover:underline">
+              <Link to="/privacy-policy" className="text-accessible-link underline">
                 Privacy Policy
-              </a>
+              </Link>
               .
             </p>
           </div>
@@ -54,7 +58,7 @@ const CookieBanner = () => {
             <Button
               size="sm"
               onClick={acceptCookies}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground"
+              variant="accessible"
             >
               Accetta
             </Button>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/logo-header.png";
+import logo from "@/assets/logo-header.webp.asset.json";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -43,7 +43,9 @@ const Header = () => {
             <img 
               alt="Sito24h" 
               className="h-14 md:h-16 w-auto object-contain" 
-              src={logo} 
+              src={logo.url}
+              width={250}
+              height={127} 
             />
           </Link>
 
@@ -57,7 +59,7 @@ const Header = () => {
                   event.preventDefault();
                   scrollToSection(link.href);
                 }}
-                className="text-muted-foreground hover:text-foreground transition-colors duration-150 text-sm font-medium"
+                className="text-foreground hover:text-accessible-link transition-colors duration-150 text-sm font-medium"
               >
                 {link.label}
               </a>
@@ -69,7 +71,8 @@ const Header = () => {
             <Button
               onClick={() => scrollToSection("#contatti")}
               size="lg"
-              className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 text-base font-semibold border-2 border-primary-foreground/20 shadow-glow transition-all duration-150 hover:scale-105"
+              variant="accessible"
+              className="px-6 py-3 text-base font-semibold border-2 border-primary-foreground/20 shadow-glow transition-all duration-150 hover:scale-105"
             >
               Richiedi informazioni
             </Button>
@@ -80,7 +83,8 @@ const Header = () => {
             <Button
               onClick={() => scrollToSection("#contatti")}
               size="sm"
-              className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold px-3 py-2"
+              variant="accessible"
+              className="text-xs font-semibold px-3 py-2"
             >
               Richiedi info
             </Button>
@@ -110,7 +114,7 @@ const Header = () => {
                     event.preventDefault();
                     scrollToSection(link.href);
                   }}
-                  className="text-muted-foreground hover:text-foreground transition-colors duration-150 text-sm font-medium text-left py-2"
+                  className="text-foreground hover:text-accessible-link transition-colors duration-150 text-sm font-medium text-left py-2"
                 >
                   {link.label}
                 </a>
@@ -118,7 +122,8 @@ const Header = () => {
               <Button
                 onClick={() => scrollToSection("#contatti")}
                 size="lg"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground w-full mt-2 border-2 border-primary-foreground/20 font-semibold"
+                variant="accessible"
+                className="w-full mt-2 border-2 border-primary-foreground/20 font-semibold"
               >
                 Richiedi informazioni
               </Button>

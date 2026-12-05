@@ -1,11 +1,12 @@
 import { Instagram, Facebook, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
+import footerLogo from "@/assets/logo-footer.webp.asset.json";
 import CookiePolicyDialog from "./CookiePolicyDialog";
-import mastercardLogo from "@/assets/mastercard.png";
-import visaLogo from "@/assets/visa.png";
-import amexLogo from "@/assets/amex.png";
-import applePayLogo from "@/assets/apple-pay.png";
-import googlePayLogo from "@/assets/google-pay.png";
+import mastercardLogo from "@/assets/mastercard.webp.asset.json";
+import visaLogo from "@/assets/visa.webp.asset.json";
+import amexLogo from "@/assets/amex.webp.asset.json";
+import applePayLogo from "@/assets/apple-pay.webp.asset.json";
+import googlePayLogo from "@/assets/google-pay.webp.asset.json";
 
 // Configurazione testi modificabili
 const footerContent = {
@@ -32,7 +33,11 @@ const Footer = () => {
             <img 
               alt={footerContent.companyName} 
               className="h-20 md:h-24 w-auto object-contain" 
-              src="/lovable-uploads/7c784668-c692-43c2-bbd8-b0881a7aa668.jpg" 
+              src={footerLogo.url}
+              width={221}
+              height={250}
+              loading="lazy"
+              decoding="async" 
             />
           </div>
           
@@ -91,11 +96,11 @@ const Footer = () => {
         {/* Payment logos - full width white strip */}
         <div className="bg-white -mx-4 px-4 py-4 mb-10 mt-3" style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', paddingLeft: 0, paddingRight: 0 }}>
           <div className="flex items-center justify-center gap-6">
-            <img src={mastercardLogo} alt="Mastercard" className="h-8 w-auto object-contain" />
-            <img src={visaLogo} alt="Visa" className="h-8 w-auto object-contain" />
-            <img src={amexLogo} alt="American Express" className="h-8 w-auto object-contain" />
-            <img src={applePayLogo} alt="Apple Pay" className="h-8 w-auto object-contain" />
-            <img src={googlePayLogo} alt="Google Pay" className="h-8 w-auto object-contain" />
+            <img src={mastercardLogo.url} width={96} height={96} loading="lazy" decoding="async" alt="Mastercard" className="h-8 w-auto object-contain" />
+            <img src={visaLogo.url} width={144} height={96} loading="lazy" decoding="async" alt="Visa" className="h-8 w-auto object-contain" />
+            <img src={amexLogo.url} width={171} height={96} loading="lazy" decoding="async" alt="American Express" className="h-8 w-auto object-contain" />
+            <img src={applePayLogo.url} width={96} height={96} loading="lazy" decoding="async" alt="Apple Pay" className="h-8 w-auto object-contain" />
+            <img src={googlePayLogo.url} width={96} height={96} loading="lazy" decoding="async" alt="Google Pay" className="h-8 w-auto object-contain" />
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-import logo from "@/assets/logo-sito24h.png";
+import logo from "@/assets/logo-about.webp.asset.json";
 
 const aboutContent = {
   title: "Chi siamo",
@@ -16,7 +16,11 @@ const AboutUs = () => {
             <img 
               alt="Sito24h Logo" 
               className="h-20 md:h-24 w-auto object-contain" 
-              src="/lovable-uploads/2a3a8c4f-3668-4175-a05e-87ec6c7462b7.jpg" 
+              src={logo.url}
+              width={221}
+              height={250}
+              loading="lazy"
+              decoding="async" 
             />
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 animate-fade-in-up animation-delay-100">

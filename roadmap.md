@@ -18,3 +18,7 @@
 - [x] Add Organization JSON-LD with logo, contact email and official social profiles.
 - [x] Add the supplied Google Business Profile URL to Organization sameAs and verify it.
 - [ ] Add LinkedIn URL to the Organization sameAs array (waiting on the URL).
+- [x] Compress portfolio, hero and logos within the requested size limits.
+- [x] Reserve image dimensions and defer desktop hero video; use only a poster on mobile.
+- [x] Fix the requested control contrast and add public llms.txt.
+- [x] Verify mobile/desktop rendering, media loading, asset limits and existing tests.

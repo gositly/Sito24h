@@ -25,6 +25,12 @@
     --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
 
+    /* Accessible actions and text links on light surfaces */
+    --accessible: 217 91% 43%;
+    --accessible-foreground: 0 0% 100%;
+    --accessible-hover: 217 91% 37%;
+    --accessible-link: 217 91% 43%;
+
     /* Secondary - Light blue tint */
     --secondary: 214 32% 96%;
     --secondary-foreground: 222 47% 11%;
@@ -81,6 +87,7 @@
   }
 
   .dark {
+    --accessible-link: 217 91% 75%;
     --background: 222 47% 11%;
     --foreground: 210 40% 98%;
     --card: 222 47% 14%;

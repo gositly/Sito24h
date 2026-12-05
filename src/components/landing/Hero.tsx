@@ -1,4 +1,5 @@
-import heroImage from "@/assets/hero-image.png";
+import heroImage from "@/assets/hero-image.webp.asset.json";
+import { useDeferredHeroVideo } from "@/hooks/useDeferredHeroVideo";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 
 const heroContent = {
@@ -8,26 +9,33 @@ const heroContent = {
 };
 
 const Hero = () => {
+  const videoEnabled = useDeferredHeroVideo();
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Static fallback (also poster while the video loads) */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105"
-        style={{ backgroundImage: `url(${heroImage})` }}
+      <img
+        src={heroImage.url}
+        width={1920}
+        height={1080}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover scale-105"
       />
 
-      {/* Video background */}
-      <video
-        className="absolute inset-0 w-full h-full object-cover"
-        src={heroVideo.url}
-        poster={heroImage}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-      />
+      {videoEnabled && (
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          src={heroVideo.url}
+          poster={heroImage.url}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+        />
+      )}
 
       {/* Dark overlay for readability */}
       <div className="absolute inset-0 bg-navy/70" />
