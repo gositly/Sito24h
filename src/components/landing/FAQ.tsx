@@ -8,7 +8,7 @@ import {
 const faqItems = [
   {
     question: "Come fate a consegnare un sito web professionale in sole 24 ore?",
-    answer: "Grazie alla nostra esperienza con oltre 1.250 progetti, abbiamo ottimizzato un flusso di lavoro che elimina i tempi morti delle agenzie tradizionali. Utilizziamo un team giovane e dinamico che lavora in parallelo su design e struttura, permettendoti di testare il tuo sito mentre altri stanno ancora preparando il preventivo.",
+    answer: "Grazie all'intelligenza artificiale e alla nostra esperienza con oltre 1.250 progetti, abbiamo ottimizzato un flusso di lavoro che elimina i tempi morti delle agenzie tradizionali. Utilizziamo un team giovane e dinamico che lavora in parallelo su design e struttura, permettendoti di testare il tuo sito mentre altri stanno ancora preparando il preventivo.",
   },
   {
     question: "Cosa significa 'Se ti piace lo acquisti, altrimenti non paghi nulla'?",
