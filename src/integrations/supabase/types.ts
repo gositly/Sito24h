@@ -23,6 +23,7 @@ export type Database = {
           id: string
           site_url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -56,6 +57,7 @@ export type Database = {
           settore: string | null
           telefono: string | null
         }
+        ComputedFields: never
         Insert: {
           cognome: string
           colori_preferiti?: string | null
