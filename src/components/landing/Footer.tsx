@@ -1,6 +1,6 @@
 import { Instagram, Facebook, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
-import footerLogo from "@/assets/logo-footer.webp.asset.json";
+import footerLogo from "@/assets/logo-footer-scritta.webp";
 import CookiePolicyDialog from "./CookiePolicyDialog";
 import mastercardLogo from "@/assets/mastercard.webp.asset.json";
 import visaLogo from "@/assets/visa.webp.asset.json";
@@ -28,57 +28,52 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         {/* Main Content */}
         <div className="flex flex-col items-center text-center mb-3">
-          {/* Logo */}
-          <div className="mb-6 transition-transform duration-200 hover:scale-105">
-            <img 
-              alt={footerContent.companyName} 
-              className="h-20 md:h-24 w-auto object-contain" 
-              src={footerLogo.url}
-              width={221}
-              height={250}
-              loading="lazy"
-              decoding="async" 
-            />
-          </div>
-          
-          {/* Company Name */}
-          <h3 className="text-2xl md:text-3xl font-bold text-navy-foreground mb-3">
-            {footerContent.companyName}
-          </h3>
-          
+          {/* Logo: solo scritta Sito24h */}
+          <img
+            alt={footerContent.companyName}
+            src={footerLogo}
+            width={330}
+            height={71}
+            loading="lazy"
+            decoding="async"
+            className="h-9 md:h-10 w-auto mb-4"
+          />
+
           {/* Description */}
-          <p className="text-navy-foreground/70 text-sm max-w-md mb-6">
+          <p className="text-navy-foreground/70 text-sm max-w-md mb-4">
             {footerContent.description}
           </p>
 
           {/* Email - Cliccabile */}
           <a 
             href={`mailto:${footerContent.email}`} 
-            className="flex items-center gap-2 text-navy-foreground hover:text-primary transition-colors duration-200 text-base font-medium mb-6"
+            className="flex items-center gap-2 text-navy-foreground hover:text-primary transition-colors duration-200 text-base font-medium mb-4"
           >
             <Mail className="w-5 h-5" />
             {footerContent.email}
           </a>
 
-          {/* Social Icons */}
-          <div className="flex gap-4 mb-8">
-            <a 
-              href={footerContent.socialLinks.instagram} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="w-12 h-12 rounded-full bg-navy-foreground/10 flex items-center justify-center hover:bg-primary transition-all duration-200 hover:scale-110 group" 
+          {/* Social Icons: colori originali */}
+          <div className="flex gap-3 mb-5">
+            <a
+              href={footerContent.socialLinks.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full flex items-center justify-center transition-transform duration-200 hover:scale-110"
+              style={{ background: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)" }}
               aria-label="Instagram"
             >
-              <Instagram className="w-6 h-6 text-navy-foreground group-hover:text-primary-foreground" />
+              <Instagram className="w-5 h-5 text-white" />
             </a>
-            <a 
-              href={footerContent.socialLinks.facebook} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="w-12 h-12 rounded-full bg-navy-foreground/10 flex items-center justify-center hover:bg-primary transition-all duration-200 hover:scale-110 group" 
+            <a
+              href={footerContent.socialLinks.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full flex items-center justify-center transition-transform duration-200 hover:scale-110"
+              style={{ backgroundColor: "#1877F2" }}
               aria-label="Facebook"
             >
-              <Facebook className="w-6 h-6 text-navy-foreground group-hover:text-primary-foreground" />
+              <Facebook className="w-5 h-5 text-white" />
             </a>
           </div>
 
