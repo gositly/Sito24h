@@ -1,41 +1,37 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
-import project1 from "@/assets/project-1.webp.asset.json";
-import project2 from "@/assets/project-2.webp.asset.json";
-import project3 from "@/assets/project-3.webp.asset.json";
-import project4 from "@/assets/project-4.webp.asset.json";
-import project5 from "@/assets/project-5.webp.asset.json";
-import anteprimaSfam from "@/assets/anteprima-sfam.webp";
-import anteprimaValeria from "@/assets/anteprima-valeria-anfuso.webp";
-import anteprimaComeACasa from "@/assets/anteprima-come-a-casa.webp";
+import sfam from "@/assets/progetto-sfam.webp";
+import valeriaAnfuso from "@/assets/progetto-valeria-anfuso.webp";
+import comeACasa from "@/assets/progetto-come-a-casa.webp";
+import studioRondinelli from "@/assets/progetto-studio-rondinelli.webp";
+import agrSocCoop from "@/assets/progetto-agr-soc-coop.webp";
+import buildingTechnologies from "@/assets/progetto-building-technologies.webp";
+import loredanaPagliani from "@/assets/progetto-loredana-pagliani.webp";
+import homeRestaurant from "@/assets/progetto-home-restaurant.webp";
 
-// Siti in evidenza, mostrati in una cornice da browser
-const featured = [
-  { src: anteprimaSfam, alt: "Sito di SFAM, ambulatorio polispecialistico", name: "SFAM", sector: "Sanità" },
-  { src: anteprimaValeria, alt: "Sito di Valeria Anfuso, ritratti realistici", name: "Valeria Anfuso", sector: "Arte e ritratti" },
-  { src: anteprimaComeACasa, alt: "Sito di Come a Casa, bakery e bistrot", name: "Come a Casa", sector: "Ristorazione" },
+// Tutti i progetti nello stesso mockup (portatile), con nome e settore
+const projects = [
+  { src: sfam, name: "SFAM", sector: "Sanità" },
+  { src: studioRondinelli, name: "Studio Legale Rondinelli", sector: "Studio legale" },
+  { src: comeACasa, name: "Come a Casa", sector: "Ristorazione" },
+  { src: buildingTechnologies, name: "Building & Technologies", sector: "Edilizia" },
+  { src: valeriaAnfuso, name: "Valeria Anfuso", sector: "Arte e ritratti" },
+  { src: agrSocCoop, name: "AGR Soc. Coop.", sector: "Serramenti" },
+  { src: homeRestaurant, name: "Home Restaurant", sector: "Ristorazione" },
+  { src: loredanaPagliani, name: "Loredana Pagliani", sector: "Arte" },
 ];
 
-const others = [
-  { src: project1.url, alt: "Progetto cliente 1" },
-  { src: project2.url, alt: "Progetto cliente 2" },
-  { src: project3.url, alt: "Progetto cliente 3" },
-  { src: project4.url, alt: "Progetto cliente 4" },
-  { src: project5.url, alt: "Progetto cliente 5" },
-];
-
-// tutte le immagini, nell'ordine in cui si sfogliano ingrandite
-const projects = [...featured.map(({ src, alt }) => ({ src, alt })), ...others];
+const altOf = (p: (typeof projects)[number]) => `Sito web di ${p.name} (${p.sector})`;
 
 const Projects = () => {
   const [lightbox, setLightbox] = useState<number | null>(null);
 
   return (
     <>
-      <section id="progetti" className="py-3 md:py-6 bg-white scroll-mt-24">
+      <section id="progetti" className="py-12 md:py-16 bg-white scroll-mt-24">
         <div className="container mx-auto px-4">
-          <div className="text-center mt-8 mb-3">
+          <div className="text-center mb-8">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               Progetti
             </h2>
@@ -44,63 +40,30 @@ const Projects = () => {
             </p>
           </div>
 
-          {/* Siti in evidenza */}
-          <div className="grid md:grid-cols-3 gap-6 max-w-7xl mx-auto mt-6">
-            {featured.map((site, index) => (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-7xl mx-auto">
+            {projects.map((project, index) => (
               <button
-                key={site.name}
+                key={project.name}
                 type="button"
                 onClick={() => setLightbox(index)}
-                aria-label={`Ingrandisci ${site.alt}`}
-                className="group text-left rounded-xl border border-border bg-card shadow-lg overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {/* Barra del browser */}
-                <div className="flex items-center gap-1.5 px-3 py-2 bg-muted border-b border-border" aria-hidden="true">
-                  <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
-                  <span className="ml-2 flex-1 truncate rounded bg-background px-2 py-0.5 text-[11px] text-muted-foreground">
-                    {site.name}
-                  </span>
-                </div>
-                <div className="aspect-[16/10] overflow-hidden">
-                  <img
-                    src={site.src}
-                    alt={site.alt}
-                    width={1400}
-                    height={735}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex items-center justify-between px-4 py-3">
-                  <span className="font-semibold text-foreground">{site.name}</span>
-                  <span className="text-xs font-medium rounded-full bg-primary/10 text-primary px-2.5 py-1">{site.sector}</span>
-                </div>
-              </button>
-            ))}
-          </div>
-
-          {/* Altri lavori */}
-          <div className="grid grid-cols-3 md:grid-cols-5 gap-3 md:gap-4 max-w-5xl mx-auto mt-8 mb-8">
-            {others.map((project, index) => (
-              <button
-                key={project.src}
-                type="button"
-                className="group overflow-hidden rounded-lg border border-border shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                onClick={() => setLightbox(featured.length + index)}
-                aria-label={`Ingrandisci ${project.alt}`}
+                aria-label={`Ingrandisci ${altOf(project)}`}
+                className="group text-left rounded-2xl bg-secondary p-3 md:p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <img
                   src={project.src}
-                  alt={project.alt}
+                  alt={altOf(project)}
+                  width={1000}
+                  height={595}
                   loading="lazy"
                   decoding="async"
-                  width={1080}
-                  height={1350}
-                  className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]"
                 />
+                <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+                  <span className="text-sm md:text-base font-semibold text-foreground">{project.name}</span>
+                  <span className="self-start sm:self-auto text-[11px] md:text-xs font-medium rounded-full bg-primary/10 text-primary px-2.5 py-1">
+                    {project.sector}
+                  </span>
+                </div>
               </button>
             ))}
           </div>
@@ -110,7 +73,7 @@ const Projects = () => {
       {/* Lightbox */}
       {lightbox !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
           onClick={() => setLightbox(null)}
         >
           <button
@@ -130,14 +93,19 @@ const Projects = () => {
           >
             <ChevronLeft className="h-10 w-10" />
           </button>
-          <img
-            width={1080}
-            height={1350}
-            src={projects[lightbox].src}
-            alt={projects[lightbox].alt}
-            className="max-h-[90vh] max-w-[90vw] object-contain rounded-lg"
-            onClick={(e) => e.stopPropagation()}
-          />
+          <figure className="max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>
+            <img
+              width={1000}
+              height={595}
+              src={projects[lightbox].src}
+              alt={altOf(projects[lightbox])}
+              className="w-full h-auto max-h-[80vh] object-contain"
+            />
+            <figcaption className="mt-3 text-center text-white">
+              <span className="font-semibold">{projects[lightbox].name}</span>
+              <span className="text-white/70"> · {projects[lightbox].sector}</span>
+            </figcaption>
+          </figure>
           <button
             className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-white/80"
             onClick={(e) => {
