@@ -38,11 +38,11 @@ const faqItems = [
 
 const FAQ = () => {
   return (
-    <section id="faq" className="py-12 md:py-16 bg-navy">
+    <section id="faq" className="py-12 md:py-16 bg-background">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-4 animate-fade-in-up-dynamic">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up-dynamic">
             Domande frequenti
           </h2>
         </div>
