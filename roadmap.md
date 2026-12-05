@@ -25,3 +25,5 @@
 
 - [x] Verify desktop navigation contrast and convert all six feature images to lighter WebP assets.
 - [x] Remove personal data from notification logs, test the selected finding and deploy the existing service.
+
+- [x] Update react-router-dom to a scanner-verified safe version and verify navigation, lockfiles and tests.
