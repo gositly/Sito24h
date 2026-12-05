@@ -155,12 +155,12 @@ const CookiePolicyDialog = ({ children }: CookiePolicyDialogProps) => {
               </h3>
               <p>
                 Per qualsiasi domanda riguardante questa Cookie Policy, puoi contattarci 
-                all'indirizzo: <a href="mailto:info@sito24h.it" className="text-primary hover:underline">info@sito24h.it</a>
+                all'indirizzo: <a href="mailto:info@sito24h.com" className="text-primary hover:underline">info@sito24h.com</a>
               </p>
             </section>
 
             <p className="text-xs text-muted-foreground mt-6">
-              Ultimo aggiornamento: {new Date().toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' })}
+              Ultimo aggiornamento: 5 dicembre 2026
             </p>
           </div>
         </ScrollArea>

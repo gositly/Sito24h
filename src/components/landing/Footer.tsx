@@ -12,7 +12,7 @@ import googlePayLogo from "@/assets/google-pay.webp.asset.json";
 const footerContent = {
   companyName: "Sito24h",
   poweredBy: "Sito24h powered by MS HOLDING SRLS",
-  legalInfo: "© 2025 MS HOLDING SRLS | All Right Reserved. C.F. e P.IVA 17947571000 Sede Legale: Via Giacomo Peroni 130, Roma Rm 00131",
+  legalInfo: `© ${new Date().getFullYear()} MS HOLDING SRLS | All Right Reserved. C.F. e P.IVA 17947571000 Sede Legale: Via Giacomo Peroni 130, Roma Rm 00131`,
   email: "info@sito24h.com",
   description: "Il tuo sito web pronto in 24 ore. Design professionale, veloce e garantito.",
   copyright: `© ${new Date().getFullYear()} Sito24h. Tutti i diritti riservati.`,
@@ -111,7 +111,7 @@ const Footer = () => {
             {footerContent.poweredBy}
           </p>
           <p className="text-navy-foreground/50 text-xs mt-2 my-[10px]">
-            © 2025 MS HOLDING SRLS | All Right Reserved.
+            © {new Date().getFullYear()} MS HOLDING SRLS | All Right Reserved.
             <br />
             C.F. e P.IVA 17947571000 Sede Legale: Via Giacomo Peroni 130, Roma Rm 00131
           </p>

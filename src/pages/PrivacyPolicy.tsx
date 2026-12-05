@@ -30,9 +30,11 @@ const PrivacyPolicy = () => {
                 1. Titolare del Trattamento
               </h2>
               <p>
-                Il Titolare del trattamento dei dati personali è Sito24H (di seguito "Titolare"), 
-                con sede in Italia. Per qualsiasi informazione riguardante il trattamento dei dati 
-                personali, è possibile contattare il Titolare all'indirizzo email: info@sito24h.it
+                Il Titolare del trattamento dei dati personali è MS HOLDING SRLS (di seguito "Titolare"), 
+                titolare del marchio Sito24h, con sede legale in Via Giacomo Peroni 130, 00131 Roma (RM), 
+                C.F. e P.IVA 17947571000. Per qualsiasi informazione riguardante il trattamento dei dati 
+                personali, è possibile contattare il Titolare all'indirizzo email:{" "}
+                <a href="mailto:info@sito24h.com" className="text-primary hover:underline">info@sito24h.com</a>
               </p>
             </section>
 
@@ -145,12 +147,12 @@ const PrivacyPolicy = () => {
               <p>
                 Per esercitare i propri diritti o per qualsiasi domanda riguardante la 
                 presente Privacy Policy, è possibile contattare il Titolare all'indirizzo 
-                email: <a href="mailto:info@sito24h.it" className="text-primary hover:underline">info@sito24h.it</a>
+                email: <a href="mailto:info@sito24h.com" className="text-primary hover:underline">info@sito24h.com</a>
               </p>
             </section>
 
             <p className="text-sm text-muted-foreground mt-8">
-              Ultimo aggiornamento: {new Date().toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' })}
+              Ultimo aggiornamento: 5 dicembre 2026
             </p>
           </div>
         </div>
