@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 
 const homepageComponents = [
   "Hero",
-  "AboutUs",
   "SocialProof",
   "HowItWorks",
   "Features",

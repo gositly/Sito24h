@@ -1,13 +1,5 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import AutoScroll from "embla-carousel-auto-scroll";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-} from "@/components/ui/carousel";
 
 import project1 from "@/assets/project-1.webp.asset.json";
 import project2 from "@/assets/project-2.webp.asset.json";
@@ -39,49 +31,26 @@ const Projects = () => {
             </p>
           </div>
 
-          <div className="relative px-12">
-            <Carousel
-              opts={{
-                align: "start",
-                loop: true,
-                dragFree: true,
-                containScroll: false,
-              }}
-              plugins={[
-                AutoScroll({
-                  speed: 0.6,
-                  startDelay: 0,
-                  stopOnInteraction: false,
-                  stopOnMouseEnter: true,
-                }),
-              ]}
-            >
-              <CarouselContent>
-                {projects.map((project, index) => (
-                  <CarouselItem
-                    key={index}
-                    className="basis-full"
-                  >
-                    <div
-                      className="cursor-pointer overflow-hidden px-12 md:px-32 lg:px-56 xl:px-72"
-                      onClick={() => setLightbox(index)}
-                    >
-                      <img
-                        src={project.src}
-                        alt={project.alt}
-                        loading="lazy"
-                        decoding="async"
-                        width={1080}
-                        height={1350}
-                        className="w-full h-auto object-contain rounded-lg transition-transform hover:scale-[1.02]"
-                      />
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
-            </Carousel>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto mt-8 mb-10">
+            {projects.map((project, index) => (
+              <button
+                key={project.src}
+                type="button"
+                className="group overflow-hidden rounded-lg border border-border shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                onClick={() => setLightbox(index)}
+                aria-label={`Ingrandisci ${project.alt}`}
+              >
+                <img
+                  src={project.src}
+                  alt={project.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width={1080}
+                  height={1350}
+                  className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+            ))}
           </div>
         </div>
       </section>
