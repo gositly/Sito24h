@@ -24,3 +24,4 @@
 - [x] Verify mobile/desktop rendering, media loading, asset limits and existing tests.
 
 - [x] Verify desktop navigation contrast and convert all six feature images to lighter WebP assets.
+- [x] Remove personal data from notification logs, test the selected finding and deploy the existing service.

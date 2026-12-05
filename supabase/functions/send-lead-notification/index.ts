@@ -91,7 +91,7 @@ const handler = async (req: Request): Promise<Response> => {
     const leadData: LeadData = await req.json();
 
     if (!checkRateLimit(leadData.email || 'unknown')) {
-      console.error("Rate limit exceeded for:", leadData.email);
+      console.error("Rate limit exceeded");
       return new Response(
         JSON.stringify({ error: "Troppe richieste. Riprova più tardi." }),
         { status: 429, headers: { "Content-Type": "application/json", ...corsHeaders } }
@@ -240,7 +240,7 @@ const handler = async (req: Request): Promise<Response> => {
       html: adminEmailHtml,
     });
 
-    console.log("Admin email inviata:", adminEmailResponse);
+    console.log("Admin email request completed");
 
     // Send welcome email to customer
     const customerEmailResponse = await resend.emails.send({
@@ -250,7 +250,7 @@ const handler = async (req: Request): Promise<Response> => {
       html: customerEmailHtml,
     });
 
-    console.log("Customer email inviata:", customerEmailResponse);
+    console.log("Customer email request completed");
 
     return new Response(JSON.stringify({ 
       success: true, 
@@ -265,7 +265,7 @@ const handler = async (req: Request): Promise<Response> => {
     });
   } catch (error: unknown) {
     const errorMessage = error instanceof Error ? error.message : "Unknown error";
-    console.error("Errore nell'invio dell'email:", errorMessage);
+    console.error("Email notification failed");
     return new Response(
       JSON.stringify({ error: errorMessage }),
       {
