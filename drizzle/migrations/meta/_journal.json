@@ -8,6 +8,13 @@
       "when": 1796465379491,
       "tag": "0000_harden_assistance_submission_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796465491518,
+      "tag": "0001_remove_assistance_public_access",
+      "breakpoints": true
     }
   ]
 }

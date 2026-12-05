@@ -6,8 +6,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import ThankYou from "./pages/ThankYou";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
-import Assistenza from "./pages/Assistenza";
-import AssistenzaThankYou from "./pages/AssistenzaThankYou";
 import NotFound from "./pages/NotFound";
 import PagamentoGrazie from "./pages/PagamentoGrazie";
 import Pagamenti from "./pages/Pagamenti";
@@ -23,8 +21,6 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/grazie" element={<ThankYou />} />
-          <Route path="/assistenza" element={<Assistenza />} />
-          <Route path="/assistenza/grazie" element={<AssistenzaThankYou />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/pagamenti" element={<Pagamenti />} />
           <Route path="/pagamento/grazie" element={<PagamentoGrazie />} />
