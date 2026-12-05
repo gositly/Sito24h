@@ -12,7 +12,7 @@ const faqItems = [
   },
   {
     question: "Cosa significa 'Se ti piace lo acquisti, altrimenti non paghi nulla'?",
-    answer: "La nostra formula Zero Rischi è unica sul mercato. Dopo aver compilato il form, creiamo una bozza reale del tuo sito. Riceverai un link per navigarlo: se il risultato ti soddisfa, procedi con l'acquisto e il sito va online definitivamente. In caso contrario, sei libero di non procedere senza aver speso un centesimo.",
+    answer: "Con la nostra formula Zero Rischi, dopo aver compilato il form creiamo una bozza reale del tuo sito. Riceverai un link per navigarlo: se il risultato ti soddisfa, procedi con l'acquisto e il sito va online definitivamente. In caso contrario, sei libero di non procedere senza aver speso un centesimo.",
   },
   {
     question: "Perché il prezzo è così basso rispetto a un'agenzia tradizionale?",
@@ -23,8 +23,16 @@ const faqItems = [
     answer: "Assolutamente sì. Ogni nostro sito è sviluppato con tecnologia Responsive Design, il che significa che si adatta automaticamente a ogni tipo di schermo.",
   },
   {
+    question: "Ho già un dominio, posso usarlo per il nuovo sito?",
+    answer: "Certo. Se hai già un dominio (ad esempio miaazienda.it) lo colleghiamo noi al tuo nuovo sito, gratuitamente. Se invece non ce l'hai, il dominio è incluso nel prezzo.",
+  },
+  {
+    question: "Cosa devo preparare per iniziare?",
+    answer: "Quasi nulla: ci bastano il tuo logo, se ne hai uno, e qualche informazione sulla tua attività, come i servizi che offri e i contatti. Testi e immagini li prepariamo noi.",
+  },
+  {
     question: "Posso aggiungere funzionalità extra come prenotazioni online o cataloghi PDF?",
-    answer: "Certamente. Oltre alla struttura base, offriamo una vasta gamma di Servizi Digitali Aggiuntivi: sistemi di prenotazione, calcolatori di preventivo, integrazione recensioni verificate.",
+    answer: "Certamente. Oltre alla struttura base, offriamo una vasta gamma di Servizi Digitali Aggiuntivi: sistemi di prenotazione online, cataloghi PDF scaricabili, calcolatori di preventivo e integrazione delle recensioni verificate.",
   },
 ];
 
