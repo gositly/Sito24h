@@ -104,7 +104,7 @@ const Assistenza = () => {
 
       for (const file of files) {
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const filePath = `${timestamp}_${safeName}`;
+        const filePath = `uploads/${timestamp}_${safeName}`;
         const { error: uploadError } = await supabase.storage
           .from("assistance-files")
           .upload(filePath, file);
