@@ -87,11 +87,11 @@ const Pricing = () => {
   };
 
   return (
-    <section id="pricing" className="relative py-20 md:py-28 bg-secondary overflow-hidden">
+    <section id="pricing" className="relative py-12 md:py-16 bg-secondary overflow-hidden">
       <div className="absolute inset-0 tech-glow pointer-events-none" />
       <div className="container mx-auto px-4 relative">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <Reveal from="left">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               {sectionContent.title}

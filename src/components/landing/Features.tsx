@@ -70,13 +70,13 @@ const Features = () => {
   };
 
   return (
-    <section id="cosa-include" className="relative py-20 md:py-28 bg-background overflow-hidden">
+    <section id="cosa-include" className="relative py-12 md:py-16 bg-background overflow-hidden">
       <div className="absolute inset-0 tech-grid opacity-40 pointer-events-none" />
       <div className="absolute inset-0 tech-glow pointer-events-none" />
 
       <div className="container mx-auto px-4 relative">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <Reveal from="up">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               {sectionContent.title}
@@ -128,7 +128,7 @@ const Features = () => {
         </div>
 
         {/* CTA */}
-        <Reveal from="up" delay={120} className="text-center mt-12 block">
+        <Reveal from="up" delay={120} className="text-center mt-8 block">
           <Button
             onClick={scrollToForm}
             size="lg"

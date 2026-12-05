@@ -44,13 +44,13 @@ const HowItWorks = () => {
   };
 
   return (
-    <section id="come-funziona" className="relative py-20 md:py-28 bg-background overflow-hidden">
+    <section id="come-funziona" className="relative py-12 md:py-16 bg-background overflow-hidden">
       <div className="absolute inset-0 tech-glow pointer-events-none" />
       <div className="absolute inset-0 tech-grid opacity-[0.35] pointer-events-none" />
 
       <div className="container mx-auto px-4 relative">
         {/* Section Header */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-10">
           <Reveal from="up">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-5">
               Il percorso
@@ -143,7 +143,7 @@ const HowItWorks = () => {
         </div>
 
         {/* CTA */}
-        <Reveal from="up" delay={200} className="text-center mt-12 block">
+        <Reveal from="up" delay={200} className="text-center mt-8 block">
           <Button
             onClick={scrollToForm}
             size="lg"

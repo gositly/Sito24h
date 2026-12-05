@@ -7,7 +7,7 @@ const SocialProof = () => {
   const satisfactionCount = useCountUp({ end: 97, duration: 1500, suffix: "%", prefix: "+" });
 
   return (
-    <section className="py-16 md:py-20 bg-navy">
+    <section className="py-10 md:py-14 bg-navy">
       <div className="container mx-auto px-4">
         <div className="grid sm:grid-cols-3 gap-8 md:gap-12 max-w-4xl mx-auto">
           {/* Metric 1 - Aziende gestite */}
