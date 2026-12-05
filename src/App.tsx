@@ -9,15 +9,19 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
 import PagamentoGrazie from "./pages/PagamentoGrazie";
 import Pagamenti from "./pages/Pagamenti";
+import { HelmetProvider } from "react-helmet-async";
+import RouteMetadata from "./components/RouteMetadata";
 
 const queryClient = new QueryClient();
 
 const App = () => (
+  <HelmetProvider>
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <RouteMetadata />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/grazie" element={<ThankYou />} />
@@ -30,6 +34,7 @@ const App = () => (
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
+  </HelmetProvider>
 );
 
 export default App;

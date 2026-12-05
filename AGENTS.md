@@ -1,0 +1,4 @@
+# Project architecture
+
+- Manage route-specific robots, canonical and og:url tags through RouteMetadata under HelmetProvider and BrowserRouter; keep the static head free of canonical tags to avoid duplicates and keep indexing decisions consistent across navigation.
+- Keep the existing sitemap as a static public file; update it in place rather than introducing a generator for static routes.

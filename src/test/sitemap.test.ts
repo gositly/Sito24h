@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { getRobotsDirective } from "../components/RouteMetadata";
 
 const sitemap = readFileSync(resolve(process.cwd(), "public/sitemap.xml"), "utf8");
 const robots = readFileSync(resolve(process.cwd(), "public/robots.txt"), "utf8");
@@ -12,19 +13,26 @@ describe("public indexing files", () => {
     expect(robots).toContain("Sitemap: https://sito24h.com/sitemap.xml");
   });
 
-  it("lists public content pages without internal confirmation or missing pages", () => {
+  it("lists only the homepage on sito24h.com", () => {
     const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
     expect(locations).toEqual([
       "https://sito24h.com/",
-      "https://sito24h.com/privacy-policy",
-      "https://sito24h.com/pagamenti",
     ]);
   });
 
-  it("preserves existing dates of unknown origin and omits a date for the added page", () => {
+  it("preserves the homepage date of unknown origin", () => {
     const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
     expect(entries[0]).toContain("<lastmod>2026-02-11</lastmod>");
-    expect(entries[1]).toContain("<lastmod>2026-02-11</lastmod>");
-    expect(entries[2]).not.toContain("<lastmod>");
   });
+
+  it("allows indexing and following links on the homepage", () => {
+    expect(getRobotsDirective("/")).toBe("index, follow");
+  });
+
+  it.each(["/privacy-policy", "/pagamenti", "/grazie", "/pagamento/grazie", "/not-found"])(
+    "prevents indexing and following links on %s",
+    (path) => {
+      expect(getRobotsDirective(path)).toBe("noindex, nofollow");
+    },
+  );
 });
