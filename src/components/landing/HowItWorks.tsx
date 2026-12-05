@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { FileText, Eye, Rocket, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, useReveal } from "@/hooks/useReveal";
@@ -148,7 +149,8 @@ const HowItWorks = () => {
             size="lg"
             className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg shadow-glow transition-all duration-300 hover:scale-105"
           >
-            Richiedi informazioni
+            Voglio il mio sito
+            <ArrowRight className="ml-1" />
           </Button>
         </Reveal>
       </div>

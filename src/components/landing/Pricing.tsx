@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Check, Star } from "lucide-react";
+import { ArrowRight, Check, Eye, Star } from "lucide-react";
 import { Reveal } from "@/hooks/useReveal";
 
 const plans = [
@@ -14,7 +14,7 @@ const plans = [
       { text: "Dominio incluso", link: null },
     ],
     recommended: false,
-    ctaText: "Richiedi informazioni",
+    ctaText: "Voglio il mio sito",
   },
   {
     name: "Sito Premium",
@@ -31,7 +31,7 @@ const plans = [
       { text: "Servizi digitali aggiuntivi", link: "#servizi-digitali" },
     ],
     recommended: true,
-    ctaText: "Richiedi informazioni",
+    ctaText: "Voglio il mio sito",
   },
   {
     name: "E-Commerce Express",
@@ -47,7 +47,7 @@ const plans = [
       { text: "Ottimizzato per acquisti da mobile", link: null },
     ],
     recommended: false,
-    ctaText: "Richiedi informazioni",
+    ctaText: "Voglio il mio sito",
   },
   {
     name: "Company Profile",
@@ -62,7 +62,7 @@ const plans = [
       { text: "Ottimizzazione per smartphone", link: null },
     ],
     recommended: false,
-    ctaText: "Richiedi informazioni",
+    ctaText: "Voglio il mio sito",
   },
 ];
 
@@ -150,6 +150,12 @@ const Pricing = () => {
                   </div>
                 </div>
 
+                {/* Garanzia */}
+                <div className="flex items-center justify-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-2 mb-6 text-sm font-medium text-foreground">
+                  <Eye className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
+                  Vedi il sito prima di pagare
+                </div>
+
                 {/* Features */}
                 <ul className="space-y-3 mb-8 flex-1">
                   {plan.features.map((feature, featureIndex) => (
@@ -182,6 +188,7 @@ const Pricing = () => {
                   }`}
                 >
                   {plan.ctaText}
+                  <ArrowRight className="ml-1" />
                 </Button>
               </div>
             </Reveal>

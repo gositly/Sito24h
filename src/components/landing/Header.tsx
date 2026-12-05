@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, UserRound, X } from "lucide-react";
+
+const AREA_CLIENTI_URL = "https://clienti.sito24h.com";
 import logo from "@/assets/logo-header.webp.asset.json";
 
 const Header = () => {
@@ -66,15 +68,22 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* CTA Button Desktop */}
-          <div className="hidden md:block">
+          {/* Area clienti + CTA Desktop */}
+          <div className="hidden md:flex items-center gap-3">
+            <Button asChild variant="outline" size="lg" className="hidden lg:inline-flex px-5 text-base font-semibold">
+              <a href={AREA_CLIENTI_URL} target="_blank" rel="noopener noreferrer">
+                <UserRound className="mr-1" aria-hidden="true" />
+                Area clienti
+              </a>
+            </Button>
             <Button
               onClick={() => scrollToSection("#contatti")}
               size="lg"
               variant="accessible"
               className="px-6 py-3 text-base font-semibold border-2 border-primary-foreground/20 shadow-glow transition-all duration-150 hover:scale-105"
             >
-              Richiedi informazioni
+              Voglio il mio sito
+              <ArrowRight className="ml-1" />
             </Button>
           </div>
 
@@ -86,7 +95,7 @@ const Header = () => {
               variant="accessible"
               className="text-xs font-semibold px-3 py-2"
             >
-              Richiedi info
+              Inizia ora
             </Button>
             <button
               className="p-2"
@@ -125,7 +134,14 @@ const Header = () => {
                 variant="accessible"
                 className="w-full mt-2 border-2 border-primary-foreground/20 font-semibold"
               >
-                Richiedi informazioni
+                Voglio il mio sito
+                <ArrowRight className="ml-1" />
+              </Button>
+              <Button asChild variant="outline" size="lg" className="w-full font-semibold">
+                <a href={AREA_CLIENTI_URL} target="_blank" rel="noopener noreferrer">
+                  <UserRound className="mr-1" aria-hidden="true" />
+                  Area clienti
+                </a>
               </Button>
             </div>
           </nav>
