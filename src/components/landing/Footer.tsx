@@ -1,6 +1,6 @@
-import { Instagram, Facebook, Mail } from "lucide-react";
+import { Instagram, Facebook, Mail, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
-import footerLogo from "@/assets/logo-footer.webp.asset.json";
+import footerLogo from "@/assets/logo-footer-trasparente.webp";
 import CookiePolicyDialog from "./CookiePolicyDialog";
 import mastercardLogo from "@/assets/mastercard.webp.asset.json";
 import visaLogo from "@/assets/visa.webp.asset.json";
@@ -11,126 +11,120 @@ import googlePayLogo from "@/assets/google-pay.webp.asset.json";
 // Configurazione testi modificabili
 const footerContent = {
   companyName: "Sito24h",
-  poweredBy: "Sito24h powered by MS HOLDING SRLS",
-  legalInfo: `© ${new Date().getFullYear()} MS HOLDING SRLS | All Right Reserved. C.F. e P.IVA 17947571000 Sede Legale: Via Giacomo Peroni 130, Roma Rm 00131`,
-  email: "info@sito24h.com",
   description: "Il tuo sito web pronto in 24 ore. Design professionale, veloce e garantito.",
-  copyright: `© ${new Date().getFullYear()} Sito24h. Tutti i diritti riservati.`,
+  email: "info@sito24h.com",
+  legalInfo: "MS HOLDING SRLS · C.F. e P.IVA 17947571000 · Via Giacomo Peroni 130, 00131 Roma",
   socialLinks: {
     instagram: "https://www.instagram.com/sito.24h?igsh=aGZxMms5YTdpeml2",
-    facebook: "https://www.facebook.com/share/1C2PP84JdT/?mibextid=wwXIfr"
-  }
+    facebook: "https://www.facebook.com/share/1C2PP84JdT/?mibextid=wwXIfr",
+  },
 };
+
+const paymentLogos = [
+  { src: visaLogo.url, alt: "Visa", width: 144 },
+  { src: mastercardLogo.url, alt: "Mastercard", width: 96 },
+  { src: amexLogo.url, alt: "American Express", width: 171 },
+  { src: applePayLogo.url, alt: "Apple Pay", width: 96 },
+  { src: googlePayLogo.url, alt: "Google Pay", width: 96 },
+];
+
+const socialClass =
+  "w-9 h-9 rounded-full border border-navy-foreground/15 flex items-center justify-center text-navy-foreground/80 hover:text-navy-foreground hover:border-primary hover:bg-primary transition-colors duration-200";
 
 const Footer = () => {
   return (
-    <footer id="footer" className="bg-navy py-12 md:py-16 overflow-hidden">
+    <footer id="footer" className="bg-navy py-8 md:py-10">
       <div className="container mx-auto px-4">
-        {/* Main Content */}
-        <div className="flex flex-col items-center text-center mb-10">
-          {/* Logo */}
-          <div className="mb-6 transition-transform duration-200 hover:scale-105">
-            <img 
-              alt={footerContent.companyName} 
-              className="h-20 md:h-24 w-auto object-contain" 
-              src={footerLogo.url}
-              width={221}
-              height={250}
+        {/* Riga 1: logo e descrizione, contatti e social */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-center md:text-left">
+          <div className="flex flex-col md:flex-row items-center gap-4">
+            <img
+              alt={footerContent.companyName}
+              src={footerLogo}
+              width={520}
+              height={181}
               loading="lazy"
-              decoding="async" 
+              decoding="async"
+              className="h-10 md:h-11 w-auto"
             />
+            <p className="text-navy-foreground/60 text-sm max-w-xs">{footerContent.description}</p>
           </div>
-          
-          {/* Company Name */}
-          <h3 className="text-2xl md:text-3xl font-bold text-navy-foreground mb-3">
-            {footerContent.companyName}
-          </h3>
-          
-          {/* Description */}
-          <p className="text-navy-foreground/70 text-sm max-w-md mb-6">
-            {footerContent.description}
-          </p>
 
-          {/* Email - Cliccabile */}
-          <a 
-            href={`mailto:${footerContent.email}`} 
-            className="flex items-center gap-2 text-navy-foreground hover:text-primary transition-colors duration-200 text-base font-medium mb-6"
-          >
-            <Mail className="w-5 h-5" />
-            {footerContent.email}
-          </a>
-
-          {/* Social Icons */}
-          <div className="flex gap-4 mb-8">
-            <a 
-              href={footerContent.socialLinks.instagram} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="w-12 h-12 rounded-full bg-navy-foreground/10 flex items-center justify-center hover:bg-primary transition-all duration-200 hover:scale-110 group" 
+          <div className="flex items-center justify-center gap-4">
+            <a
+              href={`mailto:${footerContent.email}`}
+              className="flex items-center gap-2 text-sm font-medium text-navy-foreground/80 hover:text-navy-foreground transition-colors duration-200"
+            >
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              {footerContent.email}
+            </a>
+            <a
+              href={footerContent.socialLinks.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={socialClass}
               aria-label="Instagram"
             >
-              <Instagram className="w-6 h-6 text-navy-foreground group-hover:text-primary-foreground" />
+              <Instagram className="w-4 h-4" />
             </a>
-            <a 
-              href={footerContent.socialLinks.facebook} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="w-12 h-12 rounded-full bg-navy-foreground/10 flex items-center justify-center hover:bg-primary transition-all duration-200 hover:scale-110 group" 
+            <a
+              href={footerContent.socialLinks.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={socialClass}
               aria-label="Facebook"
             >
-              <Facebook className="w-6 h-6 text-navy-foreground group-hover:text-primary-foreground" />
+              <Facebook className="w-4 h-4" />
             </a>
           </div>
-
-          {/* Pagamenti sicuri */}
-          <div className="mb-2">
-            <Link
-              to="/pagamenti"
-              className="text-navy-foreground font-semibold hover:text-primary transition-colors duration-200 text-sm"
-            >
-              Pagamenti sicuri
-            </Link>
-          </div>
         </div>
 
-        {/* Payment logos - full width white strip */}
-        <div className="bg-white -mx-4 px-4 py-4 mb-10 mt-3" style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', paddingLeft: 0, paddingRight: 0 }}>
-          <div className="flex items-center justify-center gap-6">
-            <img src={mastercardLogo.url} width={96} height={96} loading="lazy" decoding="async" alt="Mastercard" className="h-8 w-auto object-contain" />
-            <img src={visaLogo.url} width={144} height={96} loading="lazy" decoding="async" alt="Visa" className="h-8 w-auto object-contain" />
-            <img src={amexLogo.url} width={171} height={96} loading="lazy" decoding="async" alt="American Express" className="h-8 w-auto object-contain" />
-            <img src={applePayLogo.url} width={96} height={96} loading="lazy" decoding="async" alt="Apple Pay" className="h-8 w-auto object-contain" />
-            <img src={googlePayLogo.url} width={96} height={96} loading="lazy" decoding="async" alt="Google Pay" className="h-8 w-auto object-contain" />
-          </div>
-        </div>
-
-        <div className="flex flex-col items-center text-center">
-
-          {/* Powered By */}
-          <p className="text-navy-foreground/50 text-sm my-0 mb-[5px]">
-            {footerContent.poweredBy}
+        {/* Riga 2: dati legali, link e pagamenti */}
+        <div className="mt-6 pt-6 border-t border-navy-foreground/10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 text-center lg:text-left">
+          <p className="text-xs text-navy-foreground/50">
+            © {new Date().getFullYear()} {footerContent.legalInfo}
           </p>
-          <p className="text-navy-foreground/50 text-xs mt-2 my-[10px]">
-            © {new Date().getFullYear()} MS HOLDING SRLS | All Right Reserved.
-            <br />
-            C.F. e P.IVA 17947571000 Sede Legale: Via Giacomo Peroni 130, Roma Rm 00131
-          </p>
-        </div>
 
-        {/* Divider */}
-        <div className="border-t border-navy-foreground/10 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-navy-foreground/50">
-            <p>{footerContent.copyright}</p>
-            <div className="flex gap-6">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+            <div className="flex items-center gap-4 text-xs text-navy-foreground/60">
               <Link to="/privacy-policy" className="hover:text-navy-foreground transition-colors duration-200">
                 Privacy Policy
               </Link>
               <CookiePolicyDialog>
-                <button className="hover:text-navy-foreground transition-colors duration-200">
+                <button type="button" className="hover:text-navy-foreground transition-colors duration-200">
                   Cookie Policy
                 </button>
               </CookiePolicyDialog>
             </div>
+
+            <Link
+              to="/pagamenti"
+              className="group flex items-center gap-2"
+              aria-label="Pagamenti sicuri: Visa, Mastercard, American Express, Apple Pay, Google Pay"
+            >
+              <span className="flex items-center gap-1 text-xs text-navy-foreground/60 group-hover:text-navy-foreground transition-colors duration-200">
+                <Lock className="w-3 h-3" aria-hidden="true" />
+                Pagamenti sicuri
+              </span>
+              <span className="flex items-center gap-1.5">
+                {paymentLogos.map((logo) => (
+                  <span
+                    key={logo.alt}
+                    className="h-6 w-9 rounded bg-white flex items-center justify-center px-1 shadow-sm"
+                  >
+                    <img
+                      src={logo.src}
+                      alt=""
+                      width={logo.width}
+                      height={96}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-4 w-auto object-contain"
+                    />
+                  </span>
+                ))}
+              </span>
+            </Link>
           </div>
         </div>
       </div>
