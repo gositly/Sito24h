@@ -22,3 +22,5 @@
 - [x] Reserve image dimensions and defer desktop hero video; use only a poster on mobile.
 - [x] Fix the requested control contrast and add public llms.txt.
 - [x] Verify mobile/desktop rendering, media loading, asset limits and existing tests.
+
+- [x] Verify desktop navigation contrast and convert all six feature images to lighter WebP assets.

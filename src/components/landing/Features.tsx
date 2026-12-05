@@ -8,12 +8,12 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/hooks/useReveal";
-import bgDominio from "@/assets/feature-dominio.jpg";
-import bgDesign from "@/assets/feature-design.jpg";
-import bgMobile from "@/assets/feature-mobile.jpg";
-import bgSupporto from "@/assets/feature-supporto.jpg";
-import bgSeo from "@/assets/feature-seo.jpg";
-import bgVelocita from "@/assets/feature-velocita.jpg";
+import bgDominio from "@/assets/feature-dominio.webp.asset.json";
+import bgDesign from "@/assets/feature-design.webp.asset.json";
+import bgMobile from "@/assets/feature-mobile.webp.asset.json";
+import bgSupporto from "@/assets/feature-supporto.webp.asset.json";
+import bgSeo from "@/assets/feature-seo.webp.asset.json";
+import bgVelocita from "@/assets/feature-velocita.webp.asset.json";
 
 const features = [
   {
@@ -95,10 +95,11 @@ const Features = () => {
               <div className="group relative h-full min-h-[280px] md:min-h-[320px] rounded-2xl overflow-hidden shadow-lg border border-border flex flex-col justify-end text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-glow">
                 {/* Background image */}
                 <img
-                  src={feature.image}
+                  src={feature.image.url}
                   alt=""
                   aria-hidden="true"
                   loading="lazy"
+                  decoding="async"
                   width={768}
                   height={512}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
