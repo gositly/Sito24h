@@ -87,13 +87,13 @@ const ReviewCard = ({ review }: { review: typeof reviews[0] }) => (
 
 const Reviews = () => {
   return (
-    <section id="recensioni" className="py-10 md:py-14 bg-muted/30">
+    <section id="recensioni" className="py-12 md:py-16 bg-navy">
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-4">
             Dicono di noi
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-navy-foreground/70 max-w-2xl mx-auto">
             Cosa dicono i nostri clienti: le recensioni verificate su Google
           </p>
         </div>
@@ -136,7 +136,7 @@ const Reviews = () => {
             href="https://www.google.com/maps/place/Sito24h/@41.9365311,12.6300739,17z/data=!4m16!1m9!3m8!1s0x132f7b4eb9707931:0xe7becfd9799f25d!2sSito24h!8m2!3d41.9365271!4d12.6326488!9m1!1b1!16s%2Fg%2F11z2c3pzwr!3m5!1s0x132f7b4eb9707931:0xe7becfd9799f25d!8m2!3d41.9365271!4d12.6326488!16s%2Fg%2F11z2c3pzwr?entry=ttu&g_ep=EgoyMDI2MDMxOC4xIKXMDSoASAFQAw%3D%3D"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accessible-link font-semibold hover:underline transition-colors inline-flex items-center gap-2"
+            className="text-sky-300 font-semibold hover:underline transition-colors inline-flex items-center gap-2"
           >
             Leggi tutte le recensioni su Google →
           </a>
