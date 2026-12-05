@@ -97,7 +97,7 @@ const Comparison = () => {
         </div>
 
         {/* Garanzia: marchio, senza riquadro */}
-        <div className="max-w-3xl mx-auto mt-10 flex flex-col md:flex-row items-center gap-5 md:gap-6 text-center md:text-left animate-fade-in-up">
+        <div className="max-w-3xl mx-auto mt-10 flex flex-col items-center gap-4 text-center animate-fade-in-up">
           <div className="relative w-20 h-20 flex-shrink-0 rounded-full border-2 border-primary/70 flex items-center justify-center">
             <span className="absolute inset-1.5 rounded-full border border-dashed border-primary/50" aria-hidden="true" />
             <ShieldCheck className="w-9 h-9 text-primary" aria-hidden="true" />
@@ -105,7 +105,7 @@ const Comparison = () => {
           <div>
             <h3 className="text-xl md:text-2xl font-bold text-navy-foreground mb-1">{guaranteeContent.title}</h3>
             <p className="text-navy-foreground/70 mb-3">{guaranteeContent.subtitle}</p>
-            <ul className="flex flex-col sm:flex-row gap-x-6 gap-y-2 items-center md:items-start">
+            <ul className="flex flex-col sm:flex-row justify-center gap-x-6 gap-y-2 items-center">
               {guaranteeContent.points.map((point) => (
                 <li key={point} className="flex items-center gap-2 text-sm text-navy-foreground/90">
                   <Check className="w-4 h-4 text-success flex-shrink-0" aria-hidden="true" />
