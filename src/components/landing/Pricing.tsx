@@ -183,7 +183,7 @@ const Pricing = () => {
                   size="lg"
                   className={`w-full mt-auto transition-all duration-300 hover:scale-105 hover:shadow-lg ${
                     plan.recommended
-                      ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-glow"
+                      ? "bg-accessible hover:bg-accessible-hover text-accessible-foreground font-semibold shadow-glow"
                       : "bg-secondary-foreground hover:bg-secondary-foreground/90 text-secondary"
                   }`}
                 >

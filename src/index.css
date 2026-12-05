@@ -2,6 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Titoli: DM Sans ospitato sul sito (nessuna richiesta a servizi esterni) */
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-700.woff") format("woff");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-600.woff") format("woff");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: "DM Sans", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
 /* Sito24h Design System - Modern SaaS Landing Page
    Palette: Navy Blue / Electric Blue / Clean Whites
    All colors MUST be HSL.

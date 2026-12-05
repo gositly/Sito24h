@@ -334,7 +334,7 @@ const ContactForm = () => {
                 type="submit"
                 size="lg"
                 disabled={isSubmitting}
-                className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6 shadow-glow transition-all hover:scale-[1.02]"
+                className="flex-1 bg-accessible hover:bg-accessible-hover text-accessible-foreground font-semibold text-lg py-6 shadow-glow transition-all hover:scale-[1.02]"
               >
                 {isSubmitting ? (
                   <>
