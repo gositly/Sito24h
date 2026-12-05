@@ -19,10 +19,10 @@ const competitorCons = [
 
 const Comparison = () => {
   return (
-    <section className="py-20 md:py-28 bg-secondary">
+    <section className="py-12 md:py-16 bg-secondary">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up">
             {comparisonContent.title}
           </h2>

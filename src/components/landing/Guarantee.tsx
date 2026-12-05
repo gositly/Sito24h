@@ -14,7 +14,7 @@ const guaranteePointCentered = "Revisioni gratuite incluse nel preventivo";
 
 const Guarantee = () => {
   return (
-    <section className="py-20 md:py-28" style={{ background: "var(--gradient-guarantee)" }}>
+    <section className="py-12 md:py-16" style={{ background: "var(--gradient-guarantee)" }}>
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
           {/* Icon */}

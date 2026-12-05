@@ -8,10 +8,10 @@ const aboutContent = {
 
 const AboutUs = () => {
   return (
-    <section id="chi-siamo" className="py-20 md:py-28 bg-background">
+    <section id="chi-siamo" className="py-12 md:py-16 bg-background">
       <div className="container mx-auto px-4">
         {/* Logo e titolo */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <div className="flex justify-center mb-6 animate-fade-in-up">
             <img 
               alt="Sito24h Logo" 

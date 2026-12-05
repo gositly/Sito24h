@@ -22,7 +22,7 @@ const Projects = () => {
     <>
       <section id="progetti" className="py-3 md:py-6 bg-white scroll-mt-24">
         <div className="container mx-auto px-4">
-          <div className="text-center mt-10 mb-3">
+          <div className="text-center mt-8 mb-3">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
               Alcuni dei nostri progetti
             </h2>
@@ -31,7 +31,7 @@ const Projects = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto mt-8 mb-10">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto mt-6 mb-8">
             {projects.map((project, index) => (
               <button
                 key={project.src}
