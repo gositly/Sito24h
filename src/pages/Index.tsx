@@ -14,11 +14,27 @@ import ContactForm from "@/components/landing/ContactForm";
 import FAQ from "@/components/landing/FAQ";
 import Footer from "@/components/landing/Footer";
 import CookieBanner from "@/components/landing/CookieBanner";
-import ExitIntentPopup from "@/components/landing/ExitIntentPopup";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { useScrollAnimations } from "@/hooks/useReveal";
 
 const Index = () => {
   useScrollAnimations();
+  const { hash } = useLocation();
+
+  // Arrivando da un'altra pagina con /#sezione (menu, "Inizia ora"), scorre fino alla sezione.
+  useEffect(() => {
+    if (!hash) return;
+    let tries = 0;
+    let frame = 0;
+    const go = () => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+      else if (tries++ < 20) frame = requestAnimationFrame(go);
+    };
+    frame = requestAnimationFrame(go);
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -41,7 +57,6 @@ const Index = () => {
       </main>
       <Footer />
       <CookieBanner />
-      <ExitIntentPopup />
     </div>
   );
 };
