@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,9 @@ const formContent = {
   submitButtonLoading: "Invio in corso...",
   disclaimer: "* Campi obbligatori. I tuoi dati saranno trattati secondo la nostra privacy policy.",
 };
+
+/** I lead del modulo entrano direttamente nel CRM (prima passavano da Make). */
+const CRM_LEAD_URL = "https://crm.sito24h.com/api/public/site-lead";
 
 const phoneRegex = /^(\+39[\s.-]?)?[\d]{9,10}$/;
 const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
@@ -36,6 +39,8 @@ const ContactForm = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // campo nascosto anti-bot: le persone non lo vedono e lo lasciano vuoto
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [errors, setErrors] = useState<FormErrors>({});
   const [formData, setFormData] = useState<FormData>({
     nome_completo: "",
@@ -103,6 +108,24 @@ const ContactForm = () => {
     setIsSubmitting(true);
 
     try {
+      // 1. CRM: è la destinazione principale; se non riceve il lead, l'utente vede l'errore e può riprovare
+      const crmResponse = await fetch(CRM_LEAD_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome_completo: formData.nome_completo,
+          azienda: formData.nome_societa,
+          telefono: formData.telefono,
+          email: formData.email,
+          website: honeypotRef.current?.value ?? "",
+        }),
+      });
+
+      if (!crmResponse.ok) {
+        throw new Error("Invio della richiesta non completato");
+      }
+
+      // 2. Copia di sicurezza nel database del sito (se non riesce, il lead è comunque già nel CRM)
       const nameParts = formData.nome_completo.trim().split(" ");
       const nome = nameParts[0] || "";
       const cognome = nameParts.slice(1).join(" ") || "";
@@ -120,22 +143,7 @@ const ContactForm = () => {
         descrizione_business: "",
       }]);
 
-      if (error) throw error;
-
-      const webhookResponse = await fetch("https://hook.eu1.make.com/8vfvsx73q94v3r5pn6jxlhfn5pqamwic", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nomeECognome: formData.nome_completo,
-          azienda: formData.nome_societa,
-          numeroDiTelefono: formData.telefono,
-          email: formData.email,
-        })
-      });
-
-      if (!webhookResponse.ok) {
-        throw new Error("Invio della richiesta non completato");
-      }
+      if (error) console.error("Copia di sicurezza del lead non salvata:", error.message);
 
       navigate("/grazie", { state: { submissionConfirmed: true } });
     } catch (error) {
@@ -167,6 +175,12 @@ const ContactForm = () => {
             onSubmit={handleSubmit}
             className="bg-card rounded-2xl p-8 md:p-10 shadow-xl border-2 border-primary/20 animate-fade-in-up animation-delay-200"
           >
+            {/* Campo anti-spam invisibile: non va compilato */}
+            <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+              <label htmlFor="website">Lascia vuoto questo campo</label>
+              <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" ref={honeypotRef} defaultValue="" />
+            </div>
+
             <div className="space-y-6">
               {/* Nome e Cognome */}
               <div className="space-y-2">
