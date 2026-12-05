@@ -24,6 +24,7 @@ const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 interface FormData {
   nome_completo: string;
   nome_societa: string;
+  ha_sito: "" | "si" | "no";
   telefono: string;
   email: string;
 }
@@ -31,6 +32,7 @@ interface FormData {
 interface FormErrors {
   nome_completo?: string;
   nome_societa?: string;
+  ha_sito?: string;
   telefono?: string;
   email?: string;
 }
@@ -46,6 +48,7 @@ const ContactForm = () => {
   const [formData, setFormData] = useState<FormData>({
     nome_completo: "",
     nome_societa: "",
+    ha_sito: "",
     telefono: "",
     email: "",
   });
@@ -63,6 +66,7 @@ const ContactForm = () => {
     if (which === 1) {
       if (!formData.nome_completo.trim()) newErrors.nome_completo = "Campo obbligatorio";
       if (!formData.nome_societa.trim()) newErrors.nome_societa = "Campo obbligatorio";
+      if (!formData.ha_sito) newErrors.ha_sito = "Scegli una risposta";
     } else {
       if (!formData.telefono.trim()) {
         newErrors.telefono = "Campo obbligatorio";
@@ -124,6 +128,7 @@ const ContactForm = () => {
           azienda: formData.nome_societa,
           telefono: formData.telefono,
           email: formData.email,
+          ha_sito: formData.ha_sito,
           website: honeypotRef.current?.value ?? "",
         }),
       });
@@ -236,6 +241,42 @@ const ContactForm = () => {
                   <p className="text-sm text-destructive">{errors.nome_societa}</p>
                 )}
               </div>
+              {/* Hai già un sito web? */}
+              <fieldset className="space-y-2">
+                <legend className="text-sm font-medium leading-none mb-2">Hai già un sito web? *</legend>
+                <div className="grid grid-cols-2 gap-3" role="radiogroup">
+                  {([
+                    { value: "si", label: "Sì" },
+                    { value: "no", label: "No" },
+                  ] as const).map((option) => {
+                    const selected = formData.ha_sito === option.value;
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => {
+                          setFormData((prev) => ({ ...prev, ha_sito: option.value }));
+                          if (errors.ha_sito) setErrors((prev) => ({ ...prev, ha_sito: undefined }));
+                        }}
+                        className={`h-12 rounded-md border-2 text-base font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                          selected
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : errors.ha_sito
+                              ? "border-destructive bg-background text-foreground hover:border-primary/60"
+                              : "border-input bg-background text-foreground hover:border-primary/60"
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                {errors.ha_sito && (
+                  <p className="text-sm text-destructive">{errors.ha_sito}</p>
+                )}
+              </fieldset>
             </div>
             ) : (
             <div className="space-y-6">
