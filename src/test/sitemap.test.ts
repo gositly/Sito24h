@@ -1,9 +1,9 @@
-// @vitest-environment node
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const sitemap = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
-const robots = readFileSync(new URL("../../public/robots.txt", import.meta.url), "utf8");
+const sitemap = readFileSync(resolve(process.cwd(), "public/sitemap.xml"), "utf8");
+const robots = readFileSync(resolve(process.cwd(), "public/robots.txt"), "utf8");
 
 describe("public indexing files", () => {
   it("allows all bots and declares the sitemap on sito24h.com", () => {
