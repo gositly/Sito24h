@@ -1,8 +1,14 @@
-import { Check, X } from "lucide-react";
+import { Check, ShieldCheck, X } from "lucide-react";
 
 const comparisonContent = {
   title: "Perché scegliere noi",
   subtitle: "Confronta la nostra offerta con le agenzie tradizionali",
+};
+
+const guaranteeContent = {
+  title: "Zero rischi, nessun costo anticipato",
+  subtitle: "Prima vedi il sito, se ti piace lo compri, altrimenti non paghi nulla",
+  points: ["Nessun vincolo", "Pagamento solo in caso di soddisfazione", "Revisioni gratuite incluse nel preventivo"],
 };
 
 const ourPros = [
@@ -85,6 +91,32 @@ const Comparison = () => {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+
+        {/* Garanzia: zero rischi */}
+        <div
+          className="max-w-4xl mx-auto mt-8 rounded-2xl border border-primary/30 p-6 md:p-8 shadow-md animate-fade-in-up"
+          style={{ background: "var(--gradient-guarantee)" }}
+        >
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-5 text-center md:text-left">
+            <div className="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+              <ShieldCheck className="w-7 h-7 text-primary" />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-xl md:text-2xl font-bold text-foreground mb-1">{guaranteeContent.title}</h3>
+              <p className="text-muted-foreground mb-4">{guaranteeContent.subtitle}</p>
+              <ul className="flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 items-center md:items-start">
+                {guaranteeContent.points.map((point) => (
+                  <li key={point} className="flex items-center gap-2 text-sm text-foreground">
+                    <span className="w-5 h-5 rounded-full bg-success flex items-center justify-center flex-shrink-0">
+                      <Check className="w-3.5 h-3.5 text-success-foreground" />
+                    </span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

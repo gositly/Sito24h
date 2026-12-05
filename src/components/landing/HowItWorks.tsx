@@ -44,25 +44,24 @@ const HowItWorks = () => {
   };
 
   return (
-    <section id="come-funziona" className="relative py-12 md:py-16 bg-background overflow-hidden">
-      <div className="absolute inset-0 tech-glow pointer-events-none" />
-      <div className="absolute inset-0 tech-grid opacity-[0.35] pointer-events-none" />
+    <section id="come-funziona" className="relative py-12 md:py-16 bg-navy overflow-hidden">
+      <div className="absolute inset-0 tech-grid opacity-[0.25] pointer-events-none" />
 
       <div className="container mx-auto px-4 relative">
         {/* Section Header */}
         <div className="text-center mb-10">
           <Reveal from="up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-5">
               Il percorso
             </span>
           </Reveal>
           <Reveal from="up">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-4">
               Come funziona
             </h2>
           </Reveal>
           <Reveal from="up" delay={100}>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-lg text-navy-foreground/70 max-w-2xl mx-auto">
               Un processo semplice e veloce per ottenere il tuo sito web
             </p>
           </Reveal>
@@ -71,7 +70,7 @@ const HowItWorks = () => {
         {/* Funnel */}
         <div ref={gridRef} className="relative max-w-4xl mx-auto space-y-5 md:space-y-6">
           {/* Vertical flow rail */}
-          <div className="absolute left-8 md:left-12 top-8 bottom-8 w-px bg-border overflow-hidden">
+          <div className="absolute left-8 md:left-12 top-8 bottom-8 w-px bg-navy-foreground/15 overflow-hidden">
             <span
               className={`block w-full h-full bg-gradient-to-b from-primary/20 via-primary to-primary/20 origin-top transition-transform duration-[1400ms] ease-out ${
                 visible ? "scale-y-100" : "scale-y-0"
@@ -85,7 +84,7 @@ const HowItWorks = () => {
                 className="group relative mx-auto"
                 style={{ width: funnelWidths[index] }}
               >
-                <div className="relative flex items-center gap-5 md:gap-8 rounded-2xl card-premium border border-border bg-card/80 backdrop-blur-sm px-5 md:px-8 py-6 md:py-7 shadow-lg overflow-hidden transition-all duration-500 group-hover:border-primary/50 group-hover:shadow-glow group-hover:-translate-y-1">
+                <div className="relative flex items-center gap-5 md:gap-8 rounded-2xl card-premium border border-border bg-card px-5 md:px-8 py-6 md:py-7 shadow-lg overflow-hidden transition-all duration-500 group-hover:border-primary/50 group-hover:shadow-glow group-hover:-translate-y-1">
                   {/* stage gradient intensity grows down the funnel */}
                   <span
                     className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-transparent transition-opacity duration-500"
