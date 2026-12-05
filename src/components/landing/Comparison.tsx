@@ -12,7 +12,7 @@ const ourPros = [
 ];
 
 const competitorCons = [
-  { label: "Tempi lunghi", description: "Oltre 40 giorni di attesa" },
+  { label: "Tempi lunghi", description: "Oltre 20 giorni di attesa" },
   { label: "Costi elevati", description: "Oltre 1000€ di investimento iniziale" },
   { label: "Poca trasparenza", description: "Ogni modifica è un costo extra" },
 ];

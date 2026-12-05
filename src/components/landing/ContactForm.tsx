@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 
 const formContent = {
   title: "Inizia ora",
@@ -39,6 +39,7 @@ const ContactForm = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [step, setStep] = useState<1 | 2>(1);
   // campo nascosto anti-bot: le persone non lo vedono e lo lasciano vuoto
   const honeypotRef = useRef<HTMLInputElement>(null);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -57,46 +58,52 @@ const ContactForm = () => {
     }
   };
 
-  const validateForm = (): boolean => {
+  const stepErrors = (which: 1 | 2): FormErrors => {
     const newErrors: FormErrors = {};
-
-    if (!formData.nome_completo.trim()) {
-      newErrors.nome_completo = "Campo obbligatorio";
+    if (which === 1) {
+      if (!formData.nome_completo.trim()) newErrors.nome_completo = "Campo obbligatorio";
+      if (!formData.nome_societa.trim()) newErrors.nome_societa = "Campo obbligatorio";
+    } else {
+      if (!formData.telefono.trim()) {
+        newErrors.telefono = "Campo obbligatorio";
+      } else if (!phoneRegex.test(formData.telefono.replace(/[\s.-]/g, ''))) {
+        newErrors.telefono = "Inserisci un numero valido (9-10 cifre, +39 opzionale)";
+      }
+      if (!formData.email.trim()) {
+        newErrors.email = "Campo obbligatorio";
+      } else if (!emailRegex.test(formData.email)) {
+        newErrors.email = "Inserisci un indirizzo email valido";
+      }
     }
+    return newErrors;
+  };
 
-    if (!formData.nome_societa.trim()) {
-      newErrors.nome_societa = "Campo obbligatorio";
-    }
-
-    if (!formData.telefono.trim()) {
-      newErrors.telefono = "Campo obbligatorio";
-    } else if (!phoneRegex.test(formData.telefono.replace(/[\s.-]/g, ''))) {
-      newErrors.telefono = "Inserisci un numero valido (9-10 cifre, +39 opzionale)";
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = "Campo obbligatorio";
-    } else if (!emailRegex.test(formData.email)) {
-      newErrors.email = "Inserisci un indirizzo email valido";
-    }
-
+  const validateStep = (which: 1 | 2): boolean => {
+    const newErrors = stepErrors(which);
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const isFormValid = () => {
-    return (
-      formData.nome_completo.trim() !== "" &&
-      formData.nome_societa.trim() !== "" &&
-      formData.telefono.trim() !== "" &&
-      formData.email.trim() !== ""
-    );
+  const goBack = () => {
+    setErrors({});
+    setStep(1);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateForm()) {
+    // Passo 1: nome e azienda, poi si passa ai contatti
+    if (step === 1) {
+      if (validateStep(1)) setStep(2);
+      return;
+    }
+
+    if (!validateStep(1)) {
+      setStep(1);
+      return;
+    }
+
+    if (!validateStep(2)) {
       toast({
         title: "Errore di validazione",
         description: "Correggi i campi evidenziati in rosso.",
@@ -181,13 +188,29 @@ const ContactForm = () => {
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" ref={honeypotRef} defaultValue="" />
             </div>
 
+            {/* Avanzamento */}
+            <div className="mb-8">
+              <div className="flex items-center justify-between text-sm font-medium mb-2">
+                <span className="text-foreground">{step === 1 ? "Chi sei" : "Come ti contattiamo"}</span>
+                <span className="text-muted-foreground">Passo {step} di 2</span>
+              </div>
+              <div className="h-2 rounded-full bg-muted overflow-hidden" aria-hidden="true">
+                <div
+                  className="h-full rounded-full bg-primary transition-all duration-300"
+                  style={{ width: step === 1 ? "50%" : "100%" }}
+                />
+              </div>
+            </div>
+
+            {step === 1 ? (
             <div className="space-y-6">
-              {/* Nome e Cognome */}
               <div className="space-y-2">
                 <Label htmlFor="nome_completo">Nome e Cognome *</Label>
                 <Input
                   id="nome_completo"
                   name="nome_completo"
+                  type="text"
+                  autoComplete="name"
                   value={formData.nome_completo}
                   onChange={handleChange}
                   placeholder="Mario Rossi"
@@ -197,13 +220,13 @@ const ContactForm = () => {
                   <p className="text-sm text-destructive">{errors.nome_completo}</p>
                 )}
               </div>
-
-              {/* Azienda */}
               <div className="space-y-2">
                 <Label htmlFor="nome_societa">Azienda *</Label>
                 <Input
                   id="nome_societa"
                   name="nome_societa"
+                  type="text"
+                  autoComplete="organization"
                   value={formData.nome_societa}
                   onChange={handleChange}
                   placeholder="Nome della tua azienda"
@@ -213,14 +236,16 @@ const ContactForm = () => {
                   <p className="text-sm text-destructive">{errors.nome_societa}</p>
                 )}
               </div>
-
-              {/* Telefono */}
+            </div>
+            ) : (
+            <div className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="telefono">Numero di Telefono *</Label>
                 <Input
                   id="telefono"
                   name="telefono"
                   type="tel"
+                  autoComplete="tel"
                   value={formData.telefono}
                   onChange={handleChange}
                   placeholder="+39 123 456 7890"
@@ -230,14 +255,13 @@ const ContactForm = () => {
                   <p className="text-sm text-destructive">{errors.telefono}</p>
                 )}
               </div>
-
-              {/* Email */}
               <div className="space-y-2">
                 <Label htmlFor="email">Email *</Label>
                 <Input
                   id="email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="email@esempio.it"
@@ -248,19 +272,38 @@ const ContactForm = () => {
                 )}
               </div>
             </div>
+            )}
 
-            {/* Submit Button */}
-            <div className="mt-8">
+            {/* Pulsanti */}
+            <div className="mt-8 flex gap-3">
+              {step === 2 && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="lg"
+                  onClick={goBack}
+                  disabled={isSubmitting}
+                  className="py-6"
+                  aria-label="Torna al passo 1"
+                >
+                  <ArrowLeft />
+                </Button>
+              )}
               <Button
                 type="submit"
                 size="lg"
-                disabled={isSubmitting || !isFormValid()}
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6 shadow-glow transition-all hover:scale-105"
+                disabled={isSubmitting}
+                className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6 shadow-glow transition-all hover:scale-[1.02]"
               >
                 {isSubmitting ? (
                   <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                     {formContent.submitButtonLoading}
+                  </>
+                ) : step === 1 ? (
+                  <>
+                    Avanti
+                    <ArrowRight className="ml-1" />
                   </>
                 ) : (
                   formContent.submitButton
