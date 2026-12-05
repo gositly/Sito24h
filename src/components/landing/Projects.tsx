@@ -6,14 +6,27 @@ import project2 from "@/assets/project-2.webp.asset.json";
 import project3 from "@/assets/project-3.webp.asset.json";
 import project4 from "@/assets/project-4.webp.asset.json";
 import project5 from "@/assets/project-5.webp.asset.json";
+import anteprimaSfam from "@/assets/anteprima-sfam.webp";
+import anteprimaValeria from "@/assets/anteprima-valeria-anfuso.webp";
+import anteprimaComeACasa from "@/assets/anteprima-come-a-casa.webp";
 
-const projects = [
+// Siti in evidenza, mostrati in una cornice da browser
+const featured = [
+  { src: anteprimaSfam, alt: "Sito di SFAM, ambulatorio polispecialistico", name: "SFAM", sector: "Sanità" },
+  { src: anteprimaValeria, alt: "Sito di Valeria Anfuso, ritratti realistici", name: "Valeria Anfuso", sector: "Arte e ritratti" },
+  { src: anteprimaComeACasa, alt: "Sito di Come a Casa, bakery e bistrot", name: "Come a Casa", sector: "Ristorazione" },
+];
+
+const others = [
   { src: project1.url, alt: "Progetto cliente 1" },
   { src: project2.url, alt: "Progetto cliente 2" },
   { src: project3.url, alt: "Progetto cliente 3" },
   { src: project4.url, alt: "Progetto cliente 4" },
   { src: project5.url, alt: "Progetto cliente 5" },
 ];
+
+// tutte le immagini, nell'ordine in cui si sfogliano ingrandite
+const projects = [...featured.map(({ src, alt }) => ({ src, alt })), ...others];
 
 const Projects = () => {
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -31,13 +44,52 @@ const Projects = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 max-w-7xl mx-auto mt-6 mb-8">
-            {projects.map((project, index) => (
+          {/* Siti in evidenza */}
+          <div className="grid md:grid-cols-3 gap-6 max-w-7xl mx-auto mt-6">
+            {featured.map((site, index) => (
+              <button
+                key={site.name}
+                type="button"
+                onClick={() => setLightbox(index)}
+                aria-label={`Ingrandisci ${site.alt}`}
+                className="group text-left rounded-xl border border-border bg-card shadow-lg overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {/* Barra del browser */}
+                <div className="flex items-center gap-1.5 px-3 py-2 bg-muted border-b border-border" aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-green-400" />
+                  <span className="ml-2 flex-1 truncate rounded bg-background px-2 py-0.5 text-[11px] text-muted-foreground">
+                    {site.name}
+                  </span>
+                </div>
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img
+                    src={site.src}
+                    alt={site.alt}
+                    width={1400}
+                    height={735}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex items-center justify-between px-4 py-3">
+                  <span className="font-semibold text-foreground">{site.name}</span>
+                  <span className="text-xs font-medium rounded-full bg-primary/10 text-primary px-2.5 py-1">{site.sector}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Altri lavori */}
+          <div className="grid grid-cols-3 md:grid-cols-5 gap-3 md:gap-4 max-w-5xl mx-auto mt-8 mb-8">
+            {others.map((project, index) => (
               <button
                 key={project.src}
                 type="button"
                 className="group overflow-hidden rounded-lg border border-border shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                onClick={() => setLightbox(index)}
+                onClick={() => setLightbox(featured.length + index)}
                 aria-label={`Ingrandisci ${project.alt}`}
               >
                 <img
