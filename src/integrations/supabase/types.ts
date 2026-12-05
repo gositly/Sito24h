@@ -14,34 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      assistance_requests: {
-        Row: {
-          created_at: string
-          description: string
-          email: string
-          file_urls: string[]
-          id: string
-          site_url: string
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          description: string
-          email?: string
-          file_urls?: string[]
-          id?: string
-          site_url: string
-        }
-        Update: {
-          created_at?: string
-          description?: string
-          email?: string
-          file_urls?: string[]
-          id?: string
-          site_url?: string
-        }
-        Relationships: []
-      }
       leads: {
         Row: {
           cognome: string

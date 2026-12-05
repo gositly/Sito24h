@@ -1,13 +1,15 @@
--- Sicurezza: chiude gli accessi anonimi rimasti dal vecchio modulo di assistenza (non più usato dal sito).
--- Nessun dato viene cancellato: file e richieste restano consultabili dal pannello Supabase.
+-- Rimozione del vecchio modulo di assistenza (sostituito dall'area clienti del CRM).
+-- Decisione del titolare (5/12/2026): i vecchi ticket e i file caricati non servono più.
 
--- 1. Bucket dei file: non più pubblico, niente upload né letture/elenco anonimi
+-- 1. Vecchi ticket: tabella eliminata con tutto il contenuto
+DROP TABLE IF EXISTS public.assistance_requests;
+
+-- 2. Bucket dei file: subito privato e senza accessi anonimi.
+--    I file si eliminano dal pannello Storage (Supabase non permette di cancellarli via SQL),
+--    poi il bucket vuoto si può eliminare.
 UPDATE storage.buckets SET public = false WHERE id = 'assistance-files';
 DROP POLICY IF EXISTS "Allow anonymous uploads" ON storage.objects;
 DROP POLICY IF EXISTS "Allow public reads on assistance files" ON storage.objects;
-
--- 2. Richieste di assistenza: niente più inserimenti anonimi (la tabella e i dati restano)
-DROP POLICY IF EXISTS "Allow anonymous inserts" ON public.assistance_requests;
 
 -- 3. Lead del sito: limite di lunghezza dei campi (NOT VALID = le righe già presenti non vengono controllate)
 ALTER TABLE public.leads
