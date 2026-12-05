@@ -38,4 +38,8 @@ describe("organization structured data", () => {
       ]),
     );
   });
+
+  it("includes the official Google Business Profile supplied by the user", () => {
+    expect(organization?.sameAs).toContain("https://share.google/T0rtTTXpe89OEPDXf");
+  });
 });
