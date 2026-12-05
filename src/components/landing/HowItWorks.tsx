@@ -36,7 +36,7 @@ const HowItWorks = () => {
   const { ref: gridRef, visible } = useReveal<HTMLDivElement>(0.2);
 
   const scrollToForm = () => {
-    const element = document.querySelector("#form");
+    const element = document.querySelector("#contatti");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }

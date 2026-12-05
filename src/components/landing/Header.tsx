@@ -11,11 +11,10 @@ const Header = () => {
   const isHomePage = location.pathname === "/";
 
   const navLinks = [
-    { label: "Chi siamo", href: "#chi-siamo" },
     { label: "Come funziona", href: "#come-funziona" },
-    { label: "Dicono di noi", href: "#recensioni" },
-    { label: "Piani", href: "#pricing" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Cosa include", href: "#cosa-include" },
+    { label: "Domande frequenti", href: "#faq" },
+    { label: "Inizia ora", href: "#contatti" },
   ];
 
   const scrollToSection = (href: string) => {
@@ -51,20 +50,24 @@ const Header = () => {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <button
+              <a
                 key={link.href}
-                onClick={() => scrollToSection(link.href)}
+                href={isHomePage ? link.href : `/${link.href}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  scrollToSection(link.href);
+                }}
                 className="text-muted-foreground hover:text-foreground transition-colors duration-150 text-sm font-medium"
               >
                 {link.label}
-              </button>
+              </a>
             ))}
           </nav>
 
           {/* CTA Button Desktop */}
           <div className="hidden md:block">
             <Button
-              onClick={() => scrollToSection("#form")}
+              onClick={() => scrollToSection("#contatti")}
               size="lg"
               className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 text-base font-semibold border-2 border-primary-foreground/20 shadow-glow transition-all duration-150 hover:scale-105"
             >
@@ -75,7 +78,7 @@ const Header = () => {
           {/* Mobile: CTA + Menu Button */}
           <div className="md:hidden flex items-center gap-2">
             <Button
-              onClick={() => scrollToSection("#form")}
+              onClick={() => scrollToSection("#contatti")}
               size="sm"
               className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold px-3 py-2"
             >
@@ -100,16 +103,20 @@ const Header = () => {
           <nav className="md:hidden py-4 border-t border-border animate-fade-in">
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
-                <button
+                <a
                   key={link.href}
-                  onClick={() => scrollToSection(link.href)}
+                  href={isHomePage ? link.href : `/${link.href}`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    scrollToSection(link.href);
+                  }}
                   className="text-muted-foreground hover:text-foreground transition-colors duration-150 text-sm font-medium text-left py-2"
                 >
                   {link.label}
-                </button>
+                </a>
               ))}
               <Button
-                onClick={() => scrollToSection("#form")}
+                onClick={() => scrollToSection("#contatti")}
                 size="lg"
                 className="bg-primary hover:bg-primary/90 text-primary-foreground w-full mt-2 border-2 border-primary-foreground/20 font-semibold"
               >

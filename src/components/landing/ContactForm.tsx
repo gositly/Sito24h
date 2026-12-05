@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
 const formContent = {
-  title: "Richiedi informazioni",
+  title: "Inizia ora",
   subtitle: "Compila il form e un nostro consulente ti contatterà per approfondire la tua richiesta",
   submitButton: "Invia Richiesta",
   submitButtonLoading: "Invio in corso...",
@@ -151,7 +151,7 @@ const ContactForm = () => {
   };
 
   return (
-    <section id="form" className="py-20 md:py-28 bg-background">
+    <section id="contatti" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up">

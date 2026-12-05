@@ -103,7 +103,7 @@ const ServiceCard = ({ service, delay }: { service: Service; delay: number }) =>
 
 const DigitalServices = () => {
   const scrollToForm = () => {
-    const element = document.querySelector("#form");
+    const element = document.querySelector("#contatti");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }

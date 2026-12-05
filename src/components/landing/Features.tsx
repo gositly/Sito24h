@@ -56,20 +56,20 @@ const features = [
 ];
 
 const sectionContent = {
-  title: "I vantaggi di Sito24h",
+  title: "Cosa include",
   subtitle: "Tutto quello che ti serve per un sito web professionale",
 };
 
 const Features = () => {
   const scrollToForm = () => {
-    const element = document.querySelector("#form");
+    const element = document.querySelector("#contatti");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <section id="vantaggi" className="relative py-20 md:py-28 bg-background overflow-hidden">
+    <section id="cosa-include" className="relative py-20 md:py-28 bg-background overflow-hidden">
       <div className="absolute inset-0 tech-grid opacity-40 pointer-events-none" />
       <div className="absolute inset-0 tech-glow pointer-events-none" />
 

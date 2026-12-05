@@ -35,7 +35,7 @@ const ExitIntentPopup = () => {
 
   const scrollToForm = () => {
     setShowPopup(false);
-    const element = document.querySelector("#form");
+    const element = document.querySelector("#contatti");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }

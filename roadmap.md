@@ -12,3 +12,6 @@
 - [x] Add unique titles, descriptions and Open Graph text to every route.
 - [x] Remove skipped heading levels on payment and confirmation pages without visual changes.
 - [x] Test all fixes in the preview and record the resolved SEO findings.
+- [x] Align the four navigation links with matching section IDs and H2 titles.
+- [x] Preserve every CTA after renaming the contact section anchor.
+- [x] Add WebSite JSON-LD and verify the sitelink structure in the preview.
