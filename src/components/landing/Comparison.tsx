@@ -15,12 +15,14 @@ const ourPros = [
   { label: "Velocità", description: "Sito in 24 ore" },
   { label: "Costo", description: "A partire da soli 399€" },
   { label: "Paghi solo se ti piace", description: "Zero rischi per te" },
+  { label: "Il sito è tuo", description: "Pagamento unico, nessun abbonamento" },
 ];
 
 const competitorCons = [
   { label: "Tempi lunghi", description: "Oltre 20 giorni di attesa" },
   { label: "Costi elevati", description: "Oltre 1000€ di investimento iniziale" },
   { label: "Poca trasparenza", description: "Ogni modifica è un costo extra" },
+  { label: "Canoni ricorrenti", description: "Abbonamenti mensili o annuali da pagare" },
 ];
 
 const Comparison = () => {

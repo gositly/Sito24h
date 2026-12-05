@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { FileText, Eye, Rocket, ChevronDown } from "lucide-react";
+import { FileText, Phone, Sparkles, Video, ChevronDown, Rocket, Pencil, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, useReveal } from "@/hooks/useReveal";
 
@@ -10,28 +10,43 @@ const steps = [
     tag: "Step 1",
     time: "Oggi",
     title: "Compila il form",
-    description: "Verrai contattato da un nostro consulente in breve tempo",
+    description: "Ci lasci pochi dati sulla tua attività: bastano due minuti",
   },
   {
     number: "2",
-    icon: Eye,
+    icon: Phone,
     tag: "Step 2",
-    time: "Entro 24h",
-    title: "Testa il tuo sito",
-    description: "Entro 24 ore riceverai il link del tuo sito per testarlo con noi",
+    time: "Subito dopo",
+    title: "Ti chiamiamo",
+    description: "Un nostro consulente ti chiama per conoscere la tua attività e capire di cosa hai bisogno",
   },
   {
     number: "3",
-    icon: Rocket,
+    icon: Sparkles,
     tag: "Step 3",
-    time: "Subito dopo",
-    title: "Sito online",
-    description: "Se approvi il progetto, il tuo nuovo sito è immediatamente online",
+    time: "Entro 24h",
+    title: "Creiamo il tuo sito",
+    description: "Grazie all'intelligenza artificiale sviluppiamo il tuo sito in sole 24 ore",
+  },
+  {
+    number: "4",
+    icon: Video,
+    tag: "Step 4",
+    time: "15-20 minuti",
+    title: "Lo guardiamo insieme in videocall",
+    description: "Ti mostriamo il link di prova del tuo sito e facciamo subito le modifiche insieme: aggiungiamo, togliamo, miglioriamo",
   },
 ];
 
+// I tre scenari dopo la videocall
+const scenarios = [
+  { icon: Rocket, title: "Ti piace?", description: "Paghi e in 15 minuti il tuo sito è online" },
+  { icon: Pencil, title: "Vuoi cambiare qualcosa?", description: "Lo modifichiamo insieme durante la videocall" },
+  { icon: ShieldCheck, title: "Non ti convince?", description: "Nessun costo e nessun vincolo" },
+];
+
 // Funnel taper: each stage slightly narrower than the previous one
-const funnelWidths = ["100%", "92%", "84%"];
+const funnelWidths = ["100%", "94%", "88%", "82%"];
 
 const HowItWorks = () => {
   const { ref: gridRef, visible } = useReveal<HTMLDivElement>(0.2);
@@ -139,6 +154,26 @@ const HowItWorks = () => {
               </div>
             </Reveal>
           ))}
+        </div>
+
+        {/* Tre scenari */}
+        <div className="max-w-4xl mx-auto mt-10">
+          <h3 className="text-center text-xl md:text-2xl font-bold text-navy-foreground mb-5">
+            Dopo la videocall, decidi tu
+          </h3>
+          <div className="grid sm:grid-cols-3 gap-4">
+            {scenarios.map((scenario, index) => (
+              <Reveal key={scenario.title} from="up" delay={index * 120} className="block h-full">
+                <div className="h-full rounded-2xl bg-card border border-border p-5 text-center shadow-lg">
+                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3">
+                    <scenario.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <p className="font-bold text-foreground mb-1">{scenario.title}</p>
+                  <p className="text-sm text-muted-foreground">{scenario.description}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
 
         {/* CTA */}

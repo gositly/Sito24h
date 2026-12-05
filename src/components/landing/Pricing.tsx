@@ -6,7 +6,7 @@ const plans = [
   {
     name: "Sito Web",
     price: "399",
-    priceSuffix: "una tantum",
+    priceSuffix: "una tantum, nessun abbonamento",
     description: "Ideale per presentare la tua attività",
     features: [
       { text: "Design personalizzato", link: null },
@@ -20,7 +20,7 @@ const plans = [
     name: "Sito Premium",
     price: "499",
     originalPrice: "599",
-    priceSuffix: "una tantum",
+    priceSuffix: "una tantum, nessun abbonamento",
     description: "Sito completo, Restyling Logo e Servizi aggiuntivi",
     features: [
       { text: "Design premium personalizzato", link: null },
@@ -36,7 +36,7 @@ const plans = [
   {
     name: "E-Commerce Express",
     price: "799",
-    priceSuffix: null,
+    priceSuffix: "una tantum, nessun abbonamento",
     description: "Soluzione rapida per vendere i tuoi prodotti e servizi online",
     features: [
       { text: "Sviluppo rapido in 5 giorni", link: null },
@@ -52,7 +52,7 @@ const plans = [
   {
     name: "Company Profile",
     price: "49",
-    priceSuffix: "una tantum",
+    priceSuffix: "una tantum, nessun abbonamento",
     description: "La soluzione entry-level per essere subito online",
     features: [
       { text: "Profilo aziendale professionale", link: null },
@@ -194,6 +194,12 @@ const Pricing = () => {
             </Reveal>
           ))}
         </div>
+
+        {/* Pagamento unico */}
+        <p className="text-center text-navy-foreground/80 mt-8 max-w-2xl mx-auto">
+          <span className="font-semibold text-navy-foreground">Pagamento unico:</span> nessun canone, nessun
+          abbonamento, nessun costo mensile o annuale. Il sito è tuo e non ci devi più nulla.
+        </p>
       </div>
     </section>
   );
