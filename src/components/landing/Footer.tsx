@@ -93,15 +93,26 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Payment logos - full width white strip */}
-        <div className="bg-white -mx-4 px-4 py-4 mb-10 mt-3" style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', paddingLeft: 0, paddingRight: 0 }}>
-          <div className="flex items-center justify-center gap-6">
-            <img src={mastercardLogo.url} width={96} height={96} loading="lazy" decoding="async" alt="Mastercard" className="h-8 w-auto object-contain" />
-            <img src={visaLogo.url} width={144} height={96} loading="lazy" decoding="async" alt="Visa" className="h-8 w-auto object-contain" />
-            <img src={amexLogo.url} width={171} height={96} loading="lazy" decoding="async" alt="American Express" className="h-8 w-auto object-contain" />
-            <img src={applePayLogo.url} width={96} height={96} loading="lazy" decoding="async" alt="Apple Pay" className="h-8 w-auto object-contain" />
-            <img src={googlePayLogo.url} width={96} height={96} loading="lazy" decoding="async" alt="Google Pay" className="h-8 w-auto object-contain" />
-          </div>
+        {/* Loghi dei pagamenti: monocromatici, in palette con il blu */}
+        <div className="flex flex-wrap items-center justify-center gap-5 md:gap-7 mb-8 mt-2">
+          {[
+            { src: visaLogo.url, width: 144, alt: "Visa" },
+            { src: mastercardLogo.url, width: 96, alt: "Mastercard" },
+            { src: amexLogo.url, width: 171, alt: "American Express" },
+            { src: applePayLogo.url, width: 96, alt: "Apple Pay" },
+            { src: googlePayLogo.url, width: 96, alt: "Google Pay" },
+          ].map((logo) => (
+            <img
+              key={logo.alt}
+              src={logo.src}
+              width={logo.width}
+              height={96}
+              loading="lazy"
+              decoding="async"
+              alt={logo.alt}
+              className="h-5 md:h-6 w-auto object-contain brightness-0 invert opacity-60 hover:opacity-90 transition-opacity duration-200"
+            />
+          ))}
         </div>
 
         {/* Divider */}
