@@ -144,9 +144,9 @@ const sections: { title: string; content: ReactNode }[] = [
     title: "10. Cookie",
     content: (
       <p>
-        Il sito utilizza solo cookie e strumenti tecnici necessari al suo funzionamento, ad esempio per ricordare
-        la scelta fatta sul banner dei cookie. Non vengono usati cookie di profilazione o di marketing. Maggiori
-        dettagli sono disponibili nella Cookie Policy, accessibile dal banner.
+        Il sito non utilizza cookie di profilazione, di marketing o di statistica e non installa cookie di terze
+        parti: usa solo strumenti tecnici necessari al suo funzionamento. Maggiori dettagli sono disponibili nella
+        Cookie Policy, raggiungibile dal link in fondo a ogni pagina.
       </p>
     ),
   },

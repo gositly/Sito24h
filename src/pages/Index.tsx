@@ -13,7 +13,6 @@ import Pricing from "@/components/landing/Pricing";
 import ContactForm from "@/components/landing/ContactForm";
 import FAQ from "@/components/landing/FAQ";
 import Footer from "@/components/landing/Footer";
-import CookieBanner from "@/components/landing/CookieBanner";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useScrollAnimations } from "@/hooks/useReveal";
@@ -56,7 +55,6 @@ const Index = () => {
         <FAQ />
       </main>
       <Footer />
-      <CookieBanner />
     </div>
   );
 };
