@@ -105,16 +105,16 @@ const Reviews = () => {
           </p>
 
           {/* Valutazione Google in evidenza */}
-          <div className="mt-6 inline-flex items-center gap-4 rounded-2xl bg-card px-6 py-4 shadow-lg">
+          <div className="mt-5 inline-flex items-center gap-3 rounded-xl bg-card px-4 py-2.5 shadow-md">
             <GoogleLogo />
-            <span className="text-4xl font-bold text-foreground leading-none">{GOOGLE_RATING}</span>
+            <span className="text-2xl font-bold text-foreground leading-none">{GOOGLE_RATING}</span>
             <div className="text-left">
               <div className="flex gap-0.5" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  <Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 <span className="sr-only">Valutazione {GOOGLE_RATING} </span>su 5 su Google
               </p>
             </div>
