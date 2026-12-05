@@ -42,10 +42,10 @@ const Header = () => {
           >
             <img 
               alt="Sito24h" 
-              className="h-8 md:h-10 w-auto object-contain"
+              className="h-7 md:h-9 w-auto object-contain"
               src={logo}
-              width={330}
-              height={71}
+              width={989}
+              height={211}
             />
           </Link>
 

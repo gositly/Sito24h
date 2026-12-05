@@ -9,6 +9,7 @@ import {
   Calendar,
   Users,
   Star,
+  KeyRound,
 } from "lucide-react";
 import { Reveal } from "@/hooks/useReveal";
 import bgPdf from "@/assets/service-pdf.jpg";
@@ -20,7 +21,16 @@ import bgPrenotazione from "@/assets/service-prenotazione.jpg";
 import bgLavora from "@/assets/service-lavora.jpg";
 import bgRecensioni from "@/assets/service-recensioni.jpg";
 
-const services = [
+type Service = {
+  icon: typeof Star;
+  title: string;
+  description: string;
+  image?: string;
+  /** Servizio non compreso nei prezzi del listino */
+  excluded?: boolean;
+};
+
+const services: Service[] = [
   {
     icon: FileDown,
     title: "Download PDF",
@@ -71,23 +81,37 @@ const services = [
     description: "Integrazione con Trustpilot, Google o Facebook",
     image: bgRecensioni,
   },
+  {
+    icon: KeyRound,
+    title: "Area riservata",
+    description: "Area clienti o area riservata con accesso personale",
+    excluded: true,
+  },
 ];
 
-type Service = (typeof services)[number];
 
 const ServiceCard = ({ service, delay }: { service: Service; delay: number }) => (
   <Reveal from="up" delay={delay} className="h-full">
     <div className="group relative h-full min-h-[300px] md:min-h-[340px] rounded-2xl overflow-hidden shadow-lg border border-border flex flex-col justify-end text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-glow">
-      <img
-        src={service.image}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        width={768}
-        height={512}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-      />
+      {service.image ? (
+        <img
+          src={service.image}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          width={768}
+          height={512}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
+      ) : (
+        <div className="absolute inset-0 tech-grid opacity-40" aria-hidden="true" />
+      )}
       <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/85 to-navy/45" />
+      {service.excluded && (
+        <span className="absolute top-3 right-3 z-10 rounded-full bg-pink-500 px-2.5 py-1 text-[11px] font-semibold text-white shadow-md">
+          Escluso dal listino
+        </span>
+      )}
 
       <div className="relative p-6 md:p-8">
         <div className="w-16 h-16 rounded-xl bg-primary/20 backdrop-blur-sm border border-primary/40 flex items-center justify-center mb-5 mx-auto transition-all duration-300 group-hover:scale-110 group-hover:shadow-glow">
