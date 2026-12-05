@@ -24,10 +24,10 @@ const Projects = () => {
         <div className="container mx-auto px-4">
           <div className="text-center mt-8 mb-3">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Alcuni dei nostri progetti
+              Progetti
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Guarda alcuni dei siti web realizzati per i nostri clienti
+              Alcuni dei nostri progetti: i siti web realizzati per i nostri clienti
             </p>
           </div>
 

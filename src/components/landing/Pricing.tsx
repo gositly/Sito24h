@@ -67,8 +67,8 @@ const plans = [
 ];
 
 const sectionContent = {
-  title: "Scegli il piano più adatto alle esigenze della tua azienda",
-  subtitle: "Prezzi trasparenti, nessun costo nascosto",
+  title: "Piani",
+  subtitle: "Scegli il piano più adatto alle esigenze della tua azienda. Prezzi trasparenti, nessun costo nascosto.",
 };
 
 const Pricing = () => {

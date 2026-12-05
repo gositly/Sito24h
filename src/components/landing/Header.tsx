@@ -12,9 +12,9 @@ const Header = () => {
 
   const navLinks = [
     { label: "Come funziona", href: "#come-funziona" },
-    { label: "Cosa include", href: "#cosa-include" },
-    { label: "Domande frequenti", href: "#faq" },
-    { label: "Inizia ora", href: "#contatti" },
+    { label: "Progetti", href: "#progetti" },
+    { label: "Dicono di noi", href: "#recensioni" },
+    { label: "Piani", href: "#pricing" },
   ];
 
   const scrollToSection = (href: string) => {
