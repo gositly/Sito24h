@@ -104,24 +104,24 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="flex flex-col items-center text-center">
-
-          {/* Powered By */}
-          <p className="text-navy-foreground/50 text-sm my-0 mb-[5px]">
-            {footerContent.poweredBy}
-          </p>
-          <p className="text-navy-foreground/50 text-xs mt-2 my-[10px]">
-            © {new Date().getFullYear()} MS HOLDING SRLS | All Right Reserved.
-            <br />
-            C.F. e P.IVA 17947571000 Sede Legale: Via Giacomo Peroni 130, Roma Rm 00131
-          </p>
-        </div>
-
         {/* Divider */}
         <div className="border-t border-navy-foreground/10 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-navy-foreground/50">
-            <p>{footerContent.copyright}</p>
-            <div className="flex gap-6">
+          <div className="flex flex-col lg:grid lg:grid-cols-[1fr_auto_1fr] items-center gap-4 text-sm text-navy-foreground/50">
+            <p className="lg:justify-self-start">{footerContent.copyright}</p>
+
+            {/* Dati societari al centro */}
+            <div className="text-center">
+              <p className="text-sm my-0 mb-[5px]">
+                {footerContent.poweredBy}
+              </p>
+              <p className="text-xs">
+                © {new Date().getFullYear()} MS HOLDING SRLS | All Right Reserved.
+                <br />
+                C.F. e P.IVA 17947571000 Sede Legale: Via Giacomo Peroni 130, Roma Rm 00131
+              </p>
+            </div>
+
+            <div className="flex gap-6 lg:justify-self-end">
               <Link to="/privacy-policy" className="hover:text-navy-foreground transition-colors duration-200">
                 Privacy Policy
               </Link>
