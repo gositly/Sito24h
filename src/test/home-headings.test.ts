@@ -6,7 +6,6 @@ const homepageComponents = [
   "Hero",
   "HowItWorks",
   "Features",
-  "Guarantee",
   "Comparison",
   "Projects",
   "Reviews",
