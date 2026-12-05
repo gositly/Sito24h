@@ -27,7 +27,7 @@ const Footer = () => {
     <footer id="footer" className="bg-navy py-12 md:py-16 overflow-hidden">
       <div className="container mx-auto px-4">
         {/* Main Content */}
-        <div className="flex flex-col items-center text-center mb-10">
+        <div className="flex flex-col items-center text-center mb-3">
           {/* Logo */}
           <div className="mb-6 transition-transform duration-200 hover:scale-105">
             <img 
@@ -83,7 +83,7 @@ const Footer = () => {
           </div>
 
           {/* Pagamenti sicuri */}
-          <div className="mb-2">
+          <div>
             <Link
               to="/pagamenti"
               className="text-navy-foreground font-semibold hover:text-primary transition-colors duration-200 text-sm"
@@ -94,7 +94,7 @@ const Footer = () => {
         </div>
 
         {/* Loghi dei pagamenti: monocromatici, in palette con il blu */}
-        <div className="flex flex-wrap items-center justify-center gap-5 md:gap-7 mb-8 mt-2">
+        <div className="flex flex-wrap items-center justify-center gap-5 md:gap-7 mb-6">
           {[
             { src: visaLogo.url, width: 144, alt: "Visa" },
             { src: mastercardLogo.url, width: 96, alt: "Mastercard" },
@@ -116,7 +116,7 @@ const Footer = () => {
         </div>
 
         {/* Divider */}
-        <div className="border-t border-navy-foreground/10 pt-8">
+        <div className="border-t border-navy-foreground/10 pt-6">
           <div className="flex flex-col items-center text-center gap-3 text-sm text-navy-foreground/50">
             {/* Dati societari */}
             <div>
