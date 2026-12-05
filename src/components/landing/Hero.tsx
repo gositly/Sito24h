@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import heroImage from "@/assets/hero-image.webp.asset.json";
 import { useDeferredHeroVideo } from "@/hooks/useDeferredHeroVideo";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
@@ -6,6 +7,7 @@ const heroContent = {
   headlineBold: "Sito web professionale",
   headlineLine2: "in 24 ore a soli 399€",
   subheadline: "Ricevi il link del tuo sito web in sole 24 ore, se ti piace lo acquisti, altrimenti non paghi nulla.",
+  pills: ["Online in 24 ore", "Modifiche illimitate", "Prezzo fisso", "Paghi solo se ti piace"],
 };
 
 const Hero = () => {
@@ -59,6 +61,17 @@ const Hero = () => {
           <p className="text-lg md:text-xl text-navy-foreground/90 animate-fade-in-up-dynamic animation-delay-200 drop-shadow-md max-w-2xl mx-auto">
             {heroContent.subheadline}
           </p>
+          <ul className="mt-8 flex flex-wrap justify-center gap-2 md:gap-3 animate-fade-in-up-dynamic animation-delay-300">
+            {heroContent.pills.map((pill) => (
+              <li
+                key={pill}
+                className="flex items-center gap-1.5 rounded-full border border-navy-foreground/25 bg-navy-foreground/10 px-3 py-1.5 text-sm font-medium text-navy-foreground"
+              >
+                <Check className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                {pill}
+              </li>
+            ))}
+          </ul>
           <p className="sr-only">
             Sito24h è una piattaforma che crea siti web professionali pronti in 24 ore. Offriamo siti veloci, moderni e ottimizzati per convertire, con un modello prova prima di pagare.
           </p>

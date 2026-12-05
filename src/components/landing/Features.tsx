@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import {
   Globe,
   PenTool,
@@ -133,7 +134,8 @@ const Features = () => {
             size="lg"
             className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg shadow-glow transition-all duration-300 hover:scale-105"
           >
-            Richiedi informazioni
+            Voglio il mio sito
+            <ArrowRight className="ml-1" />
           </Button>
         </Reveal>
       </div>
