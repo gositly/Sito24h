@@ -106,11 +106,9 @@ const Footer = () => {
 
         {/* Divider */}
         <div className="border-t border-navy-foreground/10 pt-8">
-          <div className="flex flex-col lg:grid lg:grid-cols-[1fr_auto_1fr] items-center gap-4 text-sm text-navy-foreground/50">
-            <p className="lg:justify-self-start">{footerContent.copyright}</p>
-
-            {/* Dati societari al centro */}
-            <div className="text-center">
+          <div className="flex flex-col items-center text-center gap-3 text-sm text-navy-foreground/50">
+            {/* Dati societari */}
+            <div>
               <p className="text-sm my-0 mb-[5px]">
                 {footerContent.poweredBy}
               </p>
@@ -121,7 +119,9 @@ const Footer = () => {
               </p>
             </div>
 
-            <div className="flex gap-6 lg:justify-self-end">
+            <p>{footerContent.copyright}</p>
+
+            <div className="flex gap-6">
               <Link to="/privacy-policy" className="hover:text-navy-foreground transition-colors duration-200">
                 Privacy Policy
               </Link>
