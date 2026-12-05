@@ -1,6 +1,5 @@
 import Header from "@/components/landing/Header";
 import Hero from "@/components/landing/Hero";
-import SocialProof from "@/components/landing/SocialProof";
 import HowItWorks from "@/components/landing/HowItWorks";
 import Features from "@/components/landing/Features";
 import Guarantee from "@/components/landing/Guarantee";
@@ -40,7 +39,6 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
-        <SocialProof />
         <HowItWorks />
         <Features />
         <Guarantee />

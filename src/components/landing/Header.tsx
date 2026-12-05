@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Menu, X } from "lucide-react";
-import logo from "@/assets/logo-header.webp.asset.json";
+import logo from "@/assets/logo-header-scritta.webp";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -42,10 +42,10 @@ const Header = () => {
           >
             <img 
               alt="Sito24h" 
-              className="h-14 md:h-16 w-auto object-contain" 
-              src={logo.url}
-              width={250}
-              height={127} 
+              className="h-8 md:h-10 w-auto object-contain"
+              src={logo}
+              width={330}
+              height={71}
             />
           </Link>
 
