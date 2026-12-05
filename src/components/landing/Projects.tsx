@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 
 import sfam from "@/assets/progetto-sfam.webp";
 import valeriaAnfuso from "@/assets/progetto-valeria-anfuso.webp";
@@ -7,22 +7,24 @@ import comeACasa from "@/assets/progetto-come-a-casa.webp";
 import studioRondinelli from "@/assets/progetto-studio-rondinelli.webp";
 import agrSocCoop from "@/assets/progetto-agr-soc-coop.webp";
 import buildingTechnologies from "@/assets/progetto-building-technologies.webp";
-import loredanaPagliani from "@/assets/progetto-loredana-pagliani.webp";
+import loredanaPaglioni from "@/assets/progetto-loredana-pagliani.webp";
 import homeRestaurant from "@/assets/progetto-home-restaurant.webp";
 
 // Tutti i progetti nello stesso mockup (portatile), con nome e settore
-const projects = [
+type Project = { src: string; name: string; sector: string; url?: string };
+
+const projects: Project[] = [
   { src: sfam, name: "SFAM", sector: "Sanità" },
-  { src: studioRondinelli, name: "Studio Legale Rondinelli", sector: "Studio legale" },
+  { src: studioRondinelli, name: "Studio Legale Rondinelli", sector: "Studio legale", url: "https://studiolegalerondinelli.com/" },
   { src: comeACasa, name: "Come a Casa", sector: "Ristorazione" },
   { src: buildingTechnologies, name: "Building & Technologies", sector: "Edilizia" },
-  { src: valeriaAnfuso, name: "Valeria Anfuso", sector: "Arte e ritratti" },
+  { src: valeriaAnfuso, name: "Valeria Anfuso", sector: "Arte e ritratti", url: "https://valeriaanfusoart.it/" },
   { src: agrSocCoop, name: "AGR Soc. Coop.", sector: "Serramenti" },
   { src: homeRestaurant, name: "Home Restaurant", sector: "Ristorazione" },
-  { src: loredanaPagliani, name: "Loredana Pagliani", sector: "Arte" },
+  { src: loredanaPaglioni, name: "Loredana Paglioni", sector: "Arte", url: "https://loredanapaglioni.com/" },
 ];
 
-const altOf = (p: (typeof projects)[number]) => `Sito web di ${p.name} (${p.sector})`;
+const altOf = (p: Project) => `Sito web di ${p.name} (${p.sector})`;
 
 const Projects = () => {
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -42,29 +44,44 @@ const Projects = () => {
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-7xl mx-auto">
             {projects.map((project, index) => (
-              <button
+              <div
                 key={project.name}
-                type="button"
-                onClick={() => setLightbox(index)}
-                aria-label={`Ingrandisci ${altOf(project)}`}
-                className="group text-left rounded-2xl bg-secondary p-3 md:p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group rounded-2xl bg-secondary p-3 md:p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <img
-                  src={project.src}
-                  alt={altOf(project)}
-                  width={1000}
-                  height={595}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]"
-                />
+                <button
+                  type="button"
+                  onClick={() => setLightbox(index)}
+                  aria-label={`Ingrandisci ${altOf(project)}`}
+                  className="block w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <img
+                    src={project.src}
+                    alt={altOf(project)}
+                    width={1000}
+                    height={595}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </button>
                 <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                   <span className="text-sm md:text-base font-semibold text-foreground">{project.name}</span>
                   <span className="self-start sm:self-auto text-[11px] md:text-xs font-medium rounded-full bg-primary/10 text-primary px-2.5 py-1">
                     {project.sector}
                   </span>
                 </div>
-              </button>
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1 text-xs md:text-sm font-medium text-accessible-link hover:underline"
+                  >
+                    Visita il sito
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             ))}
           </div>
         </div>
@@ -104,6 +121,17 @@ const Projects = () => {
             <figcaption className="mt-3 text-center text-white">
               <span className="font-semibold">{projects[lightbox].name}</span>
               <span className="text-white/70"> · {projects[lightbox].sector}</span>
+              {projects[lightbox].url && (
+                <a
+                  href={projects[lightbox].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-3 inline-flex items-center gap-1 text-sky-300 hover:underline"
+                >
+                  Visita il sito
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
             </figcaption>
           </figure>
           <button
