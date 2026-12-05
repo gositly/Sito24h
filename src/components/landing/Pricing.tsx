@@ -87,18 +87,18 @@ const Pricing = () => {
   };
 
   return (
-    <section id="pricing" className="relative py-12 md:py-16 bg-secondary overflow-hidden">
-      <div className="absolute inset-0 tech-glow pointer-events-none" />
+    <section id="pricing" className="relative py-12 md:py-16 bg-navy overflow-hidden">
+      <div className="absolute inset-0 tech-grid opacity-[0.25] pointer-events-none" />
       <div className="container mx-auto px-4 relative">
         {/* Section Header */}
         <div className="text-center mb-10">
           <Reveal from="left">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-4">
               {sectionContent.title}
             </h2>
           </Reveal>
           <Reveal from="left" delay={120}>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-lg text-navy-foreground/70 max-w-2xl mx-auto">
               {sectionContent.subtitle}
             </p>
           </Reveal>

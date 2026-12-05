@@ -111,7 +111,7 @@ const DigitalServices = () => {
   };
 
   return (
-    <section id="servizi-digitali" className="relative py-12 md:py-16 bg-secondary overflow-hidden">
+    <section id="servizi-digitali" className="relative py-12 md:py-16 bg-background overflow-hidden">
       <div className="absolute inset-0 tech-glow pointer-events-none" />
       <div className="container mx-auto px-4 relative">
         {/* Section Header */}
