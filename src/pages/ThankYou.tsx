@@ -41,6 +41,7 @@ const ThankYou = () => {
             </p>
 
             {/* Info Box */}
+            <h2 className="sr-only">Prossimi passi</h2>
             <div className="bg-accent rounded-2xl p-6 md:p-8 mb-8 animate-fade-in-up animation-delay-300">
               <div className="flex items-start gap-4 text-left">
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">

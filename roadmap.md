@@ -9,3 +9,6 @@
 - [x] Verify the homepage heading hierarchy without skipped levels.
 - [x] Show /grazie only after a successful contact-form submission.
 - [x] Optimize and verify homepage Open Graph metadata and share image.
+- [x] Add unique titles, descriptions and Open Graph text to every route.
+- [x] Remove skipped heading levels on payment and confirmation pages without visual changes.
+- [x] Test all fixes in the preview and record the resolved SEO findings.
