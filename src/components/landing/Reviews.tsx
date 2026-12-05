@@ -8,7 +8,14 @@ import {
 } from "@/components/ui/carousel";
 import AutoScroll from "embla-carousel-auto-scroll";
 
+const GOOGLE_RATING = "4,9";
+
 const reviews = [
+  {
+    name: "Giovanni Russo",
+    rating: 5,
+    text: "Persone serie e concrete oltre che di grande professionalità. Abbiamo realizzato il sito in meno di 24 e continueremo la nostra collaborazione, li consiglio vivamente",
+  },
   {
     name: "Lara Loi",
     rating: 5,
@@ -96,6 +103,22 @@ const Reviews = () => {
           <p className="text-navy-foreground/70 max-w-2xl mx-auto">
             Cosa dicono i nostri clienti: le recensioni verificate su Google
           </p>
+
+          {/* Valutazione Google in evidenza */}
+          <div className="mt-6 inline-flex items-center gap-4 rounded-2xl bg-card px-6 py-4 shadow-lg">
+            <GoogleLogo />
+            <span className="text-4xl font-bold text-foreground leading-none">{GOOGLE_RATING}</span>
+            <div className="text-left">
+              <div className="flex gap-0.5" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                ))}
+              </div>
+              <p className="text-sm text-muted-foreground mt-1">
+                <span className="sr-only">Valutazione {GOOGLE_RATING} </span>su 5 su Google
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="max-w-5xl mx-auto px-12">
