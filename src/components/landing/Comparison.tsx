@@ -8,7 +8,7 @@ const comparisonContent = {
 const guaranteeContent = {
   title: "Zero rischi, nessun costo anticipato",
   subtitle: "Prima vedi il sito, se ti piace lo compri, altrimenti non paghi nulla",
-  points: ["Nessun vincolo", "Pagamento solo in caso di soddisfazione", "Revisioni gratuite incluse nel preventivo"],
+  points: ["Nessun vincolo", "Pagamento solo in caso di soddisfazione"],
 };
 
 const ourPros = [
@@ -96,29 +96,23 @@ const Comparison = () => {
           </div>
         </div>
 
-        {/* Garanzia: zero rischi */}
-        <div
-          className="max-w-4xl mx-auto mt-8 rounded-2xl border border-primary/30 p-6 md:p-8 shadow-md animate-fade-in-up"
-          style={{ background: "var(--gradient-guarantee)" }}
-        >
-          <div className="flex flex-col md:flex-row items-center md:items-start gap-5 text-center md:text-left">
-            <div className="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-              <ShieldCheck className="w-7 h-7 text-primary" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-xl md:text-2xl font-bold text-foreground mb-1">{guaranteeContent.title}</h3>
-              <p className="text-muted-foreground mb-4">{guaranteeContent.subtitle}</p>
-              <ul className="flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 items-center md:items-start">
-                {guaranteeContent.points.map((point) => (
-                  <li key={point} className="flex items-center gap-2 text-sm text-foreground">
-                    <span className="w-5 h-5 rounded-full bg-success flex items-center justify-center flex-shrink-0">
-                      <Check className="w-3.5 h-3.5 text-success-foreground" />
-                    </span>
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        {/* Garanzia: marchio, senza riquadro */}
+        <div className="max-w-3xl mx-auto mt-10 flex flex-col md:flex-row items-center gap-5 md:gap-6 text-center md:text-left animate-fade-in-up">
+          <div className="relative w-20 h-20 flex-shrink-0 rounded-full border-2 border-primary/70 flex items-center justify-center">
+            <span className="absolute inset-1.5 rounded-full border border-dashed border-primary/50" aria-hidden="true" />
+            <ShieldCheck className="w-9 h-9 text-primary" aria-hidden="true" />
+          </div>
+          <div>
+            <h3 className="text-xl md:text-2xl font-bold text-navy-foreground mb-1">{guaranteeContent.title}</h3>
+            <p className="text-navy-foreground/70 mb-3">{guaranteeContent.subtitle}</p>
+            <ul className="flex flex-col sm:flex-row gap-x-6 gap-y-2 items-center md:items-start">
+              {guaranteeContent.points.map((point) => (
+                <li key={point} className="flex items-center gap-2 text-sm text-navy-foreground/90">
+                  <Check className="w-4 h-4 text-success flex-shrink-0" aria-hidden="true" />
+                  {point}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
