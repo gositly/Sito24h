@@ -1,14 +1,23 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { CheckCircle, ArrowLeft, Mail } from "lucide-react";
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
 
 const ThankYou = () => {
+  const location = useLocation();
+  const submissionConfirmed = (
+    location.state as { submissionConfirmed?: boolean } | null
+  )?.submissionConfirmed === true;
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  if (!submissionConfirmed) {
+    return <Navigate to="/" replace />;
+  }
 
   return (
     <div className="min-h-screen bg-background flex flex-col">

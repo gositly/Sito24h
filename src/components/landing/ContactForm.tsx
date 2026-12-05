@@ -122,7 +122,7 @@ const ContactForm = () => {
 
       if (error) throw error;
 
-      await fetch("https://hook.eu1.make.com/8vfvsx73q94v3r5pn6jxlhfn5pqamwic", {
+      const webhookResponse = await fetch("https://hook.eu1.make.com/8vfvsx73q94v3r5pn6jxlhfn5pqamwic", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -133,7 +133,11 @@ const ContactForm = () => {
         })
       });
 
-      navigate("/grazie");
+      if (!webhookResponse.ok) {
+        throw new Error("Invio della richiesta non completato");
+      }
+
+      navigate("/grazie", { state: { submissionConfirmed: true } });
     } catch (error) {
       console.error("Error submitting form:", error);
       toast({
