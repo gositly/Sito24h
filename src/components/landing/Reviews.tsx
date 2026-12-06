@@ -13,6 +13,11 @@ const GOOGLE_RATING = "4,9";
 
 const reviews = [
   {
+    name: "Gabriele Perri",
+    rating: 5,
+    text: "Con una breve chiamata hanno capito subito quelle che erano le esigenze della mia azienda, in 24 avevo già il sito pronto, giusto qualche piccola modifica e il sito era perfetto.",
+  },
+  {
     name: "Giovanni Russo",
     rating: 5,
     text: "Persone serie e concrete oltre che di grande professionalità. Abbiamo realizzato il sito in meno di 24 e continueremo la nostra collaborazione, li consiglio vivamente",
