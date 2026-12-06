@@ -52,7 +52,8 @@ const plans = [
   {
     name: "Company Profile",
     price: "49",
-    priceSuffix: "una tantum, nessun abbonamento",
+    priceSuffix: "una tantum",
+    hideGuarantee: true,
     description: "La soluzione entry-level per essere subito online",
     features: [
       { text: "Profilo aziendale professionale", link: null },
@@ -62,7 +63,7 @@ const plans = [
       { text: "Ottimizzazione per smartphone", link: null },
     ],
     recommended: false,
-    ctaText: "Ricevi la bozza gratuita",
+    ctaText: "Richiedi informazioni",
   },
 ];
 
@@ -150,11 +151,13 @@ const Pricing = () => {
                   </div>
                 </div>
 
-                {/* Garanzia */}
-                <div className="flex items-center justify-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-2 mb-6 text-sm font-medium text-foreground">
-                  <Eye className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
-                  Vedi il sito prima di pagare
-                </div>
+                {/* Garanzia (non per il Company Profile) */}
+                {!("hideGuarantee" in plan && plan.hideGuarantee) && (
+                  <div className="flex items-center justify-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-2 mb-6 text-sm font-medium text-foreground">
+                    <Eye className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
+                    Vedi il sito prima di pagare
+                  </div>
+                )}
 
                 {/* Features */}
                 <ul className="space-y-3 mb-8 flex-1">
