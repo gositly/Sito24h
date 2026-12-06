@@ -1,12 +1,9 @@
 import { useEffect } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, CheckCircle, Phone, Sparkles, Video } from "lucide-react";
+import { ArrowLeft, CheckCircle, Mail, Phone, Sparkles, Video } from "lucide-react";
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
-
-const PHONE_DISPLAY = "+39 344 143 7763";
-const PHONE_HREF = "tel:+393441437763";
 
 const nextSteps = [
   { icon: Phone, title: "Ti chiamiamo", text: "Un nostro consulente ti contatta entro poche ore per conoscere la tua attività." },
@@ -71,23 +68,17 @@ const ThankYou = () => {
               ))}
             </ol>
 
-            {/* Numero da salvare */}
-            <div className="rounded-2xl bg-navy text-navy-foreground p-6 md:p-7 text-left flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
+            {/* Conferma via email */}
+            <div className="rounded-2xl bg-navy text-navy-foreground p-6 md:p-7 text-left flex items-center gap-4 mb-8">
               <span className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center shrink-0">
-                <Phone className="w-6 h-6 text-primary" aria-hidden="true" />
+                <Mail className="w-6 h-6 text-primary" aria-hidden="true" />
               </span>
-              <div className="flex-1">
-                <h3 className="font-bold text-lg mb-0.5">Salva il nostro numero</h3>
+              <div>
+                <h3 className="font-bold text-lg mb-0.5">Controlla la tua email</h3>
                 <p className="text-sm text-navy-foreground/70">
-                  Ti chiameremo da questo numero: salvalo in rubrica così riconosci la chiamata.
+                  Ti abbiamo inviato una conferma all'indirizzo che hai indicato.
                 </p>
               </div>
-              <a
-                href={PHONE_HREF}
-                className="inline-flex items-center justify-center rounded-lg bg-white text-navy font-semibold px-4 py-2.5 whitespace-nowrap hover:bg-white/90 transition-colors"
-              >
-                {PHONE_DISPLAY}
-              </a>
             </div>
 
             <Button asChild variant="outline" size="lg" className="animate-fade-in-up animation-delay-400">
