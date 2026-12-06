@@ -89,13 +89,13 @@ const Pricing = () => {
   };
 
   return (
-    <section id="pricing" className="relative py-10 md:py-16 bg-navy overflow-hidden">
+    <section id="pricing" className="relative py-8 md:py-12 bg-navy overflow-hidden">
       <div className="absolute inset-0 tech-grid opacity-[0.25] pointer-events-none" />
       <div className="container mx-auto px-4 relative">
         {/* Section Header */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-6 md:mb-8">
           <Reveal from="left">
-            <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-2 md:mb-3">
               {sectionContent.title}
             </h2>
           </Reveal>
@@ -111,7 +111,7 @@ const Pricing = () => {
           {plans.map((plan, index) => (
             <Reveal key={plan.name} from="up" delay={index * 110} className={`h-full shrink-0 w-[85%] sm:w-[60%] md:w-auto snap-center`}>
               <div
-                className={`relative h-full flex flex-col card-premium rounded-2xl p-6 lg:p-8 shadow-lg border-2 ${
+                className={`relative h-full flex flex-col card-premium rounded-2xl p-5 lg:p-6 shadow-lg border-2 ${
                   plan.recommended
                     ? "border-primary lg:scale-[1.04] z-10 animate-bounce-card shadow-glow"
                     : "border-border"
@@ -125,7 +125,7 @@ const Pricing = () => {
                 )}
 
                 {/* Plan Header */}
-                <div className="text-center mb-6">
+                <div className="text-center mb-4">
                   <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2">
                     {plan.name}
                   </h3>
@@ -159,7 +159,7 @@ const Pricing = () => {
                 </div>
 
                 {/* Features */}
-                <ul className="space-y-3 mb-8 flex-1">
+                <ul className="space-y-2.5 mb-6 flex-1">
                   {plan.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-start gap-3">
                       <div className="w-5 h-5 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0 mt-0.5">

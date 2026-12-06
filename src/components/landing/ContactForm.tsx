@@ -171,10 +171,10 @@ const ContactForm = () => {
   };
 
   return (
-    <section id="contatti" className="py-10 md:py-16 bg-background">
+    <section id="contatti" className="py-8 md:py-12 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2 md:mb-3 animate-fade-in-up">
             {formContent.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto animate-fade-in-up animation-delay-100">
@@ -185,7 +185,7 @@ const ContactForm = () => {
         <div className="max-w-xl mx-auto">
           <form
             onSubmit={handleSubmit}
-            className="bg-card rounded-2xl p-8 md:p-10 shadow-xl border-2 border-primary/20 animate-fade-in-up animation-delay-200"
+            className="bg-card rounded-2xl p-6 md:p-8 shadow-xl border-2 border-primary/20 animate-fade-in-up animation-delay-200"
           >
             {/* Campo anti-spam invisibile: non va compilato */}
             <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
@@ -194,7 +194,7 @@ const ContactForm = () => {
             </div>
 
             {/* Avanzamento */}
-            <div className="mb-8">
+            <div className="mb-6">
               <div className="flex items-center justify-between text-sm font-medium mb-2">
                 <span className="text-foreground">{step === 1 ? "Chi sei" : "Come ti contattiamo"}</span>
                 <span className="text-muted-foreground">Passo {step} di 2</span>
@@ -208,7 +208,7 @@ const ContactForm = () => {
             </div>
 
             {step === 1 ? (
-            <div className="space-y-6">
+            <div className="space-y-4 md:space-y-5">
               <div className="space-y-2">
                 <Label htmlFor="nome_completo">Nome e Cognome *</Label>
                 <Input
@@ -279,7 +279,7 @@ const ContactForm = () => {
               </fieldset>
             </div>
             ) : (
-            <div className="space-y-6">
+            <div className="space-y-4 md:space-y-5">
               <div className="space-y-2">
                 <Label htmlFor="telefono">Numero di Telefono *</Label>
                 <Input
@@ -316,7 +316,7 @@ const ContactForm = () => {
             )}
 
             {/* Pulsanti */}
-            <div className="mt-8 flex gap-3">
+            <div className="mt-6 flex gap-3">
               {step === 2 && (
                 <Button
                   type="button"

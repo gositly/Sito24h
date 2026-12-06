@@ -99,12 +99,12 @@ const DigitalServices = () => {
   };
 
   return (
-    <section id="servizi-digitali" className="relative py-10 md:py-16 bg-background overflow-hidden">
+    <section id="servizi-digitali" className="relative py-8 md:py-12 bg-background overflow-hidden">
             <div className="container mx-auto px-4 relative">
         {/* Section Header */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-6 md:mb-8">
           <Reveal from="up">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2 md:mb-3">
               Servizi digitali aggiuntivi
             </h2>
           </Reveal>
@@ -123,7 +123,7 @@ const DigitalServices = () => {
         </div>
 
         {/* CTA */}
-        <Reveal from="up" delay={120} className="text-center mt-8 block">
+        <Reveal from="up" delay={120} className="text-center mt-6 block">
           <Button
             onClick={scrollToForm}
             size="lg"

@@ -26,18 +26,18 @@ const faqItems = [
 
 const FAQ = () => {
   return (
-    <section id="faq" className="py-10 md:py-16 bg-background">
+    <section id="faq" className="py-8 md:py-12 bg-background">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up-dynamic">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2 md:mb-3 animate-fade-in-up-dynamic">
             Domande frequenti
           </h2>
         </div>
 
         {/* FAQ Accordion */}
         <div className="max-w-3xl mx-auto">
-          <Accordion type="single" collapsible className="space-y-4">
+          <Accordion type="single" collapsible className="space-y-3">
             {faqItems.map((item, index) => (
               <AccordionItem
                 key={index}
@@ -45,7 +45,7 @@ const FAQ = () => {
                 className="bg-card rounded-xl border-2 border-border px-6 shadow-md animate-fade-in-up-dynamic hover:border-primary/30 transition-all duration-300"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <AccordionTrigger className="text-left text-foreground font-semibold py-5 hover:no-underline [&[data-state=open]>svg]:rotate-45">
+                <AccordionTrigger className="text-left text-foreground font-semibold py-4 hover:no-underline [&[data-state=open]>svg]:rotate-45">
                   {item.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
