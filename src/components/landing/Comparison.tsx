@@ -22,7 +22,7 @@ const rows = [
 
 const Comparison = () => {
   return (
-    <section className="py-12 md:py-16 bg-navy">
+    <section className="py-10 md:py-16 bg-navy">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-10">

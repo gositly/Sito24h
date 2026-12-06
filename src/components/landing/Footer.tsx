@@ -24,7 +24,7 @@ const footerContent = {
 
 const Footer = () => {
   return (
-    <footer id="footer" className="bg-navy py-8 md:py-10 overflow-hidden">
+    <footer id="footer" className="bg-navy pt-8 pb-24 md:py-10 overflow-hidden">
       <div className="container mx-auto px-4">
         {/* Main Content */}
         <div className="flex flex-col items-center text-center mb-3">
@@ -128,11 +128,11 @@ const Footer = () => {
             <p>{footerContent.copyright}</p>
 
             <div className="flex gap-6">
-              <Link to="/privacy-policy" className="hover:text-navy-foreground transition-colors duration-200">
+              <Link to="/privacy-policy" className="py-2 hover:text-navy-foreground transition-colors duration-200">
                 Privacy Policy
               </Link>
               <CookiePolicyDialog>
-                <button className="hover:text-navy-foreground transition-colors duration-200">
+                <button className="py-2 hover:text-navy-foreground transition-colors duration-200">
                   Cookie Policy
                 </button>
               </CookiePolicyDialog>

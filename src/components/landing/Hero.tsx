@@ -21,7 +21,7 @@ const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ b
 
 const Hero = () => {
   return (
-    <section className="relative overflow-hidden bg-background pt-32 pb-16 md:pt-40 md:pb-24">
+    <section className="relative overflow-hidden bg-background pt-24 pb-12 md:pt-40 md:pb-24">
       {/* Griglia leggera e alone colorato dietro il logo */}
       <div className="absolute inset-0 tech-grid opacity-40" aria-hidden="true" />
       <div
@@ -41,14 +41,14 @@ const Hero = () => {
             aria-hidden="true"
             fetchPriority="high"
             decoding="async"
-            className="mx-auto mb-8 w-40 h-40 md:w-56 md:h-56 rounded-full ring-4 ring-white animate-fade-in-up-dynamic"
+            className="mx-auto mb-5 md:mb-8 w-28 h-28 md:w-56 md:h-56 rounded-full ring-4 ring-white animate-fade-in-up-dynamic"
             style={{
               boxShadow:
                 "0 25px 60px -12px rgba(15, 23, 42, 0.35), 0 0 70px 18px hsl(var(--primary) / 0.28), 0 0 140px 40px hsl(262 83% 70% / 0.18)",
             }}
           />
 
-          <h1 className="text-4xl md:text-5xl lg:text-6xl text-foreground mb-6 tracking-tight animate-fade-in-up-dynamic">
+          <h1 className="text-[2rem] leading-tight md:text-5xl lg:text-6xl text-foreground mb-4 md:mb-6 tracking-tight animate-fade-in-up-dynamic">
             <span className="sr-only">Sito 24h — </span>
             <span className="font-bold">{heroContent.headlineBold}</span>
             <br />
@@ -56,13 +56,13 @@ const Hero = () => {
               {heroContent.headlineLine2}
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground animate-fade-in-up-dynamic animation-delay-200 max-w-2xl mx-auto">
+          <p className="text-base md:text-xl text-muted-foreground animate-fade-in-up-dynamic animation-delay-200 max-w-2xl mx-auto">
             {heroContent.subheadline}
           </p>
           <p className="sr-only">
             Sito24h è una piattaforma che crea siti web professionali pronti in 24 ore. Offriamo siti veloci, moderni e ottimizzati per convertire, con un modello prova prima di pagare.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-in-up-dynamic animation-delay-300">
+          <div className="mt-6 md:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-in-up-dynamic animation-delay-300">
             <Button
               onClick={() => scrollTo("contatti")}
               size="lg"

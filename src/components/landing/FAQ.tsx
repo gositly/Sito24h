@@ -38,7 +38,7 @@ const faqItems = [
 
 const FAQ = () => {
   return (
-    <section id="faq" className="py-12 md:py-16 bg-background">
+    <section id="faq" className="py-10 md:py-16 bg-background">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-8">

@@ -87,7 +87,7 @@ const Pricing = () => {
   };
 
   return (
-    <section id="pricing" className="relative py-12 md:py-16 bg-navy overflow-hidden">
+    <section id="pricing" className="relative py-10 md:py-16 bg-navy overflow-hidden">
       <div className="absolute inset-0 tech-grid opacity-[0.25] pointer-events-none" />
       <div className="container mx-auto px-4 relative">
         {/* Section Header */}
@@ -105,9 +105,9 @@ const Pricing = () => {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 max-w-7xl mx-auto items-stretch">
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-7xl md:mx-auto items-stretch overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:px-0 pt-5 md:pt-0 pb-4 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {plans.map((plan, index) => (
-            <Reveal key={plan.name} from="up" delay={index * 110} className="h-full">
+            <Reveal key={plan.name} from="up" delay={index * 110} className={`h-full shrink-0 w-[85%] sm:w-[60%] md:w-auto snap-center ${plan.recommended ? "order-first md:order-none" : ""}`}>
               <div
                 className={`relative h-full flex flex-col card-premium rounded-2xl p-6 lg:p-8 shadow-lg border-2 ${
                   plan.recommended
@@ -194,6 +194,8 @@ const Pricing = () => {
             </Reveal>
           ))}
         </div>
+
+        <p className="md:hidden text-center text-xs text-navy-foreground/60 mt-1">Scorri di lato per vedere tutti i piani →</p>
 
         {/* Pagamento unico */}
         <p className="text-center text-navy-foreground/80 mt-8 max-w-2xl mx-auto">
