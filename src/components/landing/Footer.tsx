@@ -17,14 +17,14 @@ const footerContent = {
   description: "Il tuo sito web pronto in 24 ore. Design professionale, veloce e garantito.",
   copyright: `© ${new Date().getFullYear()} Sito24h. Tutti i diritti riservati.`,
   socialLinks: {
-    instagram: "https://www.instagram.com/sito.24h?igsh=aGZxMms5YTdpeml2",
-    facebook: "https://www.facebook.com/share/1C2PP84JdT/?mibextid=wwXIfr"
+    instagram: "https://www.instagram.com/sito.24h/",
+    facebook: "https://www.facebook.com/people/Sito-24h/61587591976121/"
   }
 };
 
-const Footer = () => {
+const Footer = ({ stickyCtaSpace = false }: { stickyCtaSpace?: boolean }) => {
   return (
-    <footer id="footer" className="bg-navy pt-6 pb-24 md:py-8 overflow-hidden">
+    <footer id="footer" className={`bg-navy pt-6 ${stickyCtaSpace ? "pb-24" : "pb-6"} md:py-8 overflow-hidden`}>
       <div className="container mx-auto px-4">
         {/* Main Content */}
         <div className="flex flex-col items-center text-center mb-3">

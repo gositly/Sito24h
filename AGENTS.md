@@ -4,4 +4,4 @@
 - Keep the existing sitemap as a static public file; update it in place rather than introducing a generator for static routes.
 - Keep the homepage Service/Offer JSON-LD alongside Organization metadata in index.html so the service information is available in the initial HTML; keep its offer consistent with the displayed plan and VAT treatment.
 - Serve optimized media through asset pointers with explicit intrinsic image dimensions; this keeps downloads small and reserves layout space.
-- Keep hero video unmounted on mobile, reduced-motion and data-saving devices; load it on eligible desktops only after page load to protect initial rendering.
+- The hero has no video or photo: a light background with a lavender grid, a soft glow and the circular logo, visible immediately (no entrance fade) to keep the mobile Speed Index low. Serve phone-sized image variants through srcSet.

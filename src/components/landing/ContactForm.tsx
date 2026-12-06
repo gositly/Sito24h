@@ -8,9 +8,9 @@ import { useToast } from "@/hooks/use-toast";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 
 const formContent = {
-  title: "Inizia ora",
+  title: "Ricevi la bozza gratuita",
   subtitle: "Compila il form e un nostro consulente ti contatterà per approfondire la tua richiesta",
-  submitButton: "Invia Richiesta",
+  submitButton: "Invia la richiesta",
   submitButtonLoading: "Invio in corso...",
   disclaimer: "* Campi obbligatori. I tuoi dati saranno trattati secondo la nostra privacy policy.",
 };
