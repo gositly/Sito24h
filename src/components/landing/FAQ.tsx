@@ -7,32 +7,20 @@ import {
 
 const faqItems = [
   {
-    question: "Come fate a consegnare un sito web professionale in sole 24 ore?",
-    answer: "Grazie all'intelligenza artificiale e alla nostra esperienza con oltre 1.250 progetti, abbiamo ottimizzato un flusso di lavoro che elimina i tempi morti delle agenzie tradizionali. Utilizziamo un team giovane e dinamico che lavora in parallelo su design e struttura, permettendoti di testare il tuo sito mentre altri stanno ancora preparando il preventivo.",
+    question: "Come funziona e quanto tempo serve?",
+    answer: "Compili il modulo e un nostro consulente ti chiama per conoscere la tua attività. Grazie all'intelligenza artificiale e all'esperienza di oltre 1.250 progetti, in sole 24 ore sviluppiamo il tuo sito. Poi lo guardiamo insieme in una videocall di 15-20 minuti e facciamo subito le modifiche che desideri. Se ti piace, dopo il pagamento il sito è online in 15 minuti.",
   },
   {
-    question: "Cosa significa 'Se ti piace lo acquisti, altrimenti non paghi nulla'?",
-    answer: "Con la nostra formula Zero Rischi, dopo aver compilato il form creiamo una bozza reale del tuo sito. Riceverai un link per navigarlo: se il risultato ti soddisfa, procedi con l'acquisto e il sito va online definitivamente. In caso contrario, sei libero di non procedere senza aver speso un centesimo.",
+    question: "Cosa significa \"paghi solo se ti piace\"? Ci sono costi nascosti o abbonamenti?",
+    answer: "Creiamo una bozza reale del tuo sito senza chiederti nulla in anticipo: se non ti convince, non paghi e non hai alcun vincolo. Se ti piace, paghi una sola volta, a partire da 399 € + IVA: nessun canone, nessun abbonamento mensile o annuale. Il sito è tuo e non ci devi più nulla. Il prezzo è basso perché il nostro metodo elimina i tempi morti e i costi fissi delle agenzie tradizionali.",
   },
   {
-    question: "Perché il prezzo è così basso rispetto a un'agenzia tradizionale?",
-    answer: "Le agenzie tradizionali hanno spesso processi burocratici lunghi e costi fissi elevati che ricadono sul cliente. Sito24h ha abbattuto queste barriere grazie a un metodo di lavoro agile e focalizzato sull'essenziale: qualità, velocità e conversione.",
+    question: "Cosa devo preparare? Posso usare il mio dominio?",
+    answer: "Quasi nulla: ci bastano il tuo logo, se ne hai uno, e qualche informazione sulla tua attività. Testi e immagini li prepariamo noi. Se hai già un dominio (ad esempio miaazienda.it) lo colleghiamo gratuitamente; altrimenti, nei piani Sito Web e Sito Premium, il dominio è incluso nel prezzo.",
   },
   {
-    question: "Il sito sarà visibile correttamente su smartphone e tablet?",
-    answer: "Assolutamente sì. Ogni nostro sito è sviluppato con tecnologia Responsive Design, il che significa che si adatta automaticamente a ogni tipo di schermo.",
-  },
-  {
-    question: "Ho già un dominio, posso usarlo per il nuovo sito?",
-    answer: "Certo. Se hai già un dominio (ad esempio miaazienda.it) lo colleghiamo noi al tuo nuovo sito, gratuitamente. Se invece non ce l'hai, il dominio è incluso nel prezzo.",
-  },
-  {
-    question: "Cosa devo preparare per iniziare?",
-    answer: "Quasi nulla: ci bastano il tuo logo, se ne hai uno, e qualche informazione sulla tua attività, come i servizi che offri e i contatti. Testi e immagini li prepariamo noi.",
-  },
-  {
-    question: "Posso aggiungere funzionalità extra come prenotazioni online o cataloghi PDF?",
-    answer: "Certamente. Oltre alla struttura base, offriamo una vasta gamma di Servizi Digitali Aggiuntivi: sistemi di prenotazione online, cataloghi PDF scaricabili, calcolatori di preventivo e integrazione delle recensioni verificate.",
+    question: "Il sito funziona su smartphone? Posso aggiungere funzionalità extra?",
+    answer: "Sì, ogni sito si adatta automaticamente a smartphone, tablet e computer. Puoi aggiungere i nostri Servizi Digitali: prenotazioni online, cataloghi PDF scaricabili, calcolatori di preventivo, recensioni verificate e area riservata per i tuoi clienti.",
   },
 ];
 
