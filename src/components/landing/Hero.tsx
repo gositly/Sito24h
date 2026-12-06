@@ -22,31 +22,52 @@ const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ b
 const Hero = () => {
   return (
     <section className="relative overflow-hidden bg-background pt-24 pb-12 md:pt-40 md:pb-24">
-      {/* Griglia leggera e alone colorato dietro il logo */}
-      <div className="absolute inset-0 tech-grid opacity-40" aria-hidden="true" />
+      {/* Griglia a quadri ampi, color lavanda, che sfuma verso il basso */}
       <div
-        className="absolute left-1/2 top-24 -translate-x-1/2 w-[720px] h-[520px] max-w-full rounded-full blur-3xl opacity-40 pointer-events-none"
-        style={{ background: "radial-gradient(circle, hsl(var(--primary) / 0.35) 0%, hsl(262 83% 70% / 0.2) 45%, transparent 70%)" }}
+        className="absolute inset-0 pointer-events-none"
         aria-hidden="true"
+        style={{
+          backgroundImage:
+            "linear-gradient(hsl(250 60% 70% / 0.14) 1px, transparent 1px), linear-gradient(90deg, hsl(250 60% 70% / 0.14) 1px, transparent 1px)",
+          backgroundSize: "112px 112px",
+          backgroundPosition: "center top",
+          maskImage: "linear-gradient(to bottom, black 0%, black 55%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 55%, transparent 100%)",
+        }}
+      />
+      {/* Alone viola e azzurro in alto, dietro il logo */}
+      <div
+        className="absolute left-1/2 -top-24 -translate-x-1/2 w-[900px] h-[560px] max-w-[140%] pointer-events-none blur-2xl"
+        aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(ellipse at 40% 45%, hsl(262 83% 78% / 0.45) 0%, transparent 55%), radial-gradient(ellipse at 62% 50%, hsl(213 94% 80% / 0.4) 0%, transparent 55%)",
+        }}
       />
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-3xl mx-auto text-center">
-          {/* Logo circolare grande */}
-          <img
-            src={logoCerchio}
-            width={560}
-            height={560}
-            alt=""
-            aria-hidden="true"
-            fetchPriority="high"
-            decoding="async"
-            className="mx-auto mb-5 md:mb-8 w-28 h-28 md:w-56 md:h-56 rounded-full ring-4 ring-white animate-fade-in-up-dynamic"
+          {/* Logo circolare grande, in rilievo come un medaglione */}
+          <div
+            className="mx-auto mb-5 md:mb-8 w-32 h-32 md:w-64 md:h-64 rounded-full p-1.5 md:p-2.5 animate-fade-in-up-dynamic"
             style={{
+              background: "linear-gradient(160deg, #ffffff 0%, #eef0f6 45%, #d5d9e4 100%)",
               boxShadow:
-                "0 25px 60px -12px rgba(15, 23, 42, 0.35), 0 0 70px 18px hsl(var(--primary) / 0.28), 0 0 140px 40px hsl(262 83% 70% / 0.18)",
+                "0 30px 50px -20px rgba(15, 23, 42, 0.35), 0 12px 24px -12px rgba(15, 23, 42, 0.25), inset 0 2px 2px rgba(255, 255, 255, 0.95), inset 0 -3px 6px rgba(15, 23, 42, 0.12)",
             }}
-          />
+          >
+            <img
+              src={logoCerchio}
+              width={560}
+              height={560}
+              alt=""
+              aria-hidden="true"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full h-full rounded-full"
+              style={{ boxShadow: "inset 0 0 0 1px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.15)" }}
+            />
+          </div>
 
           <h1 className="text-[2rem] leading-tight md:text-5xl lg:text-6xl text-foreground mb-4 md:mb-6 tracking-tight animate-fade-in-up-dynamic">
             <span className="sr-only">Sito 24h — </span>
