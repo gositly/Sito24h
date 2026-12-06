@@ -465,3 +465,46 @@
     }
   }
 }
+
+/* ---- Movimento leggero (si spegne con "riduci movimento") ---- */
+@keyframes s24-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes s24-glow {
+  0% { transform: translateX(-50%) translateY(0) scale(1); }
+  50% { transform: translateX(-46%) translateY(14px) scale(1.06); }
+  100% { transform: translateX(-54%) translateY(-8px) scale(0.98); }
+}
+@keyframes s24-grid { from { background-position: center 0; } to { background-position: center 112px; } }
+@keyframes s24-pan { to { background-position: 200% center; } }
+@keyframes s24-shine { 0%, 65% { transform: translateX(-130%); } 85%, 100% { transform: translateX(130%); } }
+@keyframes s24-ring { 0% { transform: scale(0.92); opacity: 0.7; } 100% { transform: scale(1.4); opacity: 0; } }
+
+.motion-float { animation: s24-float 6s ease-in-out infinite; }
+.motion-glow { animation: s24-glow 14s ease-in-out infinite alternate; }
+.motion-grid { animation: s24-grid 30s linear infinite; }
+.text-shimmer { background-size: 200% auto; animation: s24-pan 6s linear infinite; }
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-130%);
+  animation: s24-shine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+.ring-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--primary) / 0.55);
+  animation: s24-ring 2.8s ease-out infinite;
+  animation-delay: var(--ring-delay, 0s);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-float, .motion-glow, .motion-grid, .text-shimmer, .btn-shine::after, .ring-pulse::before {
+    animation: none !important;
+  }
+}

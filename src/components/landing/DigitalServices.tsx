@@ -127,7 +127,7 @@ const DigitalServices = () => {
           <Button
             onClick={scrollToForm}
             size="lg"
-            className="bg-accessible hover:bg-accessible-hover text-accessible-foreground font-semibold px-8 py-6 text-lg shadow-glow transition-all duration-300 hover:scale-105"
+            className="btn-shine bg-accessible hover:bg-accessible-hover text-accessible-foreground font-semibold px-8 py-6 text-lg shadow-glow transition-all duration-300 hover:scale-105"
           >
             Ricevi la bozza gratuita
             <ArrowRight className="ml-1" />

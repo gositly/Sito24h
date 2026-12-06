@@ -72,7 +72,7 @@ const Header = () => {
               onClick={() => scrollToSection("#contatti")}
               size="lg"
               variant="accessible"
-              className="px-6 py-3 text-base font-semibold border-2 border-primary-foreground/20 shadow-glow transition-all duration-150 hover:scale-105"
+              className="btn-shine px-6 py-3 text-base font-semibold border-2 border-primary-foreground/20 shadow-glow transition-all duration-150 hover:scale-105"
             >
               Ricevi la bozza gratuita
               <ArrowRight className="ml-1" />

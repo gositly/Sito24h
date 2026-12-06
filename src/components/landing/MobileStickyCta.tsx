@@ -39,7 +39,7 @@ const MobileStickyCta = () => {
         size="lg"
         variant="accessible"
         tabIndex={visible ? 0 : -1}
-        className="w-full h-12 text-base font-semibold shadow-glow"
+        className="btn-shine w-full h-12 text-base font-semibold shadow-glow"
       >
         Ricevi la bozza gratuita
         <ArrowRight className="ml-1" />
