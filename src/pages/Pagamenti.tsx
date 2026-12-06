@@ -22,6 +22,20 @@ type Plan = {
 
 const plans: Plan[] = [
   {
+    name: "Company Profile",
+    price: "49",
+    priceSuffix: "una tantum, nessun abbonamento",
+    description: "La soluzione entry-level per essere subito online",
+    features: [
+      { text: "Profilo aziendale professionale" },
+      { text: "Presentazione attività e servizi" },
+      { text: "Contatti e riferimenti aziendali" },
+      { text: "Design responsive" },
+      { text: "Ottimizzazione per smartphone" },
+    ],
+    checkoutUrl: "https://checkout.revolut.com/pay/75ca5c00-b3eb-4ad6-a846-8f64c101ebd9",
+  },
+  {
     name: "Sito Web",
     price: "399",
     priceSuffix: "una tantum, nessun abbonamento",
@@ -64,20 +78,6 @@ const plans: Plan[] = [
       { text: "Ottimizzato per acquisti da mobile" },
     ],
     checkoutUrl: "https://checkout.revolut.com/payment-link/a91a12a5-91dc-4194-8012-47adcd391887",
-  },
-  {
-    name: "Company Profile",
-    price: "49",
-    priceSuffix: "una tantum, nessun abbonamento",
-    description: "La soluzione entry-level per essere subito online",
-    features: [
-      { text: "Profilo aziendale professionale" },
-      { text: "Presentazione attività e servizi" },
-      { text: "Contatti e riferimenti aziendali" },
-      { text: "Design responsive" },
-      { text: "Ottimizzazione per smartphone" },
-    ],
-    checkoutUrl: "https://checkout.revolut.com/pay/75ca5c00-b3eb-4ad6-a846-8f64c101ebd9",
   },
 ];
 
