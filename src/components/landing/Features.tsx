@@ -101,7 +101,7 @@ const Features = () => {
             size="lg"
             className="bg-accessible hover:bg-accessible-hover text-accessible-foreground font-semibold px-8 py-6 text-lg shadow-glow transition-all duration-300 hover:scale-105"
           >
-            Voglio il mio sito
+            Ricevi la bozza gratuita
             <ArrowRight className="ml-1" />
           </Button>
         </Reveal>

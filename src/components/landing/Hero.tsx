@@ -69,7 +69,7 @@ const Hero = () => {
               variant="accessible"
               className="w-full sm:w-auto px-8 py-6 text-lg font-semibold shadow-glow transition-transform duration-150 hover:scale-105"
             >
-              Voglio il mio sito
+              Ricevi la bozza gratuita
               <ArrowRight className="ml-1" />
             </Button>
           </div>

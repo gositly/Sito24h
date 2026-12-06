@@ -28,7 +28,7 @@ const NotFound = () => {
             </Button>
             <Button asChild size="lg" variant="accessible" className="w-full sm:w-auto font-semibold shadow-glow">
               <Link to="/#contatti">
-                Voglio il mio sito
+                Ricevi la bozza gratuita
                 <ArrowRight className="ml-1" />
               </Link>
             </Button>

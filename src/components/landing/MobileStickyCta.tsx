@@ -41,7 +41,7 @@ const MobileStickyCta = () => {
         tabIndex={visible ? 0 : -1}
         className="w-full h-12 text-base font-semibold shadow-glow"
       >
-        Voglio il mio sito
+        Ricevi la bozza gratuita
         <ArrowRight className="ml-1" />
       </Button>
       <p className="mt-1.5 text-center text-[11px] text-muted-foreground">Paghi solo se ti piace · nessun abbonamento</p>
