@@ -18,7 +18,7 @@ const steps = [
     tag: "Step 2",
     time: "Subito dopo",
     title: "Ti chiamiamo",
-    description: "Un nostro consulente ti chiama per conoscere la tua attività e capire di cosa hai bisogno",
+    description: "Un consulente ti chiama per conoscere la tua attività e capire cosa ti serve",
   },
   {
     number: "3",
@@ -32,9 +32,9 @@ const steps = [
     number: "4",
     icon: Video,
     tag: "Step 4",
-    time: "15-20 minuti",
-    title: "Lo guardiamo insieme in videocall",
-    description: "Ti mostriamo il link di prova del tuo sito e facciamo subito le modifiche insieme: aggiungiamo, togliamo, miglioriamo",
+    time: "Videocall di 15-20 minuti",
+    title: "Lo guardiamo insieme",
+    description: "Ti mostriamo il link di prova e facciamo subito le modifiche insieme",
   },
 ];
 
@@ -96,21 +96,21 @@ const HowItWorks = () => {
           <ol className="relative grid md:grid-cols-4 gap-8 md:gap-6">
             {steps.map((step, index) => (
               <Reveal key={step.number} as="li" from="up" delay={index * 150} className="block">
-                <div className="flex md:flex-col items-start md:items-center gap-5 md:gap-4 md:text-center">
+                <div className="flex md:flex-col items-start md:items-center gap-5 md:gap-4 md:text-center min-w-0">
                   <div className="relative z-10 shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-primary to-sky-400 flex items-center justify-center shadow-glow ring-4 ring-navy">
                     <step.icon className="w-7 h-7 text-primary-foreground" aria-hidden="true" />
                     <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white text-navy text-xs font-bold flex items-center justify-center">
                       {step.number}
                     </span>
                   </div>
-                  <div>
+                  <div className="min-w-0 w-full md:px-2">
                     <span className="inline-block text-[11px] font-semibold uppercase tracking-widest text-sky-300 mb-1.5">
                       {step.time}
                     </span>
                     <h3 className="text-lg md:text-xl font-bold text-navy-foreground mb-1.5">{step.title}</h3>
                     <p className="text-sm text-navy-foreground/70 leading-relaxed">{step.description}</p>
                     {index === steps.length - 1 && (
-                      <ul className="mt-3 space-y-1.5 text-left inline-block">
+                      <ul className="mt-3 space-y-1.5 text-left mx-auto w-fit max-w-full">
                         {scenarios.map((scenario) => (
                           <li key={scenario.title} className="flex items-start gap-2 text-sm">
                             <scenario.icon className="w-4 h-4 mt-0.5 shrink-0 text-sky-300" aria-hidden="true" />
