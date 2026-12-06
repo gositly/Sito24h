@@ -49,7 +49,7 @@ const Index = () => {
         <ContactForm />
         <FAQ />
       </main>
-      <Footer />
+      <Footer stickyCtaSpace />
       <MobileStickyCta />
     </div>
   );

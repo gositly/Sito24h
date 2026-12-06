@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, ArrowLeft, CreditCard } from "lucide-react";
+import { ArrowLeft, CheckCircle, Mail, Rocket } from "lucide-react";
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
 
@@ -14,52 +14,55 @@ const PagamentoGrazie = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
 
-      <main className="flex-1 flex items-center justify-center py-20 pt-32">
-        <div className="container mx-auto px-4">
+      <main className="flex-1 relative overflow-hidden pt-32 pb-16 md:pt-36 md:pb-20">
+        <div className="absolute inset-0 tech-grid opacity-40 pointer-events-none" aria-hidden="true" />
+        <div
+          className="absolute left-1/2 top-16 -translate-x-1/2 w-[640px] h-[380px] max-w-full rounded-full blur-3xl opacity-40 pointer-events-none"
+          style={{ background: "radial-gradient(circle, hsl(var(--primary) / 0.35) 0%, hsl(262 83% 70% / 0.2) 45%, transparent 70%)" }}
+          aria-hidden="true"
+        />
+
+        <div className="container mx-auto px-4 relative">
           <div className="max-w-2xl mx-auto text-center">
-            {/* Success Icon */}
-            <div className="w-24 h-24 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-8 animate-fade-in-up">
-              <CheckCircle className="w-12 h-12 text-success" />
+            <div className="w-20 h-20 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-6">
+              <CheckCircle className="w-10 h-10 text-success" />
             </div>
 
-            {/* Content */}
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in-up animation-delay-100">
-              Pagamento effettuato con successo
-            </h1>
-
-            <p className="text-lg text-muted-foreground mb-8 animate-fade-in-up animation-delay-200">
-              Grazie per aver scelto Sito24h! Il tuo progetto è ora in fase di attivazione. Riceverai una comunicazione con tutti i dettagli per la messa online del tuo sito web.
+            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Pagamento effettuato con successo</h1>
+            <p className="text-lg text-muted-foreground mb-8">
+              Grazie per aver scelto Sito24h! Il tuo sito sarà online entro 15 minuti.
             </p>
 
-            {/* Info Box */}
             <h2 className="sr-only">Dettagli della conferma</h2>
-            <div className="bg-accent rounded-2xl p-6 md:p-8 mb-8 animate-fade-in-up animation-delay-300">
-              <div className="flex items-start gap-4 text-left">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <CreditCard className="w-5 h-5 text-primary" />
-                </div>
+            <div className="grid sm:grid-cols-2 gap-4 text-left mb-8">
+              <div className="rounded-2xl border border-border bg-card p-5 shadow-sm flex items-start gap-3">
+                <span className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <Rocket className="w-5 h-5 text-primary" aria-hidden="true" />
+                </span>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-1">
-                    Pagamento confermato
-                  </h3>
-                  <p className="text-muted-foreground text-sm">
-                    Riceverai una conferma di pagamento all'indirizzo email fornito.
+                  <h3 className="font-bold text-foreground mb-1">Il tuo sito va online</h3>
+                  <p className="text-sm text-muted-foreground">Lo pubblichiamo entro 15 minuti dal pagamento.</p>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-border bg-card p-5 shadow-sm flex items-start gap-3">
+                <span className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5 text-primary" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-bold text-foreground mb-1">Conferma via email</p>
+                  <p className="text-sm text-muted-foreground">
+                    Ricevi la conferma del pagamento e tutti i dettagli all'indirizzo email che ci hai indicato.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* CTA */}
-            <Link to="/">
-              <Button
-                variant="outline"
-                size="lg"
-                className="animate-fade-in-up animation-delay-400"
-              >
-                <ArrowLeft className="mr-2 h-5 w-5" />
+            <Button asChild variant="outline" size="lg">
+              <Link to="/">
+                <ArrowLeft className="mr-1" />
                 Torna alla home
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </main>
