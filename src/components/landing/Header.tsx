@@ -90,9 +90,10 @@ const Header = () => {
               Inizia ora
             </Button>
             <button
-              className="p-2"
+              className="p-2.5 -mr-2"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
+              aria-label={isMenuOpen ? "Chiudi il menu" : "Apri il menu"}
+              aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? (
                 <X className="h-6 w-6 text-foreground" />

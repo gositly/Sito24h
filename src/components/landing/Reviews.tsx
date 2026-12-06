@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { Star } from "lucide-react";
 import {
   Carousel,
@@ -92,9 +93,61 @@ const ReviewCard = ({ review }: { review: typeof reviews[0] }) => (
   </div>
 );
 
+/* Telefono: una recensione per schermata, si sfoglia con il dito, con i puntini sotto */
+const MobileReviews = () => {
+  const listRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  const onScroll = () => {
+    const el = listRef.current;
+    if (!el || !el.firstElementChild) return;
+    const step = (el.firstElementChild as HTMLElement).offsetWidth + 12;
+    setActive(Math.min(reviews.length - 1, Math.round(el.scrollLeft / step)));
+  };
+
+  const goTo = (index: number) => {
+    const el = listRef.current;
+    const item = el?.children[index] as HTMLElement | undefined;
+    if (el && item) el.scrollTo({ left: item.offsetLeft - el.offsetLeft - 16, behavior: "smooth" });
+  };
+
+  return (
+    <div className="md:hidden">
+      <div
+        ref={listRef}
+        onScroll={onScroll}
+        className="flex gap-3 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {reviews.map((review, index) => (
+          <div key={index} className="shrink-0 w-[85%] snap-center">
+            <ReviewCard review={review} />
+          </div>
+        ))}
+      </div>
+      <div className="flex justify-center gap-1.5 mt-4">
+        {reviews.map((review, index) => (
+          <button
+            key={review.name}
+            type="button"
+            onClick={() => goTo(index)}
+            aria-label={`Recensione ${index + 1} di ${reviews.length}`}
+            className="p-1.5"
+          >
+            <span
+              className={`block h-2 rounded-full transition-all duration-300 ${
+                index === active ? "w-5 bg-sky-300" : "w-2 bg-navy-foreground/30"
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const Reviews = () => {
   return (
-    <section id="recensioni" className="py-12 md:py-16 bg-navy">
+    <section id="recensioni" className="py-10 md:py-16 bg-navy">
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
           <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-4">
@@ -121,7 +174,9 @@ const Reviews = () => {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto px-12">
+        <MobileReviews />
+
+        <div className="hidden md:block max-w-5xl mx-auto px-12">
           <Carousel
             opts={{
               align: "start",

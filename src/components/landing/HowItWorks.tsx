@@ -57,7 +57,7 @@ const HowItWorks = () => {
   };
 
   return (
-    <section id="come-funziona" className="relative py-12 md:py-16 bg-navy overflow-hidden">
+    <section id="come-funziona" className="relative py-10 md:py-16 bg-navy overflow-hidden">
       <div className="absolute inset-0 tech-grid opacity-[0.25] pointer-events-none" />
 
       <div className="container mx-auto px-4 relative">
@@ -109,23 +109,26 @@ const HowItWorks = () => {
                     </span>
                     <h3 className="text-lg md:text-xl font-bold text-navy-foreground mb-1.5">{step.title}</h3>
                     <p className="text-sm text-navy-foreground/70 leading-relaxed">{step.description}</p>
-                    {index === steps.length - 1 && (
-                      <ul className="mt-3 space-y-1.5 text-left mx-auto w-fit max-w-full">
-                        {scenarios.map((scenario) => (
-                          <li key={scenario.title} className="flex items-start gap-2 text-sm">
-                            <scenario.icon className="w-4 h-4 mt-0.5 shrink-0 text-sky-300" aria-hidden="true" />
-                            <span className="text-navy-foreground/90">
-                              <span className="font-semibold text-navy-foreground">{scenario.title}</span> {scenario.description}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
                   </div>
                 </div>
               </Reveal>
             ))}
           </ol>
+        </div>
+
+        {/* Dopo la videocall: tre ipotesi in una riga */}
+        <div className="mt-8 md:mt-10 max-w-4xl mx-auto rounded-2xl border border-navy-foreground/15 bg-navy-foreground/5 px-4 py-3 md:py-4 flex flex-col md:flex-row md:items-center md:justify-center gap-2 md:gap-6">
+          <span className="text-[11px] font-semibold uppercase tracking-widest text-navy-foreground/60 md:mr-1">
+            Dopo la videocall
+          </span>
+          {scenarios.map((scenario) => (
+            <span key={scenario.title} className="flex items-center gap-2 text-sm text-navy-foreground/90">
+              <scenario.icon className="w-4 h-4 shrink-0 text-sky-300" aria-hidden="true" />
+              <span>
+                <span className="font-semibold text-navy-foreground">{scenario.title}</span> {scenario.description}
+              </span>
+            </span>
+          ))}
         </div>
 
         {/* CTA */}
