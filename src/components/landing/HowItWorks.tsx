@@ -40,9 +40,9 @@ const steps = [
 
 // I tre scenari dopo la videocall
 const scenarios = [
-  { icon: Rocket, title: "Ti piace?", description: "Paghi e in 15 minuti il tuo sito è online" },
-  { icon: Pencil, title: "Vuoi cambiare qualcosa?", description: "Lo modifichiamo insieme durante la videocall" },
-  { icon: ShieldCheck, title: "Non ti convince?", description: "Nessun costo e nessun vincolo" },
+  { icon: Rocket, title: "Ti piace?", description: "Paghi e in 15 minuti è online" },
+  { icon: Pencil, title: "Da cambiare?", description: "Lo modifichiamo insieme" },
+  { icon: ShieldCheck, title: "Non ti convince?", description: "Nessun costo né vincolo" },
 ];
 
 
@@ -109,31 +109,23 @@ const HowItWorks = () => {
                     </span>
                     <h3 className="text-lg md:text-xl font-bold text-navy-foreground mb-1.5">{step.title}</h3>
                     <p className="text-sm text-navy-foreground/70 leading-relaxed">{step.description}</p>
+                    {index === steps.length - 1 && (
+                      <ul className="mt-3 space-y-1.5 text-left inline-block">
+                        {scenarios.map((scenario) => (
+                          <li key={scenario.title} className="flex items-start gap-2 text-sm">
+                            <scenario.icon className="w-4 h-4 mt-0.5 shrink-0 text-sky-300" aria-hidden="true" />
+                            <span className="text-navy-foreground/90">
+                              <span className="font-semibold text-navy-foreground">{scenario.title}</span> {scenario.description}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
               </Reveal>
             ))}
           </ol>
-        </div>
-
-        {/* Tre scenari */}
-        <div className="max-w-4xl mx-auto mt-10">
-          <h3 className="text-center text-xl md:text-2xl font-bold text-navy-foreground mb-5">
-            Dopo la videocall, decidi tu
-          </h3>
-          <div className="grid sm:grid-cols-3 gap-4">
-            {scenarios.map((scenario, index) => (
-              <Reveal key={scenario.title} from="up" delay={index * 120} className="block h-full">
-                <div className="h-full rounded-2xl bg-card border border-border p-5 text-center shadow-lg">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-3">
-                    <scenario.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <p className="font-bold text-foreground mb-1">{scenario.title}</p>
-                  <p className="text-sm text-muted-foreground">{scenario.description}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
 
         {/* CTA */}
