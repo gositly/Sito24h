@@ -1,6 +1,7 @@
 import { ArrowRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logoCerchio from "@/assets/logo-cerchio.webp";
+import logoCerchioSmall from "@/assets/logo-cerchio-280.webp";
 
 const heroContent = {
   headlineBold: "Sito web professionale",
@@ -24,7 +25,7 @@ const Hero = () => {
     <section className="relative overflow-hidden bg-background pt-24 pb-12 md:pt-40 md:pb-24">
       {/* Griglia a quadri ampi, color lavanda, che sfuma verso il basso */}
       <div
-        className="absolute inset-0 pointer-events-none motion-grid"
+        className="absolute inset-0 pointer-events-none"
         aria-hidden="true"
         style={{
           backgroundImage:
@@ -50,7 +51,7 @@ const Hero = () => {
           {/* Logo circolare grande, in rilievo come un medaglione */}
           <div className="motion-float mx-auto mb-5 md:mb-8 w-32 h-32 md:w-64 md:h-64">
           <div
-            className="w-full h-full rounded-full p-1.5 md:p-2.5 animate-fade-in-up-dynamic"
+            className="w-full h-full rounded-full p-1.5 md:p-2.5"
             style={{
               background: "linear-gradient(160deg, #ffffff 0%, #eef0f6 45%, #d5d9e4 100%)",
               boxShadow:
@@ -59,6 +60,8 @@ const Hero = () => {
           >
             <img
               src={logoCerchio}
+              srcSet={`${logoCerchioSmall} 280w, ${logoCerchio} 560w`}
+              sizes="(min-width: 768px) 256px, 128px"
               width={560}
               height={560}
               alt=""
@@ -71,7 +74,7 @@ const Hero = () => {
           </div>
           </div>
 
-          <h1 className="text-[2rem] leading-tight md:text-5xl lg:text-6xl text-foreground mb-4 md:mb-6 tracking-tight animate-fade-in-up-dynamic">
+          <h1 className="text-[2rem] leading-tight md:text-5xl lg:text-6xl text-foreground mb-4 md:mb-6 tracking-tight">
             <span className="sr-only">Sito 24h — </span>
             <span className="font-bold">{heroContent.headlineBold}</span>
             <br />
@@ -79,13 +82,13 @@ const Hero = () => {
               {heroContent.headlineLine2}
             </span>
           </h1>
-          <p className="text-base md:text-xl text-muted-foreground animate-fade-in-up-dynamic animation-delay-200 max-w-2xl mx-auto">
+          <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto">
             {heroContent.subheadline}
           </p>
           <p className="sr-only">
             Sito24h è una piattaforma che crea siti web professionali pronti in 24 ore. Offriamo siti veloci, moderni e ottimizzati per convertire, con un modello prova prima di pagare.
           </p>
-          <div className="mt-6 md:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-in-up-dynamic animation-delay-300">
+          <div className="mt-6 md:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button
               onClick={() => scrollTo("contatti")}
               size="lg"
@@ -104,7 +107,7 @@ const Hero = () => {
               event.preventDefault();
               scrollTo("recensioni");
             }}
-            className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1 shadow-sm hover:border-primary/40 transition-colors duration-200 animate-fade-in-up-dynamic animation-delay-400"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1 shadow-sm hover:border-primary/40 transition-colors duration-200"
           >
             <GoogleG />
             <span className="flex gap-0.5" aria-hidden="true">

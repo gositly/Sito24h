@@ -481,7 +481,8 @@
 .motion-float { animation: s24-float 6s ease-in-out infinite; }
 .motion-glow { animation: s24-glow 14s ease-in-out infinite alternate; }
 .motion-grid { animation: s24-grid 30s linear infinite; }
-.text-shimmer { background-size: 200% auto; animation: s24-pan 6s linear infinite; }
+.text-shimmer { background-size: 200% auto; }
+@media (min-width: 768px) { .text-shimmer { animation: s24-pan 6s linear infinite; } }
 .btn-shine { position: relative; overflow: hidden; }
 .btn-shine::after {
   content: "";
