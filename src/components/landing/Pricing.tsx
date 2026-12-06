@@ -4,6 +4,21 @@ import { Reveal } from "@/hooks/useReveal";
 
 const plans = [
   {
+    name: "Company Profile",
+    price: "49",
+    priceSuffix: "una tantum, nessun abbonamento",
+    description: "La soluzione entry-level per essere subito online",
+    features: [
+      { text: "Profilo aziendale professionale", link: null },
+      { text: "Presentazione attività e servizi", link: null },
+      { text: "Contatti e riferimenti aziendali", link: null },
+      { text: "Design responsive", link: null },
+      { text: "Ottimizzazione per smartphone", link: null },
+    ],
+    recommended: false,
+    ctaText: "Ricevi la bozza gratuita",
+  },
+  {
     name: "Sito Web",
     price: "399",
     priceSuffix: "una tantum, nessun abbonamento",
@@ -49,22 +64,6 @@ const plans = [
     recommended: false,
     ctaText: "Ricevi la bozza gratuita",
   },
-  {
-    name: "Company Profile",
-    price: "49",
-    priceSuffix: "una tantum",
-    hideGuarantee: true,
-    description: "La soluzione entry-level per essere subito online",
-    features: [
-      { text: "Profilo aziendale professionale", link: null },
-      { text: "Presentazione attività e servizi", link: null },
-      { text: "Contatti e riferimenti aziendali", link: null },
-      { text: "Design responsive", link: null },
-      { text: "Ottimizzazione per smartphone", link: null },
-    ],
-    recommended: false,
-    ctaText: "Richiedi informazioni",
-  },
 ];
 
 const sectionContent = {
@@ -108,7 +107,7 @@ const Pricing = () => {
         {/* Pricing Cards */}
         <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-7xl md:mx-auto items-stretch overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:px-0 pt-5 md:pt-0 pb-4 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {plans.map((plan, index) => (
-            <Reveal key={plan.name} from="up" delay={index * 110} className={`h-full shrink-0 w-[85%] sm:w-[60%] md:w-auto snap-center ${plan.recommended ? "order-first md:order-none" : ""}`}>
+            <Reveal key={plan.name} from="up" delay={index * 110} className={`h-full shrink-0 w-[85%] sm:w-[60%] md:w-auto snap-center`}>
               <div
                 className={`relative h-full flex flex-col card-premium rounded-2xl p-6 lg:p-8 shadow-lg border-2 ${
                   plan.recommended
@@ -151,13 +150,11 @@ const Pricing = () => {
                   </div>
                 </div>
 
-                {/* Garanzia (non per il Company Profile) */}
-                {!("hideGuarantee" in plan && plan.hideGuarantee) && (
-                  <div className="flex items-center justify-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-2 mb-6 text-sm font-medium text-foreground">
-                    <Eye className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
-                    Vedi il sito prima di pagare
-                  </div>
-                )}
+                {/* Garanzia */}
+                <div className="flex items-center justify-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-2 mb-6 text-sm font-medium text-foreground">
+                  <Eye className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
+                  Vedi il sito prima di pagare
+                </div>
 
                 {/* Features */}
                 <ul className="space-y-3 mb-8 flex-1">
