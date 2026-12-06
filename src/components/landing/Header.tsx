@@ -30,7 +30,7 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/20" style={{ backgroundColor: '#f8f8f8' }}>
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/20" style={{ backgroundColor: 'hsl(var(--background))' }}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-18 md:h-24">
           {/* Logo */}
@@ -38,11 +38,11 @@ const Header = () => {
             to="/" 
             onClick={() => { if (isHomePage) window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             className="flex items-center gap-2" 
-            style={{ backgroundColor: '#f8f8f8' }}
+            style={{ backgroundColor: 'hsl(var(--background))' }}
           >
             <img 
               alt="Sito24h" 
-              className="h-7 md:h-9 w-auto object-contain"
+              className="h-6 md:h-8 w-auto object-contain"
               src={logo}
               width={989}
               height={211}

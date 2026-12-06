@@ -33,11 +33,11 @@
 @layer base {
   :root {
     /* Base colors */
-    --background: 0 0% 100%;
+    --background: 205 65% 97%;
     --foreground: 222 47% 11%;
 
     /* Card surfaces */
-    --card: 0 0% 100%;
+    --card: 205 80% 99%;
     --card-foreground: 222 47% 11%;
 
     /* Popover */
@@ -55,7 +55,7 @@
     --accessible-link: 217 91% 43%;
 
     /* Secondary - Light blue tint */
-    --secondary: 214 32% 96%;
+    --secondary: 205 60% 93%;
     --secondary-foreground: 222 47% 11%;
 
     /* Navy - Dark blue for headers/accents */
