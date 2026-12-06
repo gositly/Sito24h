@@ -24,7 +24,7 @@ const Hero = () => {
     <section className="relative overflow-hidden bg-background pt-24 pb-12 md:pt-40 md:pb-24">
       {/* Griglia a quadri ampi, color lavanda, che sfuma verso il basso */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none motion-grid"
         aria-hidden="true"
         style={{
           backgroundImage:
@@ -37,7 +37,7 @@ const Hero = () => {
       />
       {/* Alone viola e azzurro in alto, dietro il logo */}
       <div
-        className="absolute left-1/2 -top-24 -translate-x-1/2 w-[900px] h-[560px] max-w-[140%] pointer-events-none blur-2xl"
+        className="absolute left-1/2 -top-24 -translate-x-1/2 w-[900px] h-[560px] max-w-[140%] pointer-events-none blur-2xl motion-glow"
         aria-hidden="true"
         style={{
           background:
@@ -48,8 +48,9 @@ const Hero = () => {
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-3xl mx-auto text-center">
           {/* Logo circolare grande, in rilievo come un medaglione */}
+          <div className="motion-float mx-auto mb-5 md:mb-8 w-32 h-32 md:w-64 md:h-64">
           <div
-            className="mx-auto mb-5 md:mb-8 w-32 h-32 md:w-64 md:h-64 rounded-full p-1.5 md:p-2.5 animate-fade-in-up-dynamic"
+            className="w-full h-full rounded-full p-1.5 md:p-2.5 animate-fade-in-up-dynamic"
             style={{
               background: "linear-gradient(160deg, #ffffff 0%, #eef0f6 45%, #d5d9e4 100%)",
               boxShadow:
@@ -68,12 +69,13 @@ const Hero = () => {
               style={{ boxShadow: "inset 0 0 0 1px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.15)" }}
             />
           </div>
+          </div>
 
           <h1 className="text-[2rem] leading-tight md:text-5xl lg:text-6xl text-foreground mb-4 md:mb-6 tracking-tight animate-fade-in-up-dynamic">
             <span className="sr-only">Sito 24h — </span>
             <span className="font-bold">{heroContent.headlineBold}</span>
             <br />
-            <span className="font-bold bg-gradient-to-r from-primary to-sky-400 bg-clip-text text-transparent">
+            <span className="font-bold bg-gradient-to-r from-primary via-sky-400 to-primary bg-clip-text text-transparent text-shimmer">
               {heroContent.headlineLine2}
             </span>
           </h1>
@@ -88,7 +90,7 @@ const Hero = () => {
               onClick={() => scrollTo("contatti")}
               size="lg"
               variant="accessible"
-              className="w-full sm:w-auto px-8 py-6 text-lg font-semibold shadow-glow transition-transform duration-150 hover:scale-105"
+              className="btn-shine w-full sm:w-auto px-8 py-6 text-lg font-semibold shadow-glow transition-transform duration-150 hover:scale-105"
             >
               Ricevi la bozza gratuita
               <ArrowRight className="ml-1" />

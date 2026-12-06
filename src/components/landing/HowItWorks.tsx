@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { FileText, Phone, Sparkles, Video, Rocket, Pencil, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -97,7 +98,10 @@ const HowItWorks = () => {
             {steps.map((step, index) => (
               <Reveal key={step.number} as="li" from="up" delay={index * 150} className="block">
                 <div className="flex md:flex-col items-start md:items-center gap-5 md:gap-4 md:text-center min-w-0">
-                  <div className="relative z-10 shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-primary to-sky-400 flex items-center justify-center shadow-glow ring-4 ring-navy">
+                  <div
+                    className="ring-pulse relative z-10 shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-primary to-sky-400 flex items-center justify-center shadow-glow ring-4 ring-navy"
+                    style={{ "--ring-delay": `${index * 0.7}s` } as CSSProperties}
+                  >
                     <step.icon className="w-7 h-7 text-primary-foreground" aria-hidden="true" />
                     <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white text-navy text-xs font-bold flex items-center justify-center">
                       {step.number}
@@ -136,7 +140,7 @@ const HowItWorks = () => {
           <Button
             onClick={scrollToForm}
             size="lg"
-            className="bg-accessible hover:bg-accessible-hover text-accessible-foreground font-semibold px-8 py-6 text-lg shadow-glow transition-all duration-300 hover:scale-105"
+            className="btn-shine bg-accessible hover:bg-accessible-hover text-accessible-foreground font-semibold px-8 py-6 text-lg shadow-glow transition-all duration-300 hover:scale-105"
           >
             Ricevi la bozza gratuita
             <ArrowRight className="ml-1" />
