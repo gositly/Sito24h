@@ -13,6 +13,16 @@ const GOOGLE_RATING = "4,9";
 
 const reviews = [
   {
+    name: "Go Sitly",
+    rating: 5,
+    text: "Persone eccezionali.. Giovani, capaci e veloci, consigliatissimi!",
+  },
+  {
+    name: "Cedolix Team",
+    rating: 4,
+    text: "Ci siamo trovati benissimo! Persone serie, capaci e, soprattutto, hanno capito sin da subito la nostra idea di business",
+  },
+  {
     name: "Gabriele Perri",
     rating: 5,
     text: "Con una breve chiamata hanno capito subito quelle che erano le esigenze della mia azienda, in 24 avevo già il sito pronto, giusto qualche piccola modifica e il sito era perfetto.",
