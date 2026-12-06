@@ -14,7 +14,7 @@ const plans = [
       { text: "Dominio incluso", link: null },
     ],
     recommended: false,
-    ctaText: "Voglio il mio sito",
+    ctaText: "Ricevi la bozza gratuita",
   },
   {
     name: "Sito Premium",
@@ -31,7 +31,7 @@ const plans = [
       { text: "Servizi digitali aggiuntivi", link: "#servizi-digitali" },
     ],
     recommended: true,
-    ctaText: "Voglio il mio sito",
+    ctaText: "Ricevi la bozza gratuita",
   },
   {
     name: "E-Commerce Express",
@@ -47,7 +47,7 @@ const plans = [
       { text: "Ottimizzato per acquisti da mobile", link: null },
     ],
     recommended: false,
-    ctaText: "Voglio il mio sito",
+    ctaText: "Ricevi la bozza gratuita",
   },
   {
     name: "Company Profile",
@@ -62,7 +62,7 @@ const plans = [
       { text: "Ottimizzazione per smartphone", link: null },
     ],
     recommended: false,
-    ctaText: "Voglio il mio sito",
+    ctaText: "Ricevi la bozza gratuita",
   },
 ];
 

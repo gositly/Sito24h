@@ -74,7 +74,7 @@ const Header = () => {
               variant="accessible"
               className="px-6 py-3 text-base font-semibold border-2 border-primary-foreground/20 shadow-glow transition-all duration-150 hover:scale-105"
             >
-              Voglio il mio sito
+              Ricevi la bozza gratuita
               <ArrowRight className="ml-1" />
             </Button>
           </div>
@@ -87,7 +87,7 @@ const Header = () => {
               variant="accessible"
               className="text-xs font-semibold px-3 py-2"
             >
-              Inizia ora
+              Bozza gratuita
             </Button>
             <button
               className="p-2.5 -mr-2"
@@ -127,7 +127,7 @@ const Header = () => {
                 variant="accessible"
                 className="w-full mt-2 border-2 border-primary-foreground/20 font-semibold"
               >
-                Voglio il mio sito
+                Ricevi la bozza gratuita
                 <ArrowRight className="ml-1" />
               </Button>
             </div>
