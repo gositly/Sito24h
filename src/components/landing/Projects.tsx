@@ -1,26 +1,34 @@
 import { ExternalLink } from "lucide-react";
 
 import sfam from "@/assets/progetto-sfam.webp";
+import sfamSmall from "@/assets/progetto-sfam-480.webp";
 import valeriaAnfuso from "@/assets/progetto-valeria-anfuso.webp";
+import valeriaAnfusoSmall from "@/assets/progetto-valeria-anfuso-480.webp";
 import comeACasa from "@/assets/progetto-come-a-casa.webp";
+import comeACasaSmall from "@/assets/progetto-come-a-casa-480.webp";
 import studioRondinelli from "@/assets/progetto-studio-rondinelli.webp";
+import studioRondinelliSmall from "@/assets/progetto-studio-rondinelli-480.webp";
 import agrSocCoop from "@/assets/progetto-agr-soc-coop.webp";
+import agrSocCoopSmall from "@/assets/progetto-agr-soc-coop-480.webp";
 import buildingTechnologies from "@/assets/progetto-building-technologies.webp";
+import buildingTechnologiesSmall from "@/assets/progetto-building-technologies-480.webp";
 import loredanaPaglioni from "@/assets/progetto-loredana-pagliani.webp";
+import loredanaPaglioniSmall from "@/assets/progetto-loredana-pagliani-480.webp";
 import homeRestaurant from "@/assets/progetto-home-restaurant.webp";
+import homeRestaurantSmall from "@/assets/progetto-home-restaurant-480.webp";
 
 // Tutti i progetti nello stesso mockup (portatile), con nome e settore
-type Project = { src: string; name: string; sector: string; url?: string };
+type Project = { src: string; srcSmall: string; name: string; sector: string; url?: string };
 
 const projects: Project[] = [
-  { src: sfam, name: "SFAM", sector: "Sanità" },
-  { src: studioRondinelli, name: "Studio Legale Rondinelli", sector: "Studio legale", url: "https://studiolegalerondinelli.com/" },
-  { src: comeACasa, name: "Come a Casa", sector: "Ristorazione" },
-  { src: buildingTechnologies, name: "Building & Technologies", sector: "Edilizia" },
-  { src: valeriaAnfuso, name: "Valeria Anfuso", sector: "Arte e ritratti", url: "https://valeriaanfusoart.it/" },
-  { src: agrSocCoop, name: "AGR Soc. Coop.", sector: "Serramenti" },
-  { src: homeRestaurant, name: "Home Restaurant", sector: "Ristorazione" },
-  { src: loredanaPaglioni, name: "Loredana Paglioni", sector: "Arte", url: "https://loredanapaglioni.com/" },
+  { src: sfam, srcSmall: sfamSmall, name: "SFAM", sector: "Sanità" },
+  { src: studioRondinelli, srcSmall: studioRondinelliSmall, name: "Studio Legale Rondinelli", sector: "Studio legale", url: "https://studiolegalerondinelli.com/" },
+  { src: comeACasa, srcSmall: comeACasaSmall, name: "Come a Casa", sector: "Ristorazione" },
+  { src: buildingTechnologies, srcSmall: buildingTechnologiesSmall, name: "Building & Technologies", sector: "Edilizia" },
+  { src: valeriaAnfuso, srcSmall: valeriaAnfusoSmall, name: "Valeria Anfuso", sector: "Arte e ritratti", url: "https://valeriaanfusoart.it/" },
+  { src: agrSocCoop, srcSmall: agrSocCoopSmall, name: "AGR Soc. Coop.", sector: "Serramenti" },
+  { src: homeRestaurant, srcSmall: homeRestaurantSmall, name: "Home Restaurant", sector: "Ristorazione" },
+  { src: loredanaPaglioni, srcSmall: loredanaPaglioniSmall, name: "Loredana Paglioni", sector: "Arte", url: "https://loredanapaglioni.com/" },
 ];
 
 const altOf = (p: Project) => `Sito web di ${p.name} (${p.sector})`;
@@ -28,7 +36,9 @@ const altOf = (p: Project) => `Sito web di ${p.name} (${p.sector})`;
 const ProjectContent = ({ project }: { project: Project }) => (
   <>
     <img
-      src={project.src}
+      src={project.srcSmall}
+      srcSet={`${project.srcSmall} 480w, ${project.src} 1000w`}
+      sizes="(min-width: 1024px) 300px, 50vw"
       alt={altOf(project)}
       width={1000}
       height={595}
