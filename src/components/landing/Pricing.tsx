@@ -5,6 +5,7 @@ import { Reveal } from "@/hooks/useReveal";
 const plans = [
   {
     name: "Company Profile",
+    guarantee: "Vedi il PDF prima di pagare",
     price: "49",
     priceSuffix: "una tantum, nessun abbonamento",
     description: "La soluzione entry-level per essere subito online",
@@ -50,6 +51,7 @@ const plans = [
   },
   {
     name: "E-Commerce Express",
+    guarantee: "Vedi lo shop prima di pagare",
     price: "799",
     priceSuffix: "una tantum, nessun abbonamento",
     description: "Soluzione rapida per vendere i tuoi prodotti e servizi online",
@@ -153,7 +155,7 @@ const Pricing = () => {
                 {/* Garanzia */}
                 <div className="flex items-center justify-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-2 mb-6 text-sm font-medium text-foreground">
                   <Eye className="w-4 h-4 text-primary flex-shrink-0" aria-hidden="true" />
-                  Vedi il sito prima di pagare
+                  {("guarantee" in plan && plan.guarantee) || "Vedi il sito prima di pagare"}
                 </div>
 
                 {/* Features */}
