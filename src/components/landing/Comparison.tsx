@@ -22,11 +22,11 @@ const rows = [
 
 const Comparison = () => {
   return (
-    <section className="py-10 md:py-16 bg-navy">
+    <section className="py-8 md:py-12 bg-navy">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-4 animate-fade-in-up">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-2 md:mb-3 animate-fade-in-up">
             {comparisonContent.title}
           </h2>
           <p className="text-lg text-navy-foreground/70 max-w-2xl mx-auto animate-fade-in-up animation-delay-100">
@@ -79,7 +79,7 @@ const Comparison = () => {
         </div>
 
         {/* Garanzia: marchio, senza riquadro */}
-        <div className="max-w-3xl mx-auto mt-10 flex flex-col items-center gap-4 text-center animate-fade-in-up">
+        <div className="max-w-3xl mx-auto mt-6 md:mt-8 flex flex-col items-center gap-3 text-center animate-fade-in-up">
           <div className="relative w-20 h-20 flex-shrink-0 rounded-full border-2 border-primary/70 flex items-center justify-center">
             <span className="absolute inset-1.5 rounded-full border border-dashed border-primary/50" aria-hidden="true" />
             <ShieldCheck className="w-9 h-9 text-primary" aria-hidden="true" />

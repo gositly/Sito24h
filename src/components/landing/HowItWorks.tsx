@@ -58,19 +58,19 @@ const HowItWorks = () => {
   };
 
   return (
-    <section id="come-funziona" className="relative py-10 md:py-16 bg-navy overflow-hidden">
+    <section id="come-funziona" className="relative py-8 md:py-12 bg-navy overflow-hidden">
       <div className="absolute inset-0 tech-grid opacity-[0.25] pointer-events-none" />
 
       <div className="container mx-auto px-4 relative">
         {/* Section Header */}
-        <div className="text-center mb-10">
+        <div className="text-center mb-6 md:mb-8">
           <Reveal from="up">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-5">
               Il percorso
             </span>
           </Reveal>
           <Reveal from="up">
-            <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-2 md:mb-3">
               Come funziona
             </h2>
           </Reveal>
@@ -121,7 +121,7 @@ const HowItWorks = () => {
         </div>
 
         {/* Dopo la videocall: tre ipotesi in una riga */}
-        <div className="mt-8 md:mt-10 max-w-4xl mx-auto rounded-2xl border border-navy-foreground/15 bg-navy-foreground/5 px-4 py-3 md:py-4 flex flex-col md:flex-row md:items-center md:justify-center gap-2 md:gap-6">
+        <div className="mt-6 md:mt-8 max-w-4xl mx-auto rounded-2xl border border-navy-foreground/15 bg-navy-foreground/5 px-4 py-3 md:py-4 flex flex-col md:flex-row md:items-center md:justify-center gap-2 md:gap-6">
           <span className="text-[11px] font-semibold uppercase tracking-widest text-navy-foreground/60 md:mr-1">
             Dopo la videocall
           </span>
@@ -136,7 +136,7 @@ const HowItWorks = () => {
         </div>
 
         {/* CTA */}
-        <Reveal from="up" delay={200} className="text-center mt-8 block">
+        <Reveal from="up" delay={200} className="text-center mt-6 block">
           <Button
             onClick={scrollToForm}
             size="lg"

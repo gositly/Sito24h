@@ -23,7 +23,7 @@ const CookiePolicyDialog = ({ children }: CookiePolicyDialogProps) => {
           <DialogTitle className="text-2xl font-bold">Cookie Policy</DialogTitle>
         </DialogHeader>
         <ScrollArea className="h-[60vh] pr-4">
-          <div className="prose prose-sm max-w-none text-muted-foreground space-y-6">
+          <div className="prose prose-sm max-w-none text-muted-foreground space-y-4 md:space-y-5">
             <section>
               <h3 className="text-lg font-semibold text-foreground mb-3">Titolare</h3>
               <p>

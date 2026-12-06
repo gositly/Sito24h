@@ -52,10 +52,10 @@ const ProjectContent = ({ project }: { project: Project }) => (
 );
 
 const Projects = () => (
-  <section id="progetti" className="py-10 md:py-16 bg-background scroll-mt-24">
+  <section id="progetti" className="py-8 md:py-12 bg-background scroll-mt-24">
     <div className="container mx-auto px-4">
-      <div className="text-center mb-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+      <div className="text-center mb-6 md:mb-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2 md:mb-3">
           Progetti
         </h2>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">

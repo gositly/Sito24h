@@ -24,7 +24,7 @@ const footerContent = {
 
 const Footer = () => {
   return (
-    <footer id="footer" className="bg-navy pt-8 pb-24 md:py-10 overflow-hidden">
+    <footer id="footer" className="bg-navy pt-6 pb-24 md:py-8 overflow-hidden">
       <div className="container mx-auto px-4">
         {/* Main Content */}
         <div className="flex flex-col items-center text-center mb-3">
@@ -40,21 +40,21 @@ const Footer = () => {
           />
 
           {/* Description */}
-          <p className="text-navy-foreground/70 text-sm max-w-md mb-4">
+          <p className="text-navy-foreground/70 text-sm max-w-md mb-3">
             {footerContent.description}
           </p>
 
           {/* Email - Cliccabile */}
           <a 
             href={`mailto:${footerContent.email}`} 
-            className="flex items-center gap-2 text-navy-foreground hover:text-primary transition-colors duration-200 text-base font-medium mb-4"
+            className="flex items-center gap-2 text-navy-foreground hover:text-primary transition-colors duration-200 text-base font-medium mb-3"
           >
             <Mail className="w-5 h-5" />
             {footerContent.email}
           </a>
 
           {/* Social Icons: colori originali */}
-          <div className="flex gap-3 mb-5">
+          <div className="flex gap-3 mb-4">
             <a
               href={footerContent.socialLinks.instagram}
               target="_blank"

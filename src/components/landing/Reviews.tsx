@@ -147,10 +147,10 @@ const MobileReviews = () => {
 
 const Reviews = () => {
   return (
-    <section id="recensioni" className="py-10 md:py-16 bg-navy">
+    <section id="recensioni" className="py-8 md:py-12 bg-navy">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-4">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-navy-foreground mb-2 md:mb-3">
             Dicono di noi
           </h2>
           <p className="text-navy-foreground/70 max-w-2xl mx-auto">
